@@ -1,4 +1,23 @@
 \newpage
-\centeredheading{ПРИЛОЖЕНИЕ А}
-\refstepcounter{chapter}
+\par\medskip
+\phantomsection
+\makeatletter
+\def\@currentlabel{А}
+\makeatother
+\label{app:a}
+\begin{flushright}
+    \normalfont\bfseries\normalsize ПРИЛОЖЕНИЕ А
+\end{flushright}
+\par\medskip
 \addcontentsline{toc}{chapter}{ПРИЛОЖЕНИЕ А}
+
+К архиву с отчетом приложен скрипт \code{rsa\_lab4\_var17.py}.
+Использует только встроенную библиотеку \code{math}.
+
+Запуск: \code{python rsa\_lab4\_var17.py}.
+
+\begin{itemize}
+  \item[--] \code{task\_1()}~--- генерация ключей, шифрование и расшифрование фамилии \code{PLEKHANOV};
+  \item[--] \code{task\_2\_and\_2star()}~--- 1024-битный RSA для \code{PLE} и расшифрование шифртекста при $e = 65537$;
+  \item[--] \code{task\_6()}--\code{task\_13star()}~--- программные реализации остальных задач на криптоанализ с проверкой каждого результата прямым шифрованием.
+\end{itemize}

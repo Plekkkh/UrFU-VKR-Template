@@ -48,6 +48,10 @@
 \usepackage{listings} % поддержка вставки исходного кода
 \usepackage{enumitem}
 
+\makeatletter
+\AddEnumerateCounter{\asbuk}{\@asbuk}{м}
+\makeatother
+
 \setlist{nosep} % Делает все списки максимально компактными
 
 % Установка шрифта Times New Roman
@@ -166,3 +170,22 @@
 \newcommand{\code}[1]{\mbox{\texttt{#1}}}
 
 \emergencystretch=3em % Разрешает дополнительное растяжение пробелов для предотвращения Overfull \hbox
+
+\usepackage{seqsplit}
+
+\NewDocumentEnvironment{longnum}{o +b}{%
+  \par\vspace{2pt}\begingroup\begin{singlespace}\raggedright\noindent\ttfamily\small%
+  \IfValueT{#1}{$#1$\,}%
+  \ignorespaces\seqsplit{#2}%
+  \end{singlespace}\endgroup\par\vspace{2pt}%
+}{}
+
+\usepackage{xlop}
+
+\newcommand{\divcol}[2]{%
+  \opidiv[displayintermediary=all, voperation=top, columnwidth=1.5ex]{#1}{#2}%
+}
+
+\newenvironment*{rcases}
+{\left.\begin{aligned}}
+{\end{aligned}\right\rbrace}
