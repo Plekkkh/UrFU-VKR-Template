@@ -1,180 +1,152 @@
 \newpage
 \chapter{Расчеты домашнего задания}\label{ch:homework}
 
-\section{Расчет уровня собственного теплового шума приемника}
+\section{Расчет длин волн в свободном пространстве}
 
-Уровень собственного теплового шума $N$ приемника в полосе пропускания $\mathrm{BW} = 100\text{ кГц} = 10^5\text{ Гц}$ при коэффициенте шума $\mathrm{NF} = 6\text{ дБ}$ определяется выражением:
+Длина электромагнитной волны в свободном пространстве определяется соотношением:
 \begin{equation}
-    N = -174 + 10 \cdot \lg(\mathrm{BW}) + \mathrm{NF}
-    \label{eq:noise_level}
-\end{equation}
-Подставляя численные значения, получим:
-\begin{equation*}
-    N = -174 + 10 \cdot \lg(10^5) + 6 = -174 + 50 + 6 = -118.0\text{ дБм}.
-\end{equation*}
-
-\section{Расчет затухания ПЭМИ на трассе распространения}
-Для частоты излучения $f = 148.5\text{ МГц}$ (диапазон $47.75\text{ МГц} < f \leqslant 1800\text{ МГц}$) коэффициент затухания $L_V$ (в разах по напряжению) рассчитывается по формуле:
-\begin{equation}
-    L_V \approx
-    \begin{cases}
-        R^2, & \text{если } R \leqslant \dfrac{1800}{f}; \\[14pt]
-        \dfrac{1800 \cdot R}{f}, & \text{если } R > \dfrac{1800}{f}.
-    \end{cases}
-    \label{eq:attenuation_coefficient}
+    \lambda = \frac{c}{f}.
+    \label{eq:lambda}
 \end{equation}
 
-Определим граничное расстояние перехода между зонами затухания:
+Подставляя значения частот $f_0 = 9 \cdot 10^8\text{ Гц}$, $2f_0 = 1.8 \cdot 10^9\text{ Гц}$ и $3f_0 = 2.7 \cdot 10^9\text{ Гц}$ в формулу \eqref{eq:lambda}, получаем:
+\begin{align}
+    \lambda_f &= \frac{c}{f_0} = \frac{3 \cdot 10^8}{9 \cdot 10^8} = \frac{1}{3} \approx 0.333\text{ м}, \\
+    \lambda_{2f} &= \frac{c}{2f_0} = \frac{3 \cdot 10^8}{1.8 \cdot 10^9} = \frac{1}{6} \approx 0.167\text{ м}, \\
+    \lambda_{3f} &= \frac{c}{3f_0} = \frac{3 \cdot 10^8}{2.7 \cdot 10^9} = \frac{1}{9} \approx 0.111\text{ м}.
+\end{align}
+
+\section{Расчет уровней отклика полупроводниковой закладки}
+
+Мощность принимаемого сигнала на входе приемника на 2-й и 3-й гармониках вычисляется по каноническим уравнениям нелинейной радиолокации:
 \begin{equation}
-    r_{\text{гр}} = \frac{1800}{f} = \frac{1800}{148.5} = 12.12\text{ м}.
-    \label{eq:boundary_distance}
-\end{equation}
-
-Перевод коэффициента затухания в децибелы осуществляется по формуле:
-\begin{equation}
-    L_V\text{ [дБ]} = 20 \cdot \lg(L_V).
-    \label{eq:attenuation_coefficient_db}
-\end{equation}
-
-Выполним расчет для заданных дистанций.
-При $R = 1\text{ м}$:
-\begin{equation*}
-    L_V(1) = 1^2 = 1\text{ раз} \Rightarrow L_V\text{ [дБ]} = 20\lg(1) = 0.00\text{ дБ}.
-\end{equation*}
-
-При $R = 2\text{ м}$:
-\begin{equation*}
-    L_V(2) = 2^2 = 4\text{ раза} \Rightarrow L_V\text{ [дБ]} = 20\lg(4) = 12.04\text{ дБ}.
-\end{equation*}
-
-При $R = 5\text{ м}$:
-\begin{equation*}
-    L_V(5) = 5^2 = 25\text{ раз} \Rightarrow L_V\text{ [дБ]} = 20\lg(25) = 27.96\text{ дБ}.
-\end{equation*}
-
-При $R = 10\text{ м}$:
-\begin{equation*}
-    L_V(10) = 10^2 = 100\text{ раз} \Rightarrow L_V\text{ [дБ]} = 20\lg(100) = 40.00\text{ дБ}.
-\end{equation*}
-
-При $R = 20\text{ м}$:
-\begin{equation*}
-    L_V(20) = \dfrac{1800 \cdot 20}{148.5} = 242.42\text{ раза} \Rightarrow L_V\text{ [дБ]} = 20\lg(242.42) = 47.69\text{ дБ}.
-\end{equation*}
-
-При $R = 30\text{ м}$:
-\begin{equation*}
-    L_V(30) = \dfrac{1800 \cdot 30}{148.5} = 363.64\text{ раза} \Rightarrow L_V\text{ [дБ]} = 20\lg(363.64) = 51.21\text{ дБ}.
-\end{equation*}
-
-При $R = 50\text{ м}$:
-\begin{equation*}
-    L_V(50) = \dfrac{1800 \cdot 50}{148.5} = 606.06\text{ раза} \Rightarrow L_V\text{ [дБ]} = 20\lg(606.06) = 55.65\text{ дБ}.
-\end{equation*}
-
-При $R = 80\text{ м}$:
-\begin{equation*}
-    L_V(80) = \dfrac{1800 \cdot 80}{148.5} = 969.70\text{ раза} \Rightarrow L_V\text{ [дБ]} = 20\lg(969.70) = 59.73\text{ дБ}.
-\end{equation*}
-
-При $R = 100\text{ м}$:
-\begin{equation*}
-    L_V(100) = \dfrac{1800 \cdot 100}{148.5} = 1212.12\text{ раза} \Rightarrow L_V\text{ [дБ]} = 20\lg(1212.12) = 61.67\text{ дБ}.
-\end{equation*}
-
-\section{Расчет мощности сигнала на входе приемника и отношения сигнал/шум}
-
-Мощность сигнала $P_{rx}$ на входе приемника и отношение сигнал/шум $\mathrm{SNR}$ определяются выражениями:
-\begin{equation}
-    P_{rx} = P_{tx} + G_{rx} - L_V\text{ [дБ]},
-    \label{eq:received_power}
+    P_{2f} = \frac{(P_{\text{изл}} G_{\text{изл}})^2 G_{\text{пр }2f} \cdot \lambda_{2f}^2 \cdot \sigma_2}{(4\pi)^4 R^6} K_{\text{пот}},
+    \label{eq:p2f}
 \end{equation}
 \begin{equation}
-    \mathrm{SNR} = P_{rx} - N.
-    \label{eq:SNR}
+    P_{3f} = \frac{(P_{\text{изл}} G_{\text{изл}})^3 G_{\text{пр }3f} \cdot \lambda_{3f}^2 \cdot \sigma_3}{(4\pi)^5 R^8} K_{\text{пот}}.
+    \label{eq:p3f}
 \end{equation}
 
-Пример расчета для дистанции $R = 2\text{ м}$ ($L_V = 12.04\text{ дБ}$):
+Перевод линейной мощности $P_{Nf}$ (в ваттах) в логарифмическую шкалу децибел-милливатт (дБм) выполняется по формуле:
+\begin{equation}
+    L_{Nf} = 10 \lg(P_{Nf} \cdot 1000)\;[\text{дБм}].
+    \label{eq:dbm}
+\end{equation}
 
-Всенаправленная антенна ($G_{rx1} = 2.15\text{ дБи}$):
-\begin{equation*}
-    P_{rx1}(2) = -68.0 + 2.15 - 12.04 = -77.89\text{ дБм},
-\end{equation*}
-\begin{equation*}
-    \mathrm{SNR}_1(2) = -77.89 - (-118.0) = +40.11\text{ дБ}.
-\end{equation*}
+Коэффициенты усиления антенн переводятся из децибел в линейные разы: $G_{\text{изл}} = G_{\text{пр }2f} = 10^{6/10} \approx 3.981$, $G_{\text{пр }3f} = 10^{5/10} \approx 3.162$.
+Постоянные в знаменателях составляют $(4\pi)^4 \approx 24\,936.73$ и $(4\pi)^5 \approx 313\,364.16$.
 
-Направленная антенна ($G_{rx2} = 12.0\text{ дБи}$):
-\begin{equation*}
-    P_{rx2}(2) = -68.0 + 12.0 - 12.04 = -68.04\text{ дБм},
-\end{equation*}
-\begin{equation*}
-    \mathrm{SNR}_2(2) = -68.04 - (-118.0) = +49.96\text{ дБ}.
-\end{equation*}
+Пример расчета для $R = 0.1\text{ м}$ в непрерывном режиме ($P_{\text{изл}} = 4\text{ Вт}$):
+\begin{align*}
+    P_{2f} &= \frac{(4 \cdot 3.981)^2 \cdot 3.981 \cdot (1/6)^2 \cdot 10^{-5}}{24\,936.73 \cdot (0.1)^6} \cdot 10^{-4} \approx 1.125 \cdot 10^{-6}\text{ Вт}, \\
+    L_{2f} &= 10 \lg(1.125 \cdot 10^{-6} \cdot 1000) = -29.49\text{ дБм}; \\
+    P_{3f} &= \frac{(4 \cdot 3.981)^3 \cdot 3.162 \cdot (1/9)^2 \cdot 10^{-9}}{313\,364.16 \cdot (0.1)^8} \cdot 10^{-4} \approx 5.031 \cdot 10^{-9}\text{ Вт}, \\
+    L_{3f} &= 10 \lg(5.031 \cdot 10^{-9} \cdot 1000) = -52.98\text{ дБм}.
+\end{align*}
 
-Результаты расчетов для всех дистанций сведены в таблицу~\ref{tab:homework_results}.
+Пример расчета для $R = 0.1\text{ м}$ в импульсном режиме ($P_{\text{изл}} = 240\text{ Вт}$):
+\begin{align*}
+    P_{2f} &= \frac{(240 \cdot 3.981)^2 \cdot 3.981 \cdot (1/6)^2 \cdot 10^{-5}}{24\,936.73 \cdot (0.1)^6} \cdot 10^{-4} \approx 4.048 \cdot 10^{-3}\text{ Вт}, \\
+    L_{2f} &= 10 \lg(4.048 \cdot 10^{-3} \cdot 1000) = +6.07\text{ дБм}; \\
+    P_{3f} &= \frac{(240 \cdot 3.981)^3 \cdot 3.162 \cdot (1/9)^2 \cdot 10^{-9}}{313\,364.16 \cdot (0.1)^8} \cdot 10^{-4} \approx 1.087 \cdot 10^{-3}\text{ Вт}, \\
+    L_{3f} &= 10 \lg(1.087 \cdot 10^{-3} \cdot 1000) = +0.36\text{ дБм}.
+\end{align*}
+
+Аналогичные вычисления для расстояний $R = 0.1\text{–}0.5\text{ м}$ сведены в таблицу~\ref{tab:hw_cw} и~\ref{tab:hw_pulse}.
 
 \begin{table}[H]
-    \footnotesize
+    \small
     \renewcommand{\arraystretch}{1.3}
     \centering
-    \begin{tabularx}{\textwidth}{|c|Y|Y|Y|Y|Y|Y|}
+    \begin{tabularx}{\textwidth}{|c|Y|Y|Y|}
         \hline
-        \multirow{2}{*}{$R$, м} & \multirow{2}{*}{$L_V$, раз} & \multirow{2}{*}{$L_V$, дБ} & \multicolumn{2}{c|}{Всенаправленная ($G = 2.15$ дБи)} & \multicolumn{2}{c|}{Направленная ($G = 12.0$ дБи)} \\ \cline{4-7}
-         & & & $P_{rx1}$, дБм & $\mathrm{SNR}_1$, дБ & $P_{rx2}$, дБм & $\mathrm{SNR}_2$, дБ \\ \hline
-        1 & 1.00 & 0.00 & $-65.85$ & $+52.15$ & $-56.00$ & $+62.00$ \\ \hline
-        2 & 4.00 & 12.04 & $-77.89$ & $+40.11$ & $-68.04$ & $+49.96$ \\ \hline
-        5 & 25.00 & 27.96 & $-93.81$ & $+24.19$ & $-83.96$ & $+34.04$ \\ \hline
-        10 & 100.00 & 40.00 & $-105.85$ & $+12.15$ & $-96.00$ & $+22.00$ \\ \hline
-        20 & 242.42 & 47.69 & $-113.54$ & $+4.46$ & $-103.69$ & $+14.31$ \\ \hline
-        30 & 363.64 & 51.21 & $-117.06$ & $+0.94$ & $-107.21$ & $+10.79$ \\ \hline
-        50 & 606.06 & 55.65 & $-121.50$ & $-3.50$ & $-111.65$ & $+6.35$ \\ \hline
-        80 & 969.70 & 59.73 & $-125.58$ & $-7.58$ & $-115.73$ & $+2.27$ \\ \hline
-        100 & 1212.12 & 61.67 & $-127.52$ & $-9.52$ & $-117.67$ & $+0.33$ \\ \hline
+        Расстояние $R$, м & $L_{2f}$, дБм & $L_{3f}$, дБм & Превышение $\Delta L = L_{2f} - L_{3f}$, дБ \\
+        \hline
+        0.1 & $-29.49$ & $-52.98$ & $23.49$ \\
+        \hline
+        0.2 & $-47.55$ & $-77.07$ & $29.52$ \\
+        \hline
+        0.3 & $-58.12$ & $-91.15$ & $33.03$ \\
+        \hline
+        0.4 & $-65.61$ & $-101.15$ & $35.54$ \\
+        \hline
+        0.5 & $-71.43$ & $-108.90$ & $37.47$ \\
+        \hline
     \end{tabularx}
-    \caption{Результаты теоретического расчета параметров канала утечки ПЭМИ}
-    \label{tab:homework_results}
+    \caption{Теоретические уровни гармоник закладки в непрерывном режиме ($P_{\text{ср}} = 4\text{ Вт}$)}
+    \label{tab:hw_cw}
 \end{table}
 
-Определим максимальную расчетную дальность обнаружения сигнала из условия $\mathrm{SNR} = 0\text{ дБ}$ (предельное затухание $L_{V\max} = P_{tx} + G_{rx} - N$):
+\begin{table}[H]
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{|c|Y|Y|Y|}
+        \hline
+        Расстояние $R$, м & $L_{2f}$, дБм & $L_{3f}$, дБм & Превышение $\Delta L = L_{2f} - L_{3f}$, дБ \\
+        \hline
+        0.1 & $6.07$ & $0.36$ & $5.71$ \\
+        \hline
+        0.2 & $-11.99$ & $-23.72$ & $11.73$ \\
+        \hline
+        0.3 & $-22.55$ & $-37.81$ & $15.26$ \\
+        \hline
+        0.4 & $-30.05$ & $-47.80$ & $17.75$ \\
+        \hline
+        0.5 & $-35.87$ & $-55.56$ & $19.69$ \\
+        \hline
+    \end{tabularx}
+    \caption{Теоретические уровни гармоник закладки в импульсном режиме ($P_{\text{имп}} = 240\text{ Вт}$)}
+    \label{tab:hw_pulse}
+\end{table}
+\begin{flushleft}
+    Примечание: на экране спектроанализатора стенда уровни выше $0\text{ дБм}$ ограничиваются порогом насыщения $0\text{ дБм}$.
+\end{flushleft}
 
-Для всенаправленной антенны: $L_{V\max1} = -68 + 2.15 - (-118) = 52.15\text{ дБ}$ ($405.0\text{ раз}$), откуда:
-\begin{equation*}
-    R_{\max1} = \frac{L_{V\max1} \cdot f}{1800} = \frac{405.0 \cdot 148.5}{1800} = 33.4\text{ м}.
-\end{equation*}
+\section{Расчет для ложного отражателя при $R = 0.1\text{ м}$ и сравнение с закладкой}
 
-Для направленной антенны: $L_{V\max2} = -68 + 12.0 - (-118) = 62.00\text{ дБ}$ ($1258.9\text{ раза}$), откуда:
-\begin{equation*}
-    R_{\max2} = \frac{L_{V\max2} \cdot f}{1800} = \frac{1258.9 \cdot 148.5}{1800} = 103.9\text{ м}.
-\end{equation*}
+Для коррозийного стыка арматуры при $R = 0.1\text{ м}$ по формулам \eqref{eq:p2f}--\eqref{eq:dbm} получаем:
 
-Получается, что замена всенаправленной антенны на направленную дает выигрыш по мощности $\Delta G = 12.0 - 2.15 = 9.85\text{ дБ}$ и увеличивает расчетную дальность перехвата в дальней зоне в $10^{9.85/20} = 3.11\text{ раза}$.
+Непрерывный режим ($P_{\text{изл}} = 4\text{ Вт}$):
+\begin{align*}
+    P_{2f} &= \frac{(4 \cdot 3.981)^2 \cdot 3.981 \cdot (1/6)^2 \cdot 10^{-9}}{24\,936.73 \cdot (0.1)^6} \cdot 10^{-4} \approx 1.125 \cdot 10^{-10}\text{ Вт}; \\
+    L_{2f} &= -69.49\text{ дБм}; \\
+    P_{3f} &= \frac{(4 \cdot 3.981)^3 \cdot 3.162 \cdot (1/9)^2 \cdot 10^{-8}}{313\,364.16 \cdot (0.1)^8} \cdot 10^{-4} \approx 5.031 \cdot 10^{-8}\text{ Вт}; \\
+    L_{3f} &= -42.98\text{ дБм}.
+\end{align*}
 
-\section{Расчет снижения уровня шума при сужении полосы ПЧ вольтметра}
+Импульсный режим ($P_{\text{изл}} = 240\text{ Вт}$):
+\begin{align*}
+    P_{2f} &= \frac{(240 \cdot 3.981)^2 \cdot 3.981 \cdot (1/6)^2 \cdot 10^{-9}}{24\,936.73 \cdot (0.1)^6} \cdot 10^{-4} \approx 4.048 \cdot 10^{-7}\text{ Вт}; \\
+    L_{2f} &= -33.93\text{ дБм}; \\
+    P_{3f} &= \frac{(240 \cdot 3.981)^3 \cdot 3.162 \cdot (1/9)^2 \cdot 10^{-8}}{313\,364.16 \cdot (0.1)^8} \cdot 10^{-4} \approx 1.087 \cdot 10^{-2}\text{ Вт}; \\
+    L_{3f} &= 10.36\text{ дБм}.
+\end{align*}
 
-При сужении полосы ПЧ селективного микровольтметра с $\Delta f_1 = 200\text{ кГц}$ до $\Delta f_2 = 0.2\text{ кГц}$ мощность шума снижается пропорционально отношению полос, а действующее напряжение шума $U_{\text{ш}}$ на табло вольтметра — пропорционально квадратному корню из отношения полос:
-\begin{equation}
-    K_U = \sqrt{\frac{\Delta f_1}{\Delta f_2}} = \sqrt{\frac{200\text{ кГц}}{0.2\text{ кГц}}} = \sqrt{1000} = 31.62\text{ раза}.
-    \label{eq:noise_reduction_factor}
-\end{equation}
+Сравнение спектральных портретов закладки и МОМ-контакта приведено в таблице~\ref{tab:hw_comp}.
 
-\section{Расчет параметров структуры полного видеосигнала $\mathbf{1920 \times 1080}$ ($\mathbf{60}\text{ Гц}$)}
+\begin{table}[H]
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|l|Y|Y|Y|Y|}
+        \hline
+        Режим & Объект & $L_{2f}$, дБм & $L_{3f}$, дБм & $\Delta L = L_{2f} - L_{3f}$, дБ & Доминирует \\
+        \hline
+        CW & Закладка & $-29.49$ & $-52.98$ & $23.49$ & $2f$ \\
+        \hline
+        CW & Арматура & $-69.49$ & $-42.98$ & $-26.51$ & $3f$ \\
+        \hline
+        Импульсный & Закладка & $6.07$ & $0.36$ & $5.71$ & $2f$ \\
+        \hline
+        Импульсный & Арматура & $-33.93$ & $10.36$ & $-44.29$ & $3f$ \\
+        \hline
+    \end{tabularx}
+    \caption{Сравнение уровней 2-й и 3-й гармоник закладки и арматуры при $R = 0.1\text{ м}$}
+    \label{tab:hw_comp}
+\end{table}
 
-Количество активных строк в кадре: $N_{\text{акт}} = h = 1080\text{ строк}$.
-Общее количество строк в кадре (активные + служебные):
-\begin{equation}
-    N_{\text{полн}} = h + V_{porch} = 1080 + 45 = 1125\text{ строк}.
-    \label{eq:total_lines}
-\end{equation}
-
-Длительность строчного гасящего интервала во времени:
-\begin{equation}
-    t_{H\_porch} = \frac{H_{porch}}{f_{pixel}} = \frac{280}{148.5 \cdot 10^6\text{ Гц}} = 1.89 \cdot 10^{-6}\text{ с} = 1.89\text{ мкс}.
-    \label{eq:horizontal_porch}
-\end{equation}
-
-Длительность кадрового гасящего интервала во времени:
-\begin{equation}
-    t_{V\_porch} = \frac{V_{porch}}{f_H} = \frac{45}{67.5 \cdot 10^3\text{ Гц}} = 0.667 \cdot 10^{-3}\text{ с} = 0.667\text{ мс}.
-    \label{eq:vertical_porch}
-\end{equation}
+У полупроводниковой закладки в обоих режимах преобладает 2-я гармоника, а у стыка арматуры --- 3-я гармоника.
+Контрастность разделения по соотношению гармоник составляет ровно $50\text{ дБ}$.
+При переходе в импульсный режим мощность увеличивается в $60$ раз, поэтому уровень $2f$ возрастает на $20\lg(60) \approx 35.56\text{ дБ}$, а уровень $3f$ --- на $30\lg(60) \approx 53.34\text{ дБ}$, что сокращает разрыв между гармониками закладки на малом расстоянии и требует снижения чувствительности приемника вблизи цели.

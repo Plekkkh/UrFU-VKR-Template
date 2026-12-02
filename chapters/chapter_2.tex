@@ -1,31 +1,34 @@
 \newpage
 \chapter{Блок-схема лабораторной установки}
 
-Лабораторный комплекс представляет собой интерактивный аппаратно-программный измерительный стенд, имитирующий работу измерительного комплекса радиоконтроля ПЭМИ.
+Виртуальный лабораторный стенд реализован в среде MATLAB и моделирует работу профессионального нелинейного локатора (прототип серии NR-900EMS).
 
-Структурная блок-схема установки приведена на рисунке~\ref{fig:block_scheme}.
+Структурная блок-схема установки приведена на рис.~\ref{fig:block}.
 
 \begin{figure}[H]
-\centering
-\begin{tikzpicture}[
-    node distance=1.2cm and 1.4cm,
-    block/.style={rectangle, draw, thick, fill=gray!10, text width=3.6cm, align=center, minimum height=1.3cm, font=\small},
-    line/.style={-Latex, thick}
-]
-    \node[block] (source) {Источник ПЭМИ\\(Монитор $1920\times1080$,\\$f_{pixel}=148.5$ МГц)};
-    \node[block, right=of source] (channel) {Свободное\\пространство\\(Дистанция $R=1\dots100$ м)};
-    \node[block, right=1.8cm of channel] (ant) {Приёмная антенна\\(Штырь $2.15$ дБи /\\ЛПА $12.0$ дБи)};
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.4cm and 1.4cm,
+        block/.style={rectangle, draw, thick, fill=gray!10, text width=4.0cm, align=center, minimum height=1.4cm, font=\small},
+        line/.style={-Latex, thick}
+    ]
+        % Верхний ряд: формирование сигнала и среда поиска
+        \node[block] (ctrl) {Панель управления\\(Режим CW / Pulse,\\$P = 0.1\dots 5$ Вт,\\чувств. $10\dots 80$ дБ)};
+        \node[block, right=of ctrl] (tx) {Передатчик и антенна\\($f_0 = 900$ МГц,\\$G_{\text{изл}} = 6$ дБ)};
+        \node[block, right=1.8cm of tx] (room) {Модель помещения\\(Стены $0.3$ м, $K_{\text{пот}}=40$ дБ,\\закладки, арматуры)};
 
-    \node[block, below=1.2cm of source] (demod) {Демодулятор видео\\($BW = 3\dots 100$ МГц)\\Экран 2 и Осциллограф С1-150 (Экран 4)};
-    \node[block, below=1.2cm of channel] (smv) {Селективный\\микровольтметр SMV-8.5\\($dF = 0.2\dots 200$ кГц)};
-    \node[block, below=1.2cm of ant] (sa) {Анализатор спектра\\Agilent E4402B\\(100--200 МГц, Экран 5)};
+        % Нижний ряд: прием и регистрация отклика
+        \node[block, below=1.4cm of ctrl] (stat) {Окно статуса и меток\\(Координаты $X, Y$,\\уровни $2f$ и $3f$, дБм)};
+        \node[block, below=1.4cm of tx] (sa) {Спектроанализатор\\(Панорама $500\dots 3100$ МГц:\\$900, 1800, 2700$ МГц)};
+        \node[block, below=1.4cm of room] (rx) {Приемный тракт НЛ\\(Каналы $2f$ и $3f$,\\$G_{\text{пр}} = 6\text{ и }5$ дБ)};
 
-    \draw[line] (source) -- node[above, font=\scriptsize]{ПЭМИ} (channel);
-    \draw[line] (channel) -- node[above, font=\scriptsize]{Затухание $L_V$} (ant);
-    \draw[line] (ant.south) -- ++(0,-0.5) -| (demod.north);
-    \draw[line] (ant.south) -- ++(0,-0.5) -| (smv.north);
-    \draw[line] (ant.south) -- (sa.north);
-\end{tikzpicture}
-\caption{Блок-схема виртуальной лабораторной установки для исследования ПЭМИ}
-\label{fig:block_scheme}
+        % Стрелки (разводка без пересечений, как в 5-й лабе)
+        \draw[line] (ctrl) -- (tx);
+        \draw[line] (tx) -- node[above, font=\scriptsize]{Зонд. $f_0$} (room);
+        \draw[line] (room.south) -- node[right, font=\scriptsize]{Отклик $2f, 3f$} (rx.north);
+        \draw[line] (rx.north) ++(0,0.7) -| (sa.north);
+        \draw[line] (rx.north) ++(0,0.7) -| (stat.north);
+    \end{tikzpicture}
+    \caption{Блок-схема виртуальной лабораторной установки нелинейной радиолокации}
+    \label{fig:block}
 \end{figure}

@@ -1,318 +1,287 @@
 \newpage
-\chapter{Результаты измерений в виде графиков и таблиц}
+\chapter{Результаты измерений}
 
-\section{Оценка влияния дистанции и типа антенны на уровень ПЭМИ}
+\section{Поиск закладных устройств в непрерывном режиме}
 
-Измерения проведены на частоте $f_{pixels} = 148.50003\text{ МГц}$ при полосе ПЧ вольтметра $dF = 200\text{ кГц}$.
-Результаты для всенаправленной антенны ($\mathrm{BW} = 10\text{ МГц}$) представлены в таблице~\ref{tab:exp1_omni}, а для направленной антенны ($\mathrm{BW} = 100\text{ МГц}$) --- в таблице~\ref{tab:exp2_dir}.
-
-\begin{table}[H]
-    \small
-    \renewcommand{\arraystretch}{1.3}
-    \centering
-    \begin{tabularx}{\textwidth}{|X|X|X|X|l|}
-        \hline
-        $R$, м (факт.) & $P_{rx}$, дБм (спектр) & $U$, мкВ (вольтметр) & $\mathrm{SNR}$, дБ (эксп.\ / расч.) & Качество изображения \\ \hline
-        1 (1.0) & $-65.85$ & $114.02$ & $+52.15$ $(+52.15)$ & Четкое \\ \hline
-        2 (2.0) & $-77.89$ & $28.51$ & $+40.11$ $(+40.11)$ & Четкое \\ \hline
-        5 (5.0) & $-93.67$ & $4.65$ & $+24.33$ $(+24.19)$ & Среднее \\ \hline
-        10 (9.9) & $-105.69$ & $1.22$ & $+12.31$ $(+12.15)$ & Плохое (на грани) \\ \hline
-        20 (19.8) & $-113.46$ & $0.61$ & $+4.54$ $(+4.46)$ & Не видно \\ \hline
-        30 (29.7) & $-116.98$ & $0.52$ & $+1.02$ $(+0.94)$ & Не видно \\ \hline
-        50 (50.5) & $-117.77$ & $0.45$ & $\approx 0$ $(-3.50)$ & Не видно \\ \hline
-        80 (80.2) & $-118.07$ & $0.42$ & $\leqslant 0$ $(-7.58)$ & Не видно \\ \hline
-        100 (100.0) & $-118.44$ & $0.41$ & $\leqslant 0$ $(-9.52)$ & Не видно \\ \hline
-    \end{tabularx}
-    \caption{Зависимость уровня ПЭМИ и качества изображения от дистанции для всенаправленной антенны}
-    \label{tab:exp1_omni}
-\end{table}
-
-\begin{table}[H]
-    \small
-    \renewcommand{\arraystretch}{1.3}
-    \centering
-    \begin{tabularx}{\textwidth}{|X|X|X|X|l|}
-        \hline
-        $R$, м (факт.) & $P_{rx}$, дБм (спектр) & $U$, мкВ (вольтметр) & $SNR$, дБ (эксп.\ / расч.) & Качество изображения \\ \hline
-        1 (1.0) & $-56.00$ & $354.39$ & $+62.00$ $(+62.00)$ & Четкое \\ \hline
-        2 (2.0) & $-67.95$ & $89.49$ & $+50.05$ $(+49.96)$ & Четкое \\ \hline
-        5 (5.0) & $-83.82$ & $14.41$ & $+34.18$ $(+34.04)$ & Четкое с небольшим шумом \\ \hline
-        10 (9.9) & $-95.84$ & $3.63$ & $+22.16$ $(+22.00)$ & Среднее, ближе к плохому \\ \hline
-        20 (19.8) & $-103.61$ & $1.53$ & $+14.39$ $(+14.31)$ & Плохое (на грани) \\ \hline
-        30 (29.7) & $-107.13$ & $1.06$ & $+10.87$ $(+10.79)$ & Не видно \\ \hline
-        50 (50.5) & $-111.56$ & $0.72$ & $+6.44$ $(+6.35)$ & Не видно \\ \hline
-        80 (80.2) & $-115.75$ & $0.54$ & $+2.25$ $(+2.27)$ & Не видно \\ \hline
-        100 (100.0) & $-117.67$ & $0.51$ & $+0.33$ $(+0.33)$ & Не видно \\ \hline
-    \end{tabularx}
-    \caption{Зависимость уровня ПЭМИ и качества изображения от дистанции для направленной антенны}
-    \label{tab:exp2_dir}
-\end{table}
-
-Совмещенный график зависимости уровня сигнала $P_{rx}$ и отношения сигнал/шум $\mathrm{SNR}$ от дистанции $R$ для двух типов антенн представлен на рисунке~\ref{fig:graph_prx_snr}.
+Сканирование несущих стен и внутренних перегородок помещения выполнено в непрерывном режиме при $P_{\text{ср}} = 4.0\text{ Вт}$ и чувствительности приемника $40.0\text{ дБ}$.
+В результате обнаружено 10 полупроводниковых закладок, причем во всех точках уровень 2-й гармоники превышает уровень 3-й на $17.8\text{--}23.0\text{ дБ}$.
+На внутренних перегородках закладных устройств не выявлено.
+Скриншот плана помещения с нанесенными метками приведен на рис.~\ref{fig:cw_plan}.
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}
-        \begin{axis}[
-            width=0.72\textwidth,
-            height=7.5cm,
-            scale only axis=true,
-            clip mode=individual, % Гарантирует, что стрелки и подписи рисуются ПОВЕРХ графиков
-            xmin=0, xmax=103,
-            ymin=-128, ymax=-50,
-            xtick={1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100},
-            ytick={-128, -118, -110, -100, -90, -80, -70, -60, -50},
-            tick label style={font=\footnotesize},
-            label style={font=\small},
-            xlabel={Дистанция до монитора $R$, м},
-            ylabel={Мощность сигнала $P_{rx}$, дБм},
-            axis y line*=left,
-            axis x line*=bottom,
-            grid=both,
-            grid style={line width=.1pt, draw=gray!20},
-            major grid style={line width=.4pt, draw=gray!40},
-            minor tick num=1,
-            legend style={
-                at={(0.98,0.97)},
-                anchor=north east,
-                fill=white,
-                fill opacity=0.95,
-                draw=gray!60,
-                rounded corners=2pt,
-                font=\scriptsize,
-                cells={anchor=west}
-            }
-        ]
-
-            % 1. Закрашенная зона ниже порога шума (SNR <= 0 дБ, Prx <= -118 дБм)
-            \fill[red!8, opacity=0.6] (axis cs:0,-128) rectangle (axis cs:103,-118);
-
-            % 2. Линия порога собственного теплового шума N = -118 дБм (SNR = 0 дБ)
-            \addplot[color=red!75!black, densely dashed, very thick] coordinates {(0,-118) (103,-118)};
-            \addlegendentry{Уровень шума $N = -118$ дБм ($\mathrm{SNR} = 0$ дБ)}
-
-            % 3. Экспериментальные точки: Направленная антенна
-            \addplot[
-                color=red!85!black,
-                mark=square*,
-                mark options={fill=red!85!black, scale=1.05},
-                line width=1.4pt
-            ] coordinates {
-                (1,-56.00) (2,-67.95) (5,-83.82) (9.9,-95.84) (19.8,-103.61) (29.7,-107.13) (50.5,-111.56) (80.2,-115.75) (100,-117.67)
-            };
-            \addlegendentry{Направленная ($G = 12.0$ дБи) — эксп.}
-
-            % 4. Экспериментальные точки: Всенаправленная антенна
-            \addplot[
-                color=blue!85!black,
-                mark=*,
-                mark options={fill=blue!85!black, scale=1.05},
-                line width=1.4pt
-            ] coordinates {
-                (1,-65.85) (2,-77.89) (5,-93.67) (9.9,-105.69) (19.8,-113.46) (29.7,-116.98) (50.5,-117.77) (80.2,-118.07) (100,-118.44)
-            };
-            \addlegendentry{Всенаправленная ($G = 2.15$ дБи) — эксп.}
-
-            % 5. Пунктирная ветвь теоретического затухания под шумом (для всенаправленной)
-            \addplot[
-                color=blue!60!black,
-                dotted,
-                line width=1.3pt
-            ] coordinates {
-                (29.7,-116.98) (50.5,-121.50) (80.2,-125.58) (100,-127.52)
-            };
-            \addlegendentry{Расчет под шумовой полкой ($\mathrm{SNR} < 0$ дБ)}
-
-            % --- ВЫНОСКИ И СТРЕЛКИ НА ПЕРЕДНЕМ ПЛАНЕ (с белой подложкой) ---
-
-            % Стрелка R_КЗ1 (подходит снизу к синей точке 9.9 м, не пересекая красную линию)
-            \draw[blue!85!black, very thick, -Latex] (axis cs:9.9,-114) -- (axis cs:9.9,-106.8);
-            \node[anchor=north, font=\scriptsize, text=blue!85!black, fill=white, draw=blue!40, rounded corners=1.5pt, inner sep=2pt]
-            at (axis cs:12.5,-114) {$R_{\text{КЗ1}} \approx 10\text{ м}$};
-
-            % Стрелка R_КЗ2 (подходит сверху к красной кривой на 24.8 м в свободном месте)
-            \draw[red!85!black, very thick, -Latex] (axis cs:24.8,-93) -- (axis cs:24.8,-104.5);
-            \node[anchor=south, font=\scriptsize, text=red!85!black, fill=white, draw=red!40, rounded corners=1.5pt, inner sep=2pt]
-            at (axis cs:24.8,-93) {$R_{\text{КЗ2}} \approx 25\text{ м}$};
-
-            % Двусторонняя стрелка выигрыша по усилению антенны (+9.85 дБ)
-            \draw[teal!80!black, very thick, Latex-Latex] (axis cs:60,-113.1) -- (axis cs:60,-123.0);
-            \node[anchor=west, font=\scriptsize, text=teal!70!black, fill=white, draw=teal!40, rounded corners=1.5pt, inner sep=2pt]
-            at (axis cs:61.5,-118.0) {$\Delta G = +9.85\text{ дБ}$};
-
-            % Подпись зоны шума
-            \node[anchor=west, font=\scriptsize\itshape, text=red!70!black]
-            at (axis cs:2,-124.2) {Зона подавления сигнала шумом ($\mathrm{SNR} \leqslant 0$ дБ)};
-
-        \end{axis}
-
-% Вторая (правая) ось Y для отношения сигнал/шум SNR = Prx + 118 дБ
-        \begin{axis}[
-            width=0.72\textwidth,
-        height=7.5cm,
-        scale only axis=true,
-        xmin=0, xmax=103,
-        ymin=-10, ymax=68,
-        xtick=\empty,
-        ytick={-10, 0, 8, 18, 28, 38, 48, 58, 68},
-        yticklabels={$-10$, $0$, $+8$, $+18$, $+28$, $+38$, $+48$, $+58$, $+68$},
-        tick label style={font=\footnotesize},
-        label style={font=\small},
-        ylabel={Отношение сигнал/шум $\mathrm{SNR}$, дБ},
-        axis y line*=right,
-        axis x line=none
-        ]
-        \end{axis}
-    \end{tikzpicture}
-    \caption{Совмещенные зависимости мощности принимаемого сигнала $P_{rx}$ (левая ось) и отношения сигнал/шум $\mathrm{SNR}$ (правая ось) от дистанции $R$ для двух типов антенн}
-    \label{fig:graph_prx_snr}
+    % Замените на имя вашего файла с графиком
+    \includegraphics[width=1.0\textwidth]{images/cw_plan}
+    \caption{Результаты сканирования помещения в непрерывном режиме (CW, $P = 4.0\text{ Вт}$, $S = 40\text{ дБ}$)}
+    \label{fig:cw_plan}
 \end{figure}
 
-\section{Влияние полосы демодулятора на качество изображения}
+Для уточнения координат и глубины залегания из уравнений \eqref{eq:p2f} и \eqref{eq:dbm} выражается расстояние $R$ от антенны локатора до закладки через измеренный уровень второй гармоники $L_{2f}$:
+\begin{equation*}
+    P_{2f} = 10^{\frac{L_{2f} - 30}{10}}\;[\text{Вт}],
+\end{equation*}
+\begin{equation}
+    R = \sqrt[6]{\frac{(P_{\text{изл}} G_{\text{изл}})^2 G_{\text{пр }2f} \cdot \lambda_{2f}^2 \cdot \sigma_2}{(4\pi)^4 P_{2f}} K_{\text{пот}}} = 10^{\frac{-89.49 - L_{2f}}{60}}\;[\text{м}].
+    \label{eq:r_cw}
+\end{equation}
 
-Результаты исследования влияния полосы пропускания фильтра демодулятора $\mathrm{BW}$ при $R = 10\text{ м}$ ($9.9\text{ м}$) и направленной антенне приведены в таблице~\ref{tab:exp3_bw}.
+С учетом положения внутренних границ стен (левая $X = 0.30\text{ м}$, правая $X = 4.70\text{ м}$, нижняя $Y = 0.30\text{ м}$, верхняя $Y = 3.70\text{ м}$) рассчитаны скорректированные координаты и глубина залегания каждой закладки (таблица~\ref{tab:res_cw}).
 
 \begin{table}[H]
     \small
     \renewcommand{\arraystretch}{1.3}
     \centering
-    \begin{tabularx}{\textwidth}{|c|X|X|}
+    \begin{tabularx}{\textwidth}{|c|Y|Y|Y|Y|Y|Y|Y|}
         \hline
-        Полоса $\mathrm{BW}$, МГц & Качество изображения & Уровень шума и форма импульсов на осциллограмме \\ \hline
-        3 & Плохое, картинка смазана, края полос размыты & Минимальный, фронты прямоугольных импульсов сильно сглажены. \\ \hline
-        10 & Четкое, оптимальное, виден небольшой шум & Низкий, прямоугольная форма импульсов сохранена, малые флуктуации шума. \\ \hline
-        20 & Среднее, больше шума & Умеренный, заметные шумовые выбросы на вершинах импульсов и в паузах. \\ \hline
-        60 & Плохое, видимость значительно ухудшилась & Высокий, желтая линия сильно скачет из-за широкополосного шума. \\ \hline
-        100 & Очень плохое, едва видно & Максимальный, сильные хаотические скачки линии, импульсы тонут в шуме. \\ \hline
+        № & Коорд.\ & Коорд.\ & Уровень $2f$, & Уровень $3f$, & Корр.\ & Корр.\ & Глубина \\
+        метки & $X$, м & $Y$, м & дБм & дБм & коорд. $X$, м & коорд. $Y$, м & залегания, м \\
+        \hline
+        M1 & $0.32$ & $0.99$ & $-34.3$ & $-56.9$ & $0.20$ & $0.99$ & $0.10$ \\
+        \hline
+        M2 & $0.31$ & $2.79$ & $-32.9$ & $-55.4$ & $0.20$ & $2.79$ & $0.10$ \\
+        \hline
+        M3 & $0.51$ & $3.67$ & $-36.9$ & $-58.0$ & $0.51$ & $3.80$ & $0.10$ \\
+        \hline
+        M4 & $2.09$ & $3.67$ & $-36.9$ & $-59.1$ & $2.09$ & $3.80$ & $0.10$ \\
+        \hline
+        M5 & $3.78$ & $3.67$ & $-37.2$ & $-58.7$ & $3.78$ & $3.80$ & $0.10$ \\
+        \hline
+        M6 & $4.69$ & $3.00$ & $-15.2$ & $-33.0$ & $4.75$ & $3.00$ & $0.05$ \\
+        \hline
+        M7 & $4.69$ & $1.18$ & $-31.8$ & $-54.1$ & $4.80$ & $1.18$ & $0.10$ \\
+        \hline
+        M8 & $4.20$ & $0.33$ & $-36.8$ & $-58.9$ & $4.20$ & $0.20$ & $0.10$ \\
+        \hline
+        M9 & $2.45$ & $0.31$ & $-34.0$ & $-54.1$ & $2.45$ & $0.19$ & $0.11$ \\
+        \hline
+        M10 & $1.01$ & $0.32$ & $-34.4$ & $-57.0$ & $1.01$ & $0.20$ & $0.10$ \\
+        \hline
     \end{tabularx}
-    \caption{Зависимость качества перехваченного изображения от полосы демодулятора}
-    \label{tab:exp3_bw}
+    \caption{Результаты поиска нелинейных элементов в непрерывном режиме}
+    \label{tab:res_cw}
 \end{table}
 
-\section{Влияние полосы ПЧ вольтметра на чувствительность}
+\section{Поиск закладных устройств в импульсном режиме}
 
-Результаты измерений напряжения на частоте сигнала ($148.50003\text{ МГц}$) и на свободной от сигнала частоте ($155.0\text{ МГц}$) при $R = 50\text{ м}$ ($50.5\text{ м}$) сведены в таблицу~\ref{tab:exp4_if} и отображены на графике (рисунок~\ref{fig:graph_smv_if}).
+При переключении в импульсный режим вблизи стен приемник при стандартной чувствительности $40\text{ дБ}$ переходил в насыщение ($0.0\text{ дБм}$).
+Для устранения перегрузки чувствительность была снижена до $S = 35\text{ дБ}$.
+Обнаружены те же 10 закладных устройств (рис.~\ref{fig:pulse_plan}).
+
+\begin{figure}[H]
+    \centering
+    % Замените на имя вашего файла с графиком
+    \includegraphics[width=1.0\textwidth]{images/pulse_plan}
+    \caption{Результаты сканирования помещения в импульсном режиме}
+    \label{fig:pulse_plan}
+\end{figure}
+
+С учетом поправки на снижение чувствительности ($L_{2f}^{\text{прив}} = L_{2f}^{\text{изм}} + 5\text{ дБ}$) расчет расстояния $R$ в импульсном режиме выполняется по формуле:
+\begin{equation}
+    R = 10^{\frac{-53.93 - (L_{2f}^{\text{изм}} + 5)}{60}} = 10^{\frac{-58.93 - L_{2f}^{\text{изм}}}{60}}\;[\text{м}].
+    \label{eq:r_pulse}
+\end{equation}
+
+Результаты поиска и уточнения координат сведены в таблицу~\ref{tab:res_pulse}.
+Для наиболее неглубокой закладки M6 с глубиной $0.05\text{ м}$ даже при чувствительности $35\text{ дБ}$ сохраняется насыщение приемника $0.0\text{ дБм}$, что позволяет получить оценку расстояния сверху ($R \leqslant 0.104\text{ м}$, глубина $\leqslant 0.09\text{ м}$).
 
 \begin{table}[H]
     \small
     \renewcommand{\arraystretch}{1.3}
     \centering
-    \begin{tabularx}{\textwidth}{|Y|Y|Y|Y|}
+    \begin{tabularx}{\textwidth}{|c|Y|Y|Y|Y|Y|Y|Y|}
         \hline
-        Полоса ПЧ, кГц & $U(f_{pixels} = 148.5\text{ МГц})$, мкВ & $U(155\text{ МГц, шум})$, мкВ & $\Delta U$ (сигнал), мкВ \\ \hline
-        200 & $0.71$ & $0.41$ & $0.30$ \\ \hline
-        10 & $0.60$ & $0.09$ & $0.51$ \\ \hline
-        3 & $0.59$ & $0.05$ & $0.54$ \\ \hline
-        1 & $0.59$ & $0.03$ & $0.56$ \\ \hline
-        0.5 & $0.59$ & $0.02$ & $0.57$ \\ \hline
-        0.2 & $0.59$ & $0.02$ & $0.57$ \\ \hline
+        № & Коорд.\ & Коорд.\ & Уровень $2f$, & Уровень $3f$, & Корр.\ & Корр.\ & Глубина \\
+        метки & $X$, м & $Y$, м & дБм & дБм & коорд. $X$, м & коорд. $Y$, м & залегания, м \\
+        \hline
+        M1 & $0.31$ & $0.99$ & $-2.5$ & $-7.2$ & $0.20$ & $0.99$ & $0.10$ \\
+        \hline
+        M2 & $2.08$ & $3.69$ & $-0.8$ & $-5.2$ & $2.08$ & $3.80$ & $0.10$ \\
+        \hline
+        M3 & $0.51$ & $3.69$ & $-0.9$ & $-5.1$ & $0.51$ & $3.80$ & $0.10$ \\
+        \hline
+        M4 & $0.31$ & $2.80$ & $-0.6$ & $-5.2$ & $0.20$ & $2.80$ & $0.10$ \\
+        \hline
+        M5 & $3.82$ & $3.69$ & $-1.6$ & $-6.1$ & $3.82$ & $3.80$ & $0.10$ \\
+        \hline
+        M6 & $4.69$ & $3.00$ & $0.0$ & $0.0$ & $\leqslant 4.79$ & $3.00$ & $\leqslant 0.09$ \\
+        \hline
+        M7 & $4.70$ & $1.17$ & $-0.8$ & $-5.0$ & $4.81$ & $1.17$ & $0.11$ \\
+        \hline
+        M8 & $4.20$ & $0.31$ & $-0.4$ & $-4.8$ & $4.20$ & $0.20$ & $0.10$ \\
+        \hline
+        M9 & $2.47$ & $0.30$ & $-1.2$ & $-5.2$ & $2.47$ & $0.19$ & $0.11$ \\
+        \hline
+        M10 & $1.00$ & $0.31$ & $-0.6$ & $-5.2$ & $1.00$ & $0.20$ & $0.10$ \\
+        \hline
     \end{tabularx}
-    \caption{Влияние полосы ПЧ вольтметра на чувствительность ($R = 50\text{ м}$, Направленная антенна)}
-    \label{tab:exp4_if}
+    \caption{Результаты поиска нелинейных элементов в импульсном режиме}
+    \label{tab:res_pulse}
+\end{table}
+\begin{flushleft}
+    Примечание: приемник находится в режиме насыщения шкалы $0.0\text{ дБм}$ вследствие малой глубины залегания цели --- $0.05\text{ м}$.
+\end{flushleft}
+
+\section{Исследование зависимости уровней гармоник от расстояния}
+
+Для снятия зависимости уровней $2f$ и $3f$ от расстояния выбрана закладка M1 с координатами $(0.20;\; 1.00)\text{ м}$.
+Антенна локатора перемещалась перпендикулярно левой стене вдоль линии $Y \approx 1.00\text{ м}$ при чувствительности $40\text{ дБ}$.
+Результаты измерений в обоих режимах представлены в таблице~\ref{tab:dist}, а сравнительные графики эксперимента и теории --- на рисунках~\ref{fig:graph_cw} и~\ref{fig:graph_pulse}.
+
+\begin{table}[H]
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{|c|Y|Y|c|Y|Y|}
+        \hline
+        \multicolumn{3}{|c|}{Непрерывный режим (CW, 4 Вт)} & \multicolumn{3}{c|}{Импульсный режим (240 Вт)} \\
+        \hline
+        $R$, м $(X; Y)$ & $L_{2f}$, дБм & $L_{3f}$, дБм & $R$, м $(X; Y)$ & $L_{2f}$, дБм & $L_{3f}$, дБм \\
+        \hline
+        $0.12$ $(0.32;\; 0.99)$ & $-34.3$ & $-56.9$ & $0.12$ $(0.32;\; 0.99)$ & $0.0$ & $-3.5$ \\
+        \hline
+        $0.20$ $(0.40;\; 0.99)$ & $-47.8$ & $-65.7$ & $0.20$ $(0.40;\; 0.99)$ & $-12.3$ & $-12.3$ \\
+        \hline
+        $0.31$ $(0.51;\; 1.00)$ & $-58.7$ & $-74.7$ & $0.30$ $(0.50;\; 0.99)$ & $-22.7$ & $-20.7$ \\
+        \hline
+        $0.40$ $(0.60;\; 0.99)$ & $-65.7$ & $-82.2$ & $0.40$ $(0.60;\; 0.99)$ & $-30.1$ & $-28.8$ \\
+        \hline
+        $0.51$ $(0.71;\; 0.97)$ & $-105.0$ & $-90.8$ & $0.50$ $(0.70;\; 0.99)$ & $-68.9$ & $-36.8$ \\
+        \hline
+        $0.61$ $(0.81;\; 1.00)$ & $-110.0$ & $-110.0$ & $0.60$ $(0.80;\; 0.99)$ & $-110.0$ & $-110.0$ \\
+        \hline
+    \end{tabularx}
+    \caption{Экспериментальные уровни гармоник закладки M1 от расстояния $R$ ($S = 40\text{ дБ}$)}
+    \label{tab:dist}
 \end{table}
 
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}
-        \begin{semilogxaxis}[
-            width=0.8\textwidth,
-        height=6.8cm,
-        scale only axis=true,
-        clip mode=individual,
-        xmin=0.15, xmax=280,
-        ymin=0, ymax=0.92,
-        xtick={0.2, 0.5, 1, 3, 10, 200},
-        xticklabels={$0.2$, $0.5$, $1$, $3$, $10$, $200$},
-        ytick={0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9},
-        tick label style={font=\footnotesize},
-        label style={font=\small},
-        xlabel={Полоса ПЧ вольтметра $dF$, кГц (логарифмическая шкала)},
-        ylabel={Напряжение на табло вольтметра $U$, мкВ},
+        \begin{axis}[
+            width=0.92\textwidth,
+        height=7.5cm,
+        xlabel={Расстояние от антенны до закладки $R$, м},
+        ylabel={Уровень сигнала $L$, дБм},
+        xmin=0.05, xmax=0.65,
+        ymin=-115, ymax=-15,
+        xtick={0.1, 0.2, 0.3, 0.4, 0.5, 0.6}, % Удобный шаг без наездов текста
+        minor x tick num=1, % Оставляем промежуточные линии сетки (по 0.05)
+        xticklabel style={
+            /pgf/number format/fixed,
+            /pgf/number format/precision=2
+        },
         grid=both,
-        grid style={line width=.1pt, draw=gray!20},
-        major grid style={line width=.4pt, draw=gray!40},
+        major grid style={line width=0.4pt, draw=gray!40},
+        minor grid style={line width=0.2pt, draw=gray!20},
+        legend cell align=left, % Выравнивание текста легенды по левому краю
         legend style={
-            at={(0.02,0.97)},
-            anchor=north west,
-            fill=white,
-            fill opacity=0.95,
-            draw=gray!60,
-            rounded corners=2pt,
+            at={(0.98,0.98)},
+            anchor=north east,
             font=\scriptsize,
-            cells={anchor=west}
+            fill=white,
+            fill opacity=0.9,
+            text opacity=1 % Чтобы сам текст не бледнел
         }
             ]
-
-            % 1. Закрашенная область собственного шума под синей кривой
-            \addplot[
-                fill=blue!10,
-                draw=none,
-                opacity=0.7,
-                forget plot
-            ] coordinates {
-                (0.2, 0.02) (0.5, 0.02) (1, 0.03) (3, 0.05) (10, 0.09) (200, 0.41)
-            } \closedcycle;
-
-            % 2. Суммарное напряжение на частоте сигнала 148,5 МГц (сигнал + шум)
-            \addplot[
-                color=red!85!black,
-                mark=square*,
-                mark options={fill=red!85!black, scale=1.05},
-                line width=1.4pt
-            ] coordinates {
-                (0.2, 0.59) (0.5, 0.59) (1, 0.59) (3, 0.59) (10, 0.60) (200, 0.71)
+            % 2f теория
+            \addplot[color=green!55!black, very thick, smooth, mark=none] coordinates {
+                (0.10, -29.49) (0.20, -47.55) (0.30, -58.12) (0.40, -65.61) (0.50, -71.43)
             };
-            \addlegendentry{$U(148.5\text{ МГц})$ — смесь «сигнал + шум»}
+            \addlegendentry{$2f$ теория}
 
-            % 3. Выделенный сигнал \Delta U
-            \addplot[
-                color=teal!80!black,
-                dashed,
-                mark=triangle*,
-                mark options={solid, fill=teal!80!black, scale=1.3},
-                line width=1.4pt
-            ] coordinates {
-                (0.2, 0.57) (0.5, 0.57) (1, 0.56) (3, 0.54) (10, 0.51) (200, 0.30)
+            % 2f эксперимент
+            \addplot[color=green!55!black, thick, dashed, mark=*, mark options={solid, scale=0.9}] coordinates {
+                (0.12, -34.3) (0.20, -47.8) (0.31, -58.7) (0.40, -65.7) (0.51, -105.0) (0.61, -110.0)
             };
-            \addlegendentry{$\Delta U = U(148.5) - U(155.0)$ — выделенный сигнал}
+            \addlegendentry{$2f$ эксперимент}
 
-            % 4. Собственный шум вольтметра на частоте 155,0 МГц
-            \addplot[
-                color=blue!85!black,
-                mark=*,
-                mark options={fill=blue!85!black, scale=1.05},
-                line width=1.4pt
-            ] coordinates {
-                (0.2, 0.02) (0.5, 0.02) (1, 0.03) (3, 0.05) (10, 0.09) (200, 0.41)
+            % 3f теория
+            \addplot[color=red!75!black, very thick, smooth, mark=none] coordinates {
+                (0.10, -52.98) (0.20, -77.07) (0.30, -91.15) (0.40, -101.15) (0.50, -108.90)
             };
-            \addlegendentry{$U(155.0\text{ МГц})$ — собственный шум вольтметра}
+            \addlegendentry{$3f$ теория}
 
-            % --- ВЫНОСКИ И СТРЕЛКИ НА ПЕРЕДНЕМ ПЛАНЕ ---
+            % 3f эксперимент
+            \addplot[color=red!75!black, thick, dashed, mark=square*, mark options={solid, scale=0.9}] coordinates {
+                (0.12, -56.9) (0.20, -65.7) (0.31, -74.7) (0.40, -82.2) (0.51, -90.8) (0.61, -110.0)
+            };
+            \addlegendentry{$3f$ эксперимент}
 
-            % Стрелка большой разности \Delta U при узкой полосе (dF = 0.5 кГц)
-            \draw[teal!80!black, very thick, Latex-Latex] (axis cs:0.5, 0.03) -- (axis cs:0.5, 0.58);
-            \node[anchor=west, font=\scriptsize, text=teal!75!black, fill=white, draw=teal!40, rounded corners=1.5pt, inner sep=2pt]
-            at (axis cs:0.58, 0.30) {$\Delta U = 0.57\text{ мкВ}$ (высокая чувствительность)};
+            % Граница зоны поиска R = 0.5 м
+            \addplot[color=blue!70!black, dashdotted, thick] coordinates {(0.50, -115) (0.50, -15)};
+            \addlegendentry{Граница зоны поиска ($R = 0.5\text{ м}$)}
 
-            % Стрелка малой разности \Delta U при широкой полосе (dF = 200 кГц)
-            \draw[red!80!black, very thick, Latex-Latex] (axis cs:200, 0.42) -- (axis cs:200, 0.70);
-            \node[anchor=east, font=\scriptsize, text=red!80!black, fill=white, draw=red!40, rounded corners=1.5pt, inner sep=2pt]
-            at (axis cs:165, 0.56) {$\Delta U = 0.30\text{ мкВ}$};
-
-            % Подпись роста шума
-            \node[anchor=south east, font=\scriptsize\itshape, text=blue!80!black]
-            at (axis cs:185, 0.04) {Рост теплового шума $\sim \sqrt{dF}$};
-
-        \end{semilogxaxis}
+            % Порог шумов -110 дБм
+            \addplot[color=black, dotted, thick] coordinates {(0.05, -110) (0.65, -110)};
+            \addlegendentry{Уровень шумов ($-110\text{ дБм}$)}
+        \end{axis}
     \end{tikzpicture}
-    \caption{Зависимость измеренного напряжения вольтметра SMV-8.5 от полосы пропускания ПЧ при $R = 50\text{ м}$}
-    \label{fig:graph_smv_if}
+    \caption{Сравнение теоретических и экспериментальных зависимостей в непрерывном режиме}
+    \label{fig:graph_cw}
 \end{figure}
 
-\section{Определение контролируемой зоны}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.92\textwidth,
+        height=7.5cm,
+        xlabel={Расстояние от антенны до закладки $R$, м},
+        ylabel={Уровень сигнала $L$, дБм},
+        xmin=0.05, xmax=0.65,
+        ymin=-115, ymax=12,
+        xtick={0.1, 0.2, 0.3, 0.4, 0.5, 0.6},
+        minor x tick num=1,
+        xticklabel style={
+            /pgf/number format/fixed,
+            /pgf/number format/precision=2
+        },
+        grid=both,
+        major grid style={line width=0.4pt, draw=gray!40},
+        minor grid style={line width=0.2pt, draw=gray!20},
+        legend cell align=left,
+        legend style={
+            at={(0.98,0.98)},
+            anchor=north east,
+            font=\scriptsize,
+            fill=white,
+            fill opacity=0.9,
+            text opacity=1
+        }
+            ]
+            % 2f теория
+            \addplot[color=green!55!black, very thick, smooth, mark=none] coordinates {
+                (0.10, 6.07) (0.20, -11.99) (0.30, -22.55) (0.40, -30.05) (0.50, -35.87)
+            };
+            \addlegendentry{$2f$ теория}
 
-При оптимальной полосе демодулятора $\mathrm{BW} = 10\text{ МГц}$ и полосе ПЧ $dF = 0.2\text{ кГц}$ экспериментально определены предельные расстояния $R_{\text{КЗ}}$, на которых перехваченное изображение перестает распознаваться на Экране 2:
-\begin{itemize}
-    \item Для всенаправленной антенны: $R_{\text{КЗ эксп 1}} = 9.9\text{ м} \approx 10\text{ м}$.
-    \item Для направленной антенны: $R_{\text{КЗ эксп 2}} = 23.8 \dots 24.8\text{ м} \approx 25\text{ м}$.
-\end{itemize}
+            % 2f эксперимент
+            \addplot[color=green!55!black, thick, dashed, mark=*, mark options={solid, scale=0.9}] coordinates {
+                (0.12, 0.0) (0.20, -12.3) (0.30, -22.7) (0.40, -30.1) (0.5001, -68.9) (0.60, -110.0)
+            };
+            \addlegendentry{$2f$ эксперимент}
+
+            % 3f теория
+            \addplot[color=red!75!black, very thick, smooth, mark=none] coordinates {
+                (0.10, 0.36) (0.20, -23.72) (0.30, -37.81) (0.40, -47.80) (0.50, -55.56)
+            };
+            \addlegendentry{$3f$ теория}
+
+            % 3f эксперимент
+            \addplot[color=red!75!black, thick, dashed, mark=square*, mark options={solid, scale=0.9}] coordinates {
+                (0.12, -3.5) (0.20, -12.3) (0.30, -20.7) (0.40, -28.8) (0.5001, -36.8) (0.60, -110.0)
+            };
+            \addlegendentry{$3f$ эксперимент}
+
+            % Граница зоны поиска R = 0.5 м
+            \addplot[color=blue!70!black, dashdotted, thick] coordinates {(0.50, -115) (0.50, 12)};
+            \addlegendentry{Граница зоны поиска ($R = 0.5\text{ м}$)}
+
+            % Порог насыщения и шумов
+            \addplot[color=black, dotted, thick] coordinates {(0.05, -110) (0.65, -110)};
+            \addlegendentry{Уровень шумов ($-110\text{ дБм}$)}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Сравнение теоретических и экспериментальных зависимостей в импульсном режиме}
+    \label{fig:graph_pulse}
+\end{figure}
