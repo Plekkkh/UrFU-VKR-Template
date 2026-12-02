@@ -174,3 +174,9 @@
 \newcommand{\code}[1]{\mbox{\texttt{#1}}}
 
 \emergencystretch=3em % Разрешает дополнительное растяжение пробелов для предотвращения Overfull \hbox
+
+\newcommand{\topimg}[2][0.33\textheight]{%
+    \raisebox{\dimexpr-\height+\ht\strutbox\relax}{%
+        \includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}%
+    }%
+}

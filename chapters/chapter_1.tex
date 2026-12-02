@@ -31,93 +31,106 @@
 \hline
 \endfoot
 
-Хостовая машина (Windows) / VMware Workstation &
-Настройки ВМ \texttt{Preloader} (Shared Folders) &
-Открыть свойства ВМ \texttt{Preloader}, перейти на вкладку Options -- Shared Folders, выбрать Always enabled, нажать Add\ldots и подключить общую папку хоста для обмена файлами с ВМ. &
-Общий каталог хоста, доступный в ВМ по пути \texttt{/mnt/\allowbreak hgfs}. \\
+Win10 &
+Файловая система NTFS / интерфейс Advanced Security Settings (п. 3.1.1) &
+Создать каталог \texttt{C:\textbackslash{}\allowbreak Workspace} и текстовый файл \texttt{file.txt}. Проверить исходные эффективные права пользователя \texttt{User1} на вкладке Effective Access. Отключить наследование списков контроля доступа (Disable inheritance -- Remove all inherited permissions from this object). Последовательно настроить комбинации разрешений (Allow) и запретов (Deny) права чтения (Read) на уровне каталога и файла для пользователя \texttt{User1} и группы \texttt{Users}. &
+Объекты:\par
+\texttt{C:\textbackslash{}\allowbreak Workspace}\par
+\texttt{C:\textbackslash{}\allowbreak Workspace\textbackslash{}\allowbreak file.txt}\par
+\vspace{3pt}
+Субъекты доступа:\par
+Пользователь: \texttt{User1}\par
+Группа: \texttt{Users}\par
+Проверяемое право: \texttt{Read} \\
 \hline
 
-Preloader (Debian 10) &
-Терминал ОС (файловая система и эмулятор QEMU/OVMF) &
-Войти под учетной записью \texttt{root}. При необходимости смонтировать общую папку. Создать каталог \texttt{test-uefi} и подкаталог \texttt{hd-contents}, скопировать образ прошивки OVMF (\texttt{bios.bin}) и приложение \texttt{HelloWorld.efi}. Запустить эмуляцию UEFI в QEMU. &
-Учетные данные: \texttt{root} / \texttt{P@ssw0rd}\par
-\vspace{4pt}
+Win10 &
+ACL файла \texttt{file.txt}, консоль \texttt{cmd.exe}, редактор \texttt{notepad.exe}, утилита \texttt{procmon.exe} (п. 3.1.2) &
+Назначить пользователю \texttt{User1} полный доступ (Full control) к файлу \texttt{file.txt}. Запустить \texttt{cmd.exe} от имени \texttt{User1}, выполнить \texttt{pause >> file.txt}. Повторно запустить \texttt{pause >> file.txt} и до нажатия клавиши заблокировать доступ \texttt{User1} к файлу \texttt{file.txt}, после чего нажать клавишу. Повторить эксперимент с открытым файлом в \texttt{notepad.exe}. Настроить фильтры в \texttt{C:\textbackslash{}\allowbreak Utils\textbackslash{}\allowbreak sysinternals\textbackslash{}\allowbreak procmon.exe} для анализа обращений к \texttt{file.txt}. &
+Команды в сеансе \texttt{User1}:\par
+\texttt{echo pwned! > file.txt}\par
+\texttt{pause >> file.txt}\par
+\texttt{type file.txt}\par
+\texttt{notepad.exe file.txt}\par
+\vspace{3pt}
+Фильтры Process Monitor:\par
+\texttt{Path contains file.txt then Include}\par
+\texttt{Operation is QueryDirectory then Exclude} \\
+\hline
+
+Win10 &
+Дополнительные параметры безопасности (Advanced Permissions) файла \texttt{file.txt} (п. 3.1.3) &
+В окне Permission Entry для \texttt{file.txt} перейти к Show advanced permissions и оставить пользователю \texttt{User1} только одно разрешение \texttt{List folder / read data} (сняв все остальные флаги, включая \texttt{Read attributes}). Проанализировать запрашиваемую маску доступа в \texttt{procmon.exe} при попытке чтения файла. &
+Субъект: \texttt{User1}\par
+Тип: \texttt{Allow}\par
+Разрешение: только \texttt{List folder / read data} \\
+\hline
+
+Win10 &
+Оснастка Computer Management -- Local Users and Groups (\texttt{lusrmgr.msc}) (п. 3.2.1) &
+Создать трех локальных пользователей с отключенной опцией смены пароля при следующем входе в систему. Создать три локальные группы и распределить пользователей по соответствующим группам. &
+Пароль учетных записей: \texttt{P@ssw0rd}\par
+\vspace{3pt}
+Пользователи и группы:\par
+\texttt{IvanovI} (Иван Иванов) -- \texttt{Full-time employee}\par
+\texttt{PetrovP} (Петр Петров) -- \texttt{Temporary contract}\par
+\texttt{SidorovS} (Сидоров Степан) -- \texttt{Trainees} \\
+\hline
+
+Win10 &
+Списки контроля доступа (ACL) каталогов \texttt{Workspace}, \texttt{Temp}, \texttt{Lib}, \texttt{Projects} (п. 3.2.2) &
+Создать в \texttt{C:\textbackslash{}\allowbreak Workspace} подкаталоги \texttt{Temp}, \texttt{Lib}, \texttt{Projects}. Отключить наследование и настроить правила доступа в соответствии с заданной политикой безопасности для групп \texttt{Full-time employee}, \texttt{Temporary contract}, \texttt{Trainees}, \texttt{Users}, \texttt{CREATOR OWNER} и запретом доступа для администратора. &
+Настроенные записи ACL:\par
+1. \texttt{C:\textbackslash{}\allowbreak Workspace}:\par
+-- Deny \texttt{Administrator}: Full control (This folder, subfolders and files);\par
+-- Allow \texttt{Users}: Read \& execute (This folder only).\par
+2. \texttt{C:\textbackslash{}\allowbreak Workspace\textbackslash{}\allowbreak Temp}:\par
+-- Deny \texttt{Administrator}: Full control;\par
+-- Allow \texttt{Full-time employee}, \texttt{Temporary contract}: Special -- Create folders / Read \& execute (This folder only);\par
+-- Allow \texttt{CREATOR OWNER}: Full control (Subfolders and files only).\par
+3. \texttt{C:\textbackslash{}\allowbreak Workspace\textbackslash{}\allowbreak Projects}:\par
+-- Deny \texttt{Administrator}: Full control;\par
+-- Allow \texttt{Full-time employee}: Special -- Create folders / Read \& execute (This folder only) и Read, write \& execute без смены ACL (Subfolders and files only);\par
+-- Allow \texttt{Temporary contract}: Read \& execute (This folder, subfolders and files).\par
+4. \texttt{C:\textbackslash{}\allowbreak Workspace\textbackslash{}\allowbreak Lib}:\par
+-- Deny \texttt{Administrator}: Full control;\par
+-- Allow \texttt{Users}: Read \& execute (This folder, subfolders and files). \\
+\hline
+
+Win10 &
+Системный реестр Windows (\texttt{regedit.exe}) (п. 3.3.1) &
+Открыть редактор реестра, перейти в раздел политик системы, присвоить параметру \texttt{EnableLUA} значение \texttt{0} для отключения UAC и перезагрузить виртуальную машину. &
+Путь в реестре:\par
+\texttt{HKEY\_LOCAL\_MACHINE\textbackslash{}\allowbreak SOFTWARE\textbackslash{}\allowbreak Microsoft\textbackslash{}\allowbreak Windows\textbackslash{}\allowbreak CurrentVersion\textbackslash{}\allowbreak Policies\textbackslash{}\allowbreak System}\par
+Параметр: \texttt{EnableLUA = 0} \\
+\hline
+
+Win10 &
+Локальная политика безопасности (\texttt{secpol.msc}) и свойства \texttt{C:\textbackslash{}\allowbreak Workspace} (п. 3.3.2) &
+В оснастке Local Security Policy перейти в Local Policies -- User Rights Assignment и добавить пользователя \texttt{User1} в политику \texttt{Take ownership of files or other objects}. Обновить политику и перезайти в сеанс \texttt{User1}. От имени \texttt{User1} сменить владельца \texttt{C:\textbackslash{}\allowbreak Workspace} на \texttt{User1} и восстановить полный доступ (Full control). &
 Команды:\par
-\texttt{mount /mnt/hgfs}\par
-\texttt{mkdir -p \textasciitilde{}/test-uefi/\allowbreak hd-contents}\par
-\texttt{cp /usr/\allowbreak share/\allowbreak ovmf/\allowbreak OVMF.fd \textasciitilde{}/test-uefi/\allowbreak bios.bin}\par
-\texttt{cp /usr/\allowbreak src/\allowbreak edk2/\allowbreak Build/\allowbreak MdeModule/\allowbreak DEBUG\_GCC5/\allowbreak X64/\allowbreak HelloWorld.efi \textasciitilde{}/test-uefi/\allowbreak hd-contents/}\par
-\texttt{cd \textasciitilde{}/test-uefi}\par
-\texttt{qemu-system-x86\_64 -pflash bios.bin -net none -hda fat:rw:hd-contents} \\
-\hline
-
-
-Хостовая машина (Windows) &
-Windows PowerShell (командлеты PKI: \texttt{New-\allowbreak SelfSigned\allowbreak Certificate}, \texttt{Export-\allowbreak Certificate}, \texttt{Export-\allowbreak PfxCertificate}) &
-Создать рабочий каталог для ключевой информации (\texttt{lab1-uefi\_keys}). Сгенерировать самоподписанный корневой сертификат Platform Key (\texttt{Test\_PK}), затем выпустить и подписать им сертификат подписи кода Key Exchange Key (\texttt{Test\_KEK}). Экспортировать оба сертификата в DER-формат (\texttt{.cer}) для импорта в UEFI и экспортировать \texttt{Test\_KEK} с закрытым ключом в контейнер \texttt{.pfx}. (Использован PowerShell вместо устаревшей утилиты \texttt{makecert.exe}.) &
-Пароль: \texttt{P@ssw0rd}\par
-\vspace{4pt}
-\texttt{\$pwd = ConvertTo-SecureString -String "P@ssw0rd" -Force -AsPlainText}\par
+\texttt{gpupdate /force}\par
+\texttt{whoami /all}\par
 \vspace{3pt}
-\texttt{\$pk = New-\allowbreak SelfSigned\allowbreak Certificate -Subject "CN=Test\_PK" -Type Custom -KeySpec Signature -KeyAlgorithm RSA -KeyLength 2048 -HashAlgorithm SHA256 -KeyUsage CertSign, CRLSign, DigitalSignature -TextExtension @("2.5.29.19=\allowbreak\{critical\}\allowbreak\{text\}ca=true") -KeyExportPolicy Exportable -CertStoreLocation "Cert:\textbackslash{}CurrentUser\textbackslash{}My"}\par
-\vspace{3pt}
-\texttt{\$kek = New-\allowbreak SelfSigned\allowbreak Certificate -Subject "CN=Test\_KEK" -Type CodeSigningCert -Signer \$pk -KeySpec Signature -KeyAlgorithm RSA -KeyLength 2048 -HashAlgorithm SHA256 -KeyExportPolicy Exportable -CertStoreLocation "Cert:\textbackslash{}CurrentUser\textbackslash{}My"}\par
-\vspace{3pt}
-\texttt{Export-Certificate -Cert \$pk -FilePath ".\textbackslash{}TestPK.cer" -Type CERT}\par
-\texttt{Export-Certificate -Cert \$kek -FilePath ".\textbackslash{}TestKEK.cer" -Type CERT}\par
-\texttt{Export-PfxCertificate -Cert \$kek -FilePath ".\textbackslash{}TestKEK.pfx" -Password \$pwd}\par
-\vspace{3pt}
-Файлы: \texttt{TestPK.cer}, \texttt{TestKEK.cer}, \texttt{TestKEK.pfx}. \\
+Привилегия:\par
+\texttt{SeTakeOwnership\allowbreak Privilege}\par
+Новый владелец \texttt{C:\textbackslash{}\allowbreak Workspace}: \texttt{User1} \\
 \hline
 
-Preloader (Debian 10) &
-Файловая система ВМ &
-При остановленной эмуляции QEMU скопировать файлы сертификатов \texttt{TestPK.cer} и \texttt{TestKEK.cer} из общей папки в каталог виртуального диска \texttt{\textasciitilde{}/test-uefi/hd-contents/}. &
-Команда:\par
-\texttt{cp /mnt/\allowbreak hgfs/\allowbreak shared/\allowbreak lab1-uefi\_keys/\allowbreak *.cer \textasciitilde{}/test-uefi/\allowbreak hd-contents/} \\
-\hline
-
-Preloader (эмуляция UEFI в QEMU) &
-Утилита настройки UEFI (OVMF Setup -- Secure Boot Configuration) &
-Выйти из UEFI Shell командой \texttt{exit}. Перейти в Device Manager -- Secure Boot Configuration. Перевести Secure Boot Mode в Custom Mode и открыть Custom Secure Boot Options. Последовательно в пунктах PK Options и KEK Options выбрать Enroll \ldots -- Enroll \ldots Using File, указать соответствующие \texttt{.cer}-файлы и сохранить изменения (Commit Changes and Exit). Перезагрузить эмуляцию. &
-Импортируемые файлы:\par
-PK Options: \texttt{TestPK.cer}\par
-KEK Options: \texttt{TestKEK.cer} \\
-\hline
-
-Хостовая машина (Windows) &
-PowerShell / утилита \texttt{signtool.exe} (Microsoft Windows SDK) &
-Скопировать \texttt{HelloWorld.efi} в каталог с ключами. Подписать файл сертификатом \texttt{Test\_KEK} с указанием SHA-1 отпечатка сертификата (так как контейнер \texttt{.pfx} содержит цепочку сертификатов) и алгоритмом хэширования \texttt{sha256}. Скопировать подписанный файл \texttt{HelloWorld.efi} обратно в каталог \texttt{\textasciitilde{}/test-uefi/hd-contents/} на ВМ \texttt{Preloader}. &
-Команда:\par
-\texttt{.\textbackslash{}signtool.exe sign /ac .\textbackslash{}TestKEK.cer /f .\textbackslash{}TestKEK.pfx /p P@ssw0rd /sha1 \seqsplit{F3C8F724B7C93BD11167370E110C671120E1D7C7} /fd sha256 .\textbackslash{}HelloWorld.efi} \\ % chktex 26
-\hline
-
-Preloader (эмуляция UEFI в QEMU) &
-Утилита настройки UEFI (Custom Secure Boot Options -- DB Options) &
-Вариант А: перейти в Device Manager -- Secure Boot Configuration -- Custom Secure Boot Options -- DB Options -- Enroll Signature -- Enroll Signature Using File, выбрать \texttt{TestKEK.cer}, сохранить и перезагрузить эмуляцию.\par
-\vspace{4pt}
-Вариант Б: удалить запись \texttt{TestKEK.cer} из DB Options (Delete Signature), добавить сигнатуру самого приложения \texttt{HelloWorld.efi} (Enroll Signature Using File -- \texttt{HelloWorld.efi}), сохранить и перезагрузить эмуляцию. &
-Разрешенные сигнатуры (переменная \texttt{db}):\par
-Вариант А: \texttt{TestKEK.cer}\par
-Вариант Б: \texttt{HelloWorld.efi} \\
-\hline
-
-Хостовая машина (Windows) &
-HEX-редактор HxD &
-Открыть подписанный файл \texttt{HelloWorld.efi} в редакторе HxD. Найти строку \texttt{UEFI Hello World!} в кодировке UTF-16, изменить слово \texttt{UEFI} с сохранением длины строки, сохранить файл и скопировать его в \texttt{\textasciitilde{}/test-uefi/hd-contents/} на ВМ \texttt{Preloader}. &
-Изменение строки (UTF-16LE):\par
-Было: \texttt{UEFI Hello World!}\par
-Стало: \texttt{BIOS Hello World!} \\
-\hline
-
-Preloader (эмуляция UEFI в QEMU) &
-Утилита настройки UEFI (Secure Boot Configuration) &
-Открыть настройки UEFI, перейти в Device Manager -- Secure Boot Configuration, снять флаг опции Attempt Secure Boot, сохранить изменения и перезагрузить эмуляцию. &
-Параметр Attempt Secure Boot: отключен (\texttt{[ ]}). \\
+Win10 &
+Каталог \texttt{C:\textbackslash{}\allowbreak MIC} и утилита \texttt{chml.exe} (п. 3.4) &
+Создать каталог \texttt{C:\textbackslash{}\allowbreak MIC}, скопировать в него \texttt{chml.exe}, \texttt{cmd.exe} (под именем \texttt{cmd-low.exe}) и \texttt{hostname.exe} (под именем \texttt{hostname-med.exe}), создать файл \texttt{secret.txt}. Назначить \texttt{cmd-low.exe} низкий уровень целостности (\texttt{low}). Активировать политику запрета чтения вверх (\texttt{-nr}) для \texttt{secret.txt} и запрета запуска вверх (\texttt{-nx}) для \texttt{hostname-med.exe}. &
+Команды:\par
+\texttt{mkdir C:\textbackslash{}\allowbreak MIC}\par
+\texttt{copy C:\textbackslash{}\allowbreak Utils\textbackslash{}\allowbreak MIC\textbackslash{}\allowbreak chml.exe C:\textbackslash{}\allowbreak MIC\textbackslash{}}\par
+\texttt{copy \%WINDIR\%\textbackslash{}\allowbreak System32\textbackslash{}\allowbreak cmd.exe C:\textbackslash{}\allowbreak MIC\textbackslash{}\allowbreak cmd-low.exe}\par
+\texttt{copy \%WINDIR\%\textbackslash{}\allowbreak System32\textbackslash{}\allowbreak hostname.exe C:\textbackslash{}\allowbreak MIC\textbackslash{}\allowbreak hostname-med.exe}\par
+\texttt{chml cmd-low.exe -i:l}\par
+\texttt{chml secret.txt -i:m -nw -nr}\par
+\texttt{chml hostname-med.exe -i:m -nw -nx} \\
 \hline
 \end{tabularx}
 \endgroup
-
 
 \section{Описание проверок}
 
@@ -140,40 +153,56 @@ Preloader (эмуляция UEFI в QEMU) &
 \hline
 \endfoot
 
-1. В базовой конфигурации (до активации Secure Boot) перейти на раздел \texttt{fs0:}, просмотреть содержимое (\texttt{dir}) и запустить неподписанное приложение \texttt{HelloWorld.efi}. &
-Приложение успешно запускается и выводит строку \texttt{UEFI Hello World!}. \\
+1. Проверить исходные эффективные права доступа пользователя \texttt{User1} к каталогу \texttt{C:\textbackslash{}Workspace} до отключения наследования. &
+У пользователя \texttt{User1} присутствуют права на чтение, создание файлов и подкаталогов, унаследованные от корневого каталога \texttt{C:\textbackslash{}} через группу \texttt{Authenticated Users}. \\
 \hline
 
-2. В UEFI Shell проверить значение переменной \texttt{SetupMode} командой \texttt{setvar SetupMode} до установки ключа PK. &
-Переменная \texttt{SetupMode} имеет значение \texttt{01} (система находится в режиме настройки -- Setup Mode). \\
+2. Отключить наследование на \texttt{C:\textbackslash{}Workspace} с удалением унаследованных ACE и проверить приоритет применения разрешающих и запрещающих правил для \texttt{User1} и группы \texttt{Users}. &
+При отсутствии разрешающих ACE или наличии запрещающих правил (Deny) эффективные права \texttt{User1} отсутствуют. Явные правила на файле приоритетнее унаследованных от каталога, а Deny приоритетнее Allow на одном уровне. \\
 \hline
 
-3. После импорта ключей PK и KEK и перезагрузки проверить переменную \texttt{SetupMode} и попытаться запустить неподписанный файл \texttt{HelloWorld.efi}. &
-Переменная \texttt{SetupMode} имеет значение \texttt{00} (User Mode). Запуск заблокирован, выводится сообщение \texttt{Command Error Status: Security Violation}. \\
+3. Запустить \texttt{pause >> file.txt} от имени \texttt{User1}, заблокировать доступ к \texttt{file.txt} до нажатия клавиши, затем нажать клавишу и попробовать запустить команду повторно. &
+Вторая строка успешно записывается в \texttt{file.txt} по уже открытому дескриптору, а при третьем запуске команды выводится ошибка \texttt{Access is denied}. \\
 \hline
 
-4. На хостовой машине Windows открыть свойства подписанного файла \texttt{HelloWorld.efi} на вкладке «Цифровые подписи». &
-В списке отображается цифровая подпись от имени \texttt{Test\_KEK} с алгоритмом хэширования \texttt{sha256}. \\
+4. Открыть \texttt{file.txt} в \texttt{notepad.exe} от имени \texttt{User1}, заблокировать доступ к файлу, внести изменения и попытаться сохранить файл. Проверить обращения в \texttt{procmon.exe}. &
+Блокнот не может перезаписать открытый файл (открывается диалог Save As), а при новом открытии файла выводится ошибка отказа в доступе (\texttt{ACCESS DENIED} на операции \texttt{CreateFile}). \\
 \hline
 
-5. Попытаться запустить подписанный файл \texttt{HelloWorld.efi} в UEFI Shell при пустой базе разрешенных сигнатур (\texttt{db}). &
-Запуск заблокирован, выводится сообщение \texttt{Command Error Status: Security Violation}. \\
+5. Назначить \texttt{User1} для \texttt{file.txt} только право \texttt{List folder / read data}, попытаться прочитать файл и проверить запрашиваемые права в \texttt{procmon.exe}. &
+Чтение файла завершается ошибкой \texttt{Access is denied}. В \texttt{procmon.exe} операция \texttt{CreateFile} с запросом \texttt{Generic Read} получает статус \texttt{ACCESS DENIED} из-за отсутствия права \texttt{Read attributes}. \\
 \hline
 
-6. Добавить сертификат \texttt{TestKEK.cer} в DB Options, перезагрузить эмуляцию и запустить подписанный файл \texttt{HelloWorld.efi}. &
-Приложение успешно проходит проверку подписи и выводит строку \texttt{UEFI Hello World!}. \\
+6. Проверить наличие созданных пользователей (\texttt{IvanovI}, \texttt{PetrovP}, \texttt{SidorovS}) и групп (\texttt{Full-time employee}, \texttt{Temporary contract}, \texttt{Trainees}) в оснастке Computer Management. &
+Учетные записи пользователей и групп присутствуют в системе, пользователи распределены по группам согласно заданию. \\
 \hline
 
-7. Удалить \texttt{TestKEK.cer} из DB Options, добавить в DB Options сигнатуру файла \texttt{HelloWorld.efi}, перезагрузить эмуляцию и запустить \texttt{HelloWorld.efi}. &
-Приложение успешно запускается и выводит строку \texttt{UEFI Hello World!}. \\
+7. Проверить настроенные списки контроля доступа (ACL) и эффективные права для каталогов \texttt{C:\textbackslash{}Workspace}, \texttt{Temp}, \texttt{Projects}, \texttt{Lib}. &
+Правила доступа полностью соответствуют заданной политике безопасности для всех групп пользователей и запрещают доступ администратору. \\
 \hline
 
-8. Модифицировать подписанный файл \texttt{HelloWorld.efi} в редакторе HxD, скопировать его в \texttt{hd-contents} и попытаться запустить при включенном Secure Boot. &
-Запуск модифицированного файла заблокирован, выводится сообщение \texttt{Command Error Status: Security Violation}. \\
+8. После установки \texttt{EnableLUA = 0} и перезагрузки проверить состояние UAC в панели управления (Security and Maintenance). &
+Состояние User Account Control отображается как \texttt{Off} (отключен). \\
 \hline
 
-9. Отключить опцию Attempt Secure Boot в настройках UEFI, перезагрузить эмуляцию и запустить модифицированный файл \texttt{HelloWorld.efi}. &
-Приложение успешно запускается и выводит измененную строку приветствия. \\
+9. От имени \texttt{User1} проверить наличие привилегии \texttt{SeTakeOwnershipPrivilege} командой \texttt{whoami /all}, сменить владельца \texttt{C:\textbackslash{}Workspace} на \texttt{User1} и восстановить полный доступ. &
+В выводе \texttt{whoami /all} присутствует \texttt{SeTakeOwnershipPrivilege}. Владелец каталога успешно изменен на \texttt{User1}, полный доступ (Full control) восстановлен. \\
+\hline
+
+10. Сравнить вывод \texttt{whoami /all} в обычной консоли и в \texttt{cmd-low.exe}. &
+В \texttt{cmd-low.exe} процесс имеет метку \texttt{Low Mandatory Level} (\texttt{S-1-16-4096}), а в консоли администратора -- \texttt{High Mandatory Level} (\texttt{S-1-16-12288}). \\
+\hline
+
+11. В \texttt{cmd-low.exe} попытаться записать текст в \texttt{secret.txt}, а также прочитать его до и после активации флага \texttt{-nr} (\texttt{No read up}). &
+Запись из \texttt{cmd-low.exe} блокируется сразу (\texttt{Access is denied}). Чтение \texttt{type secret.txt} до установки \texttt{-nr} выполняется успешно, а после установки \texttt{-nr} завершается ошибкой \texttt{Access is denied}. \\
+\hline
+
+12. В \texttt{cmd-low.exe} запустить \texttt{hostname-med.exe} до и после активации флага \texttt{-nx} (\texttt{No execute up}). &
+До установки флага \texttt{-nx} утилита успешно выводит имя узла (\texttt{DESKTOP-ARUTQV7}), после установки \texttt{-nx} запуск блокируется (\texttt{Access is denied}). \\
+\hline
+
+13. Из \texttt{cmd-low.exe} запустить \texttt{notepad.exe}, открыть системный файл \texttt{hosts}, внести изменения и попытаться сохранить его. &
+Приложению Блокнот не удается перезаписать файл \texttt{hosts} (появляется окно Save As) из-за срабатывания политики MIC \texttt{No-Write-Up}. \\
 \hline
 \end{tabularx}
 \endgroup
@@ -201,55 +230,188 @@ Preloader (эмуляция UEFI в QEMU) &
 \hline
 \endfoot
 
-1. Запуск неподписанного \texttt{HelloWorld.efi} до активации Secure Boot &
+1. Проверка исходных эффективных прав \texttt{User1} на каталог \texttt{C:\textbackslash{}Workspace} до отключения наследования &
 Успешно &
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,valign=t]{1NoSecBoot.png} \\
+\topimg[0.36\textheight]{img1.png}\vspace{4pt} \\
 \hline
 
-2. Проверка значения переменной \texttt{SetupMode} до установки PK &
+2. Проверка эффективных прав \texttt{User1} на каталог \texttt{C:\textbackslash{}Workspace} после удаления унаследованных разрешений и назначения запретов &
 Успешно &
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,valign=t]{2SetupMode01.png} \\
+\topimg[0.36\textheight]{img2.png}\vspace{4pt} \\
 \hline
 
-3. Проверка \texttt{SetupMode} и попытка запуска неподписанного \texttt{HelloWorld.efi} после установки PK и KEK &
+3. Проверка момента контроля ACL при выполнении команды \texttt{pause >> file.txt} до и после блокировки доступа &
 Успешно &
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,valign=t]{3SetupMode00.png} \\
+\topimg[0.36\textheight]{img3.png}\vspace{4pt} \\
 \hline
 
-4. Проверка цифровой подписи \texttt{HelloWorld.efi} в свойствах файла Windows &
+4. Попытка сохранения уже открытого файла \texttt{file.txt} в \texttt{notepad.exe} после блокировки доступа \texttt{User1} &
 Успешно &
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,valign=t]{4HelloWorld_signed.png} \\
+\topimg[0.36\textheight]{img4.png}\vspace{4pt} \\
 \hline
 
-5. Попытка запуска подписанного \texttt{HelloWorld.efi} при пустой переменной \texttt{db} &
+5. Отказ в открытии \texttt{file.txt} в \texttt{notepad.exe} и фиксация событий \texttt{CreateFile} (\texttt{ACCESS DENIED}) в \texttt{procmon.exe} &
 Успешно &
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,valign=t]{5SecBootSigned.png} \\
+\topimg[0.36\textheight]{img5.png}\vspace{4pt} \\
 \hline
 
-6. Запуск подписанного \texttt{HelloWorld.efi} после добавления сертификата \texttt{TestKEK.cer} в DB Options &
+6. Попытка чтения \texttt{file.txt} при наличии только права \texttt{List folder / read data} и анализ маски доступа в \texttt{procmon.exe} &
 Успешно &
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio,valign=t]{6EnrollSignatureKEK.png}\par
-\vspace{4pt}
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{7EnrollSignatureKEK_HelloWorld.png} \\
+\topimg[0.36\textheight]{img6.png}\vspace{4pt} \\
 \hline
 
-7. Запуск подписанного \texttt{HelloWorld.efi} после добавления сигнатуры файла \texttt{HelloWorld.efi} в DB Options &
+7. Проверка созданных пользователей \texttt{IvanovI}, \texttt{PetrovP}, \texttt{SidorovS} и групп в Computer Management &
 Успешно &
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio,valign=t]{8EnrollSignatureHelloWorld.png}\par
-\vspace{4pt}
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{9EnrollSignatureHelloWorld_HelloWorld.png} \\
+\topimg[0.28\textheight]{img7.png}\vspace{4pt} \\
 \hline
 
-8. Попытка запуска модифицированного в HxD файла \texttt{HelloWorld.efi} при активном Secure Boot &
+8. Проверка настроенных списков контроля доступа (ACL) для каталогов \texttt{C:\textbackslash{}Workspace}, \texttt{Temp}, \texttt{Projects}, \texttt{Lib} &
 Успешно &
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio,valign=t]{10HxDHelloWorld.png}\par
-\vspace{4pt}
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{11HxDHelloWorld-SecViolation.png} \\
+\topimg[0.42\textheight]{img8.png}\vspace{4pt} \\
 \hline
 
-9. Запуск модифицированного файла \texttt{HelloWorld.efi} после отключения Attempt Secure Boot &
+9. Проверка состояния User Account Control (\texttt{Off}) после изменения параметра реестра \texttt{EnableLUA = 0} &
 Успешно &
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,valign=t]{12AttemptSecureBoot0.png} \\
+\topimg[0.36\textheight]{img9.png}\vspace{4pt} \\
+\hline
+
+10. Проверка назначения привилегии \texttt{SeTakeOwnershipPrivilege} пользователю \texttt{User1} (\texttt{whoami /all}) &
+Успешно &
+\topimg[0.36\textheight]{img10.png}\vspace{4pt} \\
+\hline
+
+11. Смена владельца каталога \texttt{C:\textbackslash{}Workspace} на \texttt{User1} и проверка восстановленного полного доступа &
+Успешно &
+\topimg[0.36\textheight]{img11.png}\vspace{4pt} \\
+\hline
+
+12. Сравнение уровня целостности в маркере безопасности обычного сеанса \texttt{cmd.exe} и \texttt{cmd-low.exe} &
+Успешно &
+\topimg[0.36\textheight]{img12.png}\vspace{4pt} \\
+\hline
+
+13. Проверка записи и чтения файла \texttt{secret.txt} из \texttt{cmd-low.exe} до и после активации политики \texttt{No read up} (\texttt{-nr}) &
+Успешно &
+\topimg[0.36\textheight]{img13.png}\vspace{4pt} \\
+\hline
+
+14. Проверка запуска \texttt{hostname-med.exe} из \texttt{cmd-low.exe} до и после активации политики \texttt{No execute up} (\texttt{-nx}) &
+Успешно &
+\topimg[0.36\textheight]{img14.png}\vspace{4pt} \\
+\hline
+
+15. Попытка сохранения системного файла \texttt{hosts} в \texttt{notepad.exe}, запущенном из сеанса \texttt{cmd-low.exe} &
+Успешно &
+\topimg[0.36\textheight]{img15.png}\vspace{4pt} \\
 \hline
 \end{tabularx}
 \endgroup
+
+\section{Ответы на контрольные вопросы и аналитические задания}
+
+\subsection{Членство в группе и порядок применения ACL (п. 3.1.1)}
+
+Вопрос: Членство в какой группе пользователя \texttt{User1} дало ему право создания файлов и каталогов внутри каталога \texttt{C:\textbackslash{}Workspace}?\par
+\vspace{4pt}
+Ответ: Право создания файлов и подкаталогов внутри \texttt{C:\textbackslash{}Workspace} пользователю \texttt{User1} дало членство во встроенной группе \texttt{Authenticated Users} (Аутентифицированные пользователи). В унаследованном от корневого каталога \texttt{C:\textbackslash{}} списке контроля доступа группе \texttt{Users} предоставлены только права на чтение и выполнение (\texttt{Read \& execute}), тогда как группе \texttt{Authenticated Users} назначено право изменения (\texttt{Modify}), включающее разрешения \texttt{Create files / write data} и \texttt{Create folders / append data}. Поскольку \texttt{User1} прошел аутентификацию, SID группы \texttt{Authenticated Users} автоматически включен в его маркер безопасности.\par
+\vspace{6pt}
+
+Результаты проверки приоритета применения ACL (право чтения для \texttt{User1} и группы \texttt{Users}):\par
+\vspace{4pt}
+
+\noindent
+\begin{tabularx}{\textwidth}{|
+    >{\hsize=0.90\hsize\raggedright\arraybackslash}X|
+    >{\hsize=0.90\hsize\raggedright\arraybackslash}X|
+    >{\hsize=0.90\hsize\raggedright\arraybackslash}X|
+    >{\hsize=0.90\hsize\raggedright\arraybackslash}X|
+    >{\hsize=1.40\hsize\raggedright\arraybackslash}X|}
+\hline
+Каталог: Пользователь & Каталог: Группа & Файл: Пользователь & Файл: Группа & Результат \\
+\hline
+Deny & Deny & Deny & Allow & Deny (доступ запрещен) \\
+\hline
+Deny & Deny & Allow & Deny & Deny (доступ запрещен) \\
+\hline
+Deny & Deny & Allow & Allow & Allow (доступ к файлу по полному пути разрешен; обзор самого каталога запрещен) \\
+\hline
+Deny & Allow & Deny & Deny & Deny (доступ запрещен) \\
+\hline
+Deny & Allow & Deny & Allow & Deny (доступ запрещен) \\
+\hline
+Deny & Allow & Allow & Deny & Deny (доступ запрещен) \\
+\hline
+Allow & Allow & Deny & Deny & Deny (доступ к файлу запрещен; обзор каталога разрешен) \\
+\hline
+\end{tabularx}
+\vspace{6pt}
+
+Правила применения ACL в ОС Windows:\par
+1. Явно назначенные объекту записи контроля доступа (Explicit ACE) имеют более высокий приоритет и обрабатываются раньше записей, унаследованных от родительского каталога (Inherited ACE).\par
+2. На одном уровне иерархии (среди явных или среди унаследованных прав) запрещающие записи (Deny ACE) всегда проверяются раньше разрешающих записей (Allow ACE).\par
+3. SID пользователя и SID групп, в которые он входит, в маркере доступа равнозначны: если на одном уровне для пользователя задано разрешение (Allow), а для его группы задан запрет (Deny), применяется запрет.\par
+4. Если ни одна запись ACL не подошла или список пуст, доступ запрещается по умолчанию.
+
+\subsection{Момент проверки ACL для cmd.exe и notepad.exe (п. 3.1.2)}
+
+Вопрос: Почему в случае с редактором \texttt{notepad.exe} не удается изменить уже открытый файл, к которому заблокирован доступ после его открытия, тогда как команда \texttt{pause >> file.txt} успешно завершает запись?\par
+\vspace{4pt}
+Ответ: В ОС Windows проверка прав доступа по спискам ACL производится только в момент создания дескриптора объекта (при вызове функции \texttt{CreateFile}).\par
+При запуске команды \texttt{pause >> file.txt} интерпретатор \texttt{cmd.exe} вызывает \texttt{CreateFile} с запросом права дозаписи (\texttt{FILE\_APPEND\_DATA}) сразу в момент старта команды (до нажатия клавиши). Поскольку в этот момент доступ был разрешен, процесс получает открытый дескриптор файла. Последующее изменение ACL не отзывает уже выданный дескриптор, и после нажатия клавиши запись (\texttt{WriteFile}) выполняется по существующему дескриптору без повторной проверки ACL.\par
+Редактор \texttt{notepad.exe} при открытии файла вызывает \texttt{CreateFile} только с правом чтения (\texttt{Generic Read}), считывает содержимое файла в оперативную память (\texttt{ReadFile}) и сразу закрывает дескриптор (\texttt{CloseFile}). Во время редактирования текста файл не удерживается открытым. При попытке сохранения \texttt{notepad.exe} заново вызывает \texttt{CreateFile} с запросом прав на запись (\texttt{Generic Read/Write}). Так как к этому моменту доступ для \texttt{User1} в ACL уже заблокирован, повторный вызов \texttt{CreateFile} проходит проверку безопасности и завершается отказом (\texttt{ACCESS DENIED}).
+
+\subsection{Соответствие маски доступа и операций над объектами (п. 3.1.3)}
+
+Вопрос: Какой реально доступ запрашивается при открытии файла на чтение по данным утилиты \texttt{procmon}?\par
+\vspace{4pt}
+Ответ: По данным \texttt{Process Monitor} при открытии файла на чтение (командой \texttt{type file.txt} или в \texttt{notepad.exe}) в операции \texttt{CreateFile} запрашивается маска доступа \texttt{Generic Read}, которая включает права \texttt{Read Data / List Directory}, \texttt{Read Attributes}, \texttt{Read Extended Attributes} и \texttt{Read Control}. Поскольку пользователю было оставлено только элементарное право \texttt{List folder / read data}, а право чтения атрибутов (\texttt{Read attributes}) отсутствовало, вызов \texttt{CreateFile} завершается ошибкой \texttt{ACCESS DENIED}.\par
+\vspace{6pt}
+
+Минимально необходимые наборы прав для выполнения операций над файлами:\par
+\vspace{4pt}
+
+\noindent
+\begin{tabularx}{\textwidth}{|
+    >{\hsize=0.80\hsize\raggedright\arraybackslash}X|
+    >{\hsize=1.10\hsize\raggedright\arraybackslash}X|
+    >{\hsize=1.10\hsize\raggedright\arraybackslash}X|}
+\hline
+Операция &
+Необходимые права на уровне файла &
+Необходимые права на уровне каталога \\
+\hline
+Запуск исполняемого файла &
+\texttt{Traverse folder / execute file}, \texttt{Read attributes}, \texttt{List folder / read data} &
+Не требуются при запуске по полному пути (при наличии привилегии \texttt{Bypass traverse checking}); через Проводник -- \texttt{List folder / read data}, \texttt{Read attributes} \\
+\hline
+Чтение данных из файла &
+\texttt{List folder / read data}, \texttt{Read attributes} &
+Не требуются при обращении по полному пути (с привилегией \texttt{Bypass traverse checking}); через Проводник -- \texttt{List folder / read data}, \texttt{Read attributes} \\
+\hline
+Запись данных в файл &
+Для перезаписи: \texttt{Create files / write data}, \texttt{Read attributes} (при увеличении размера -- \texttt{Create folders / append data}); для дозаписи в конец -- \texttt{Create folders / append data} &
+Не требуются при обращении к существующему файлу по полному пути \\
+\hline
+Удаление файла &
+\texttt{Delete}, \texttt{Read attributes} (либо не требуются на файле при наличии \texttt{Delete subfolders and files} на каталоге) &
+Не требуются при наличии \texttt{Delete} на файле (либо \texttt{Delete subfolders and files} на каталоге); через Проводник также \texttt{List folder / read data} \\
+\hline
+Переименование файла &
+\texttt{Delete}, \texttt{Read attributes} &
+\texttt{Create files / write data} (а через Проводник также \texttt{List folder / read data}) \\
+\hline
+\end{tabularx}
+
+\subsection{Работа с Mandatory Integrity Control (п. 3.4)}
+
+1. Отличия в маркере безопасности обычного сеанса \texttt{cmd.exe} и \texttt{cmd-low.exe} (п. 3.4, шаг 3):\par
+В выводе команды \texttt{whoami /all} отличается метка обязательного уровня целостности (\texttt{Mandatory Label}): у процесса \texttt{cmd-low.exe} установлена метка низкого уровня целостности \texttt{Mandatory Label\textbackslash{}Low Mandatory Level} (SID \texttt{S-1-16-4096}), тогда как у обычного сеанса командного интерпретатора администратора при отключенном UAC установлена метка \texttt{Mandatory Label\textbackslash{}High Mandatory Level} (SID \texttt{S-1-16-12288}, а для стандартного пользователя -- \texttt{Medium Mandatory Level}, SID \texttt{S-1-16-8192}).\par
+\vspace{6pt}
+
+2. Причина отказа при сохранении файла \texttt{hosts} в приложении \texttt{notepad.exe}, запущенном из \texttt{cmd-low.exe} (п. 3.4, шаг 11):\par
+Приложению Блокнот не удалось сохранить измененный файл \texttt{\%WINDIR\%\textbackslash{}System32\textbackslash{}drivers\textbackslash{}etc\textbackslash{}hosts} из-за срабатывания механизма принудительного контроля целостности Mandatory Integrity Control (MIC).\par
+Параметры, влияющие на решение об отказе в доступе:\par
+-- Уровень целостности процесса-субъекта (\texttt{notepad.exe}): так как Блокнот был запущен как дочерний процесс из консоли \texttt{cmd-low.exe}, он унаследовал маркер безопасности родительского процесса с уровнем целостности \texttt{Low} (\texttt{S-1-16-4096}).\par
+-- Уровень целостности файла-объекта (\texttt{hosts}): системный файл \texttt{hosts} имеет уровень целостности \texttt{Medium} (\texttt{S-1-16-8192}).\par
+-- Активная политика целостности объекта: для всех объектов файловой системы в ОС Windows по умолчанию активирована политика \texttt{No-Write-Up} (запрет записи вверх), а политика \texttt{No-Read-Up} (запрет чтения вверх) по умолчанию отключена.\par
+Поскольку проверка MIC выполняется ядром ОС до проверки списков DACL, открытие файла \texttt{hosts} на чтение проходит успешно, однако при попытке сохранения файла запрашивается право записи (\texttt{Generic Write}), и так как уровень целостности процесса (\texttt{Low}) ниже уровня целостности файла (\texttt{Medium}), политика \texttt{No-Write-Up} блокирует модификацию файла и возвращает ошибку \texttt{Access Denied} (вследствие чего Блокнот предлагает сохранить файл как копию через диалог Save As).
