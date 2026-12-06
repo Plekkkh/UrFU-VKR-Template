@@ -1,51 +1,150 @@
 \newpage
 \chapter{Ход выполнения работы}
 
-\section{Реализация сценариев доступа и создание учетных записей}
+\section{Настройка приоритетов доступа на уровне таблицы и столбцов}
 
-\subsection{Настройка механизма регистрации и входа}
+Для реализации дифференцированной политики доступа в скрипте \code{1\_priority\_access\_setup.sql} подготовлены три учетные записи пользователей, соответствующие различным должностным контурам издательства:
+\begin{itemize}
+    \item \code{user\_hr} --- специалист отдела кадров;
+    \item \code{user\_manager} --- менеджер по работе с клиентами;
+    \item \code{user\_editor} --- литературный редактор.
+\end{itemize}
 
-Поскольку по умолчанию экземпляр SQL Server Express использует только аутентификацию Windows, в свойствах сервера был активирован смешанный режим проверки подлинности --- SQL Server and Windows Authentication mode (рисунок~\ref{fig:switching_to_mixed_authentication_mode}), после чего служба СУБД перезапущена.
-Это позволило создавать независимые учетные записи SQL Server с парольной защитой и контролем политик сложности пароля (\code{CHECK\_POLICY = ON}).
+На первом этапе настроены различные приоритеты доступа на уровне всей таблицы «Сотрудники».
+Спецификация назначенных привилегий представлена в таблице~\ref{tab:access_matrix_employees}.
 
-\subsection{Создание учетных записей и разграничение прав}
+\begin{table}[H]
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{|X|l|l|l|l|X|}
+        \hline
+        Пользователь & \code{SELECT} & \code{INSERT} & \code{UPDATE} & \code{DELETE} & Обоснование \\ \hline
+        \code{user\_hr} & GRANT & GRANT & GRANT & GRANT & Полное управление кадровым составом \\ \hline
+        \code{user\_manager} & GRANT & DENY & GRANT & DENY & Просмотр штата и актуализация контактов \\ \hline
+        \code{user\_editor} & GRANT & DENY & DENY & DENY & Только чтение справочника коллег для формирования редакторских групп \\
+        \hline
+    \end{tabularx}
+    \caption{Матрица прав доступа на уровне столбцов таблицы \code{dbo.Employees}}
+    \label{tab:access_matrix_employees}
+\end{table}
 
-Созданы серверные имена входа (\code{LOGIN}) и сопоставленные с ними пользователи базы данных (\code{USER}) для двух администраторов и двух сотрудников издательства.
+На втором этапе реализовано постолбцовое разграничение привилегий для таблицы «Заказчики».
+Матрица постолбцовых прав представлена в таблице~\ref{tab:access_matrix_customers}.
 
-Учетные записи администраторов были включены в привилегированную роль \code{db\_owner}, которая наделяет их полными правами управления БД.
+\begin{table}[H]
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|X|X|X|}
+        \hline
+        Пользователь & \code{GRANT SELECT} & \code{DENY SELECT} & \code{GRANT UPDATE} & \code{DENY} \\ \hline
+        \code{user\_hr} & \code{customer\_id}, \code{customer\_name} & \code{phone}, \code{email}, \code{address} & \code{DENY UPDATE} & \code{INSERT}, \code{UPDATE}, \code{DELETE} \\ \hline
+        \code{user\_manager} & Все столбцы & Нет & \code{phone}, \code{email}, \code{address} & \code{UPDATE} \code{(customer\_name)}, \code{INSERT}, \code{DELETE} \\ \hline
+        \code{user\_editor} & \code{customer\_id}, \code{customer\_name}, \code{email} & \code{phone}, \code{address} & \code{DENY UPDATE} & \code{INSERT}, \code{UPDATE}, \code{DELETE} \\
+        \hline
+    \end{tabularx}
+    \caption{Матрица прав доступа на уровне столбцов таблицы \code{dbo.Customers}}
+    \label{tab:access_matrix_customers}
+\end{table}
 
-Для реализации принципа наименьших привилегий созданы ролевые группы для менеджеров и редакторов.
-С помощью инструкций \code{GRANT SELECT}, \code{INSERT}, \code{UPDATE} и \code{DENY} права доступа строго разграничены в соответствии с матрицей доступа: менеджеру предоставлен доступ к контуру заказов и контрактов, а редактору --- к контуру подготовки книг и работы с авторами.
+Корректность применения правил проверена запросом к системному каталогу \code{sys.database\_permissions} с объединением по \code{sys.columns}.
 
-Корректность регистрации пользователей и привязки ролей проверена запросом к системным каталогам \code{sys.database\_principals} и \code{sys.database\_role\_members} (рисунок~\ref{fig:created_users_check}).
+\section{Тестирование учетных записей на доступ к таблицам и столбцам}
 
-Соотвествующие листинги SQL-команд приведены на рисунках~\ref{fig:access_control1} и~\ref{fig:access_control2}.
+С помощью скрипта \code{2\_test\_priority\_access.sql} и механизма переключения контекста выполнения \code{EXECUTE AS USER} проведено тестирование каждой из трех учетных записей.
+Сводные результаты тестирования и коды реакций СУБД приведены в таблице~\ref{tab:access_test_results}.
 
-\section{Тестирование учетных записей и отладка разграничения доступа}
+\begin{table}[H]
+    \scriptsize
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{|X|X|X|X|X|}
+        \hline
+        Учетная запись & Тестируемая операция & Целевой объект & Ожидаемый результат & Ответ СУБД \\
+        \hline
+        \code{user\_hr} & \code{SELECT}, \code{UPDATE phone} & Таблица \code{dbo.Employees} & Разрешено & Успешно: выборка 5 строк, телефон сотрудника ID=5 обновлен (\code{1 row affected}). \\
+        \hline
+        \code{user\_hr} & \code{SELECT customer\_id,} \code{customer\_name} & Разрешенные столбцы \code{dbo.Customers} & Разрешено & Успешно: выведен реестр из 5 наименований заказчиков. \\
+        \hline
+        \code{user\_hr} & \code{SELECT customer\_id,} \code{customer\_name,} \code{phone,} \code{address} & Запрещенные столбцы \code{dbo.Customers} & Запрещено & Заблокировано (\code{Msg 230}): \textit{The SELECT permission was denied on the column 'phone' and 'address'}. \\ % chktex 32
+        \hline
+        \code{user\_manager} & \code{UPDATE phone} & Таблица \code{dbo.Employees} & Разрешено & Успешно: контактный номер сотрудника обновлен (\code{1 row affected}). \\
+        \hline
+        \code{user\_manager} & \code{DELETE WHERE} \code{employee\_id = 5} & Таблица \code{dbo.Employees} & Запрещено & Заблокировано (\code{Msg 229}): \textit{The DELETE permission was denied on the object 'Employees'}. \\ % chktex 32
+        \hline
+        \code{user\_manager} & \code{SELECT *}, \code{UPDATE phone} & Столбцы \code{dbo.Customers} & Разрешено & Успешно: прочитаны все столбцы, обновлен телефон заказчика ID=1. \\
+        \hline
+        \code{user\_manager} & \code{UPDATE customer\_name} & Защищенный столбец \code{dbo.Customers} & Запрещено & Заблокировано (\code{Msg 230}): \textit{The UPDATE permission was denied on the column 'customer\_name'}. \\ % chktex 32
+        \hline
+        \code{user\_editor} & \code{SELECT employee\_id,} \code{first\_name,} \code{last\_name,} \code{email} & Таблица \code{dbo.Employees} & Разрешено & Успешно: прочитан справочник сотрудников (5 строк). \\
+        \hline
+        \code{user\_editor} & \code{UPDATE first\_name} & Таблица \code{dbo.Employees} & Запрещено & Заблокировано (\code{Msg 229}): \textit{The UPDATE permission was denied on the object 'Employees'}. \\ % chktex 32
+        \hline
+        \code{user\_editor} & \code{SELECT customer\_id,} \code{customer\_name,} \code{email} & Разрешенные столбцы \code{dbo.Customers} & Разрешено & Успешно: выведены 3 разрешенных столбца без телефона и адреса. \\
+        \hline
+        \code{user\_editor} & \code{SELECT * FROM} \code{dbo.Customers} & Все столбцы \code{dbo.Customers} & Запрещено & Заблокировано (\code{Msg 230}): отказ в доступе к закрытым столбцам \code{address} и \code{phone}. \\
+        \hline
+    \end{tabularx}
+    \caption{Результаты тестирования учетных записей на доступ к таблицам «Сотрудники» и «Заказчики»}
+    \label{tab:access_test_results}
+\end{table}
 
-Для верификации корректности авторизации выполнен скрипт \code{2\_test\_accounts.sql} (рисунок~\ref{fig:test_accounts}), а так же проведены прямые подключения к СУБД в среде SSMS под созданными УЗ (рисунок~\ref{fig:user_manager_login}).
+\section{Реализация ограничений целостности, полноты и валидации данных}
 
-После входа под администратором подтверждено успешное выполнение любых выборок (рисунок~\ref{fig:admin_test}).
+В первой части скрипта \code{3\_constraints\_and\_triggers\_setup.sql} разработаны и применены к таблицам базы данных 6 именованных ограничений, обеспечивающих валидацию форматов, полноту и однозначность данных.
+Их перечень и назначение систематизированы в таблице~\ref{tab:constraints_test_results}.
 
-Выполнив скрипты из листинга~\ref{fig:sus_activity} под пользователем-менеджером и под пользователем-редактором, подтверждена корректная работа механизма разграничения доступа: менеджер не имеет права удалять записи во всей схеме dbo (рисунок~\ref{fig:user_manager_test}), а редактор не имеет права обращаться к конфиденциальной таблице контрактов (рисунок~\ref{fig:user_editor_test}).
+\begin{table}[H]
+    \footnotesize
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|X|X|X|}
+        \hline
+        № & Имя ограничения & Таблица и атрибут & Тип и условие ограничения & Обеспечиваемое свойство безопасности и целостности \\
+        \hline
+        1 & \texttt{CK\_Employees\_\allowbreak Phone\_Format} & \code{dbo.Employees}, phone & \texttt{CHECK (phone LIKE '+7([0-9][0-9][0-9])\allowbreak[0-9][0-9][0-9]-\allowbreak[0-9][0-9]-\allowbreak[0-9][0-9]')} & Валидация данных: строгий посимвольный контроль федерального формата телефонного номера. \\
+        \hline
+        2 & \texttt{CK\_Employees\_\allowbreak HireDate\_Valid} & \code{dbo.Employees}, hire\_date & \texttt{CHECK (hire\_date >= '2000-01-01' AND hire\_date <= CAST(GETDATE() AS DATE))} & Достоверность временных данных: запрет регистрации дат приема на работу в будущем времени или до основания компании. \\
+        \hline
+        3 & \texttt{CK\_Customers\_\allowbreak Email\_Format} & \code{dbo.Customers}, email & \texttt{CHECK (email LIKE '\%\_@\_\%.\_\%')} & Валидация данных: проверка синтаксической структуры адреса электронной почты контрагента. \\
+        \hline
+        4 & \texttt{CK\_Customers\_\allowbreak Address\_NotEmpty} & \code{dbo.Customers}, address & \texttt{CHECK (LEN(LTRIM(\allowbreak{}RTRIM(address))) >= 10)} & Полнота данных: защита от ввода пустых, пробельных или фиктивных коротких строк вместо реального адреса доставки. \\
+        \hline
+        5 & \texttt{CK\_Books\_\allowbreak ISBN13\_Format} & \code{dbo.Books}, isbn & \texttt{CHECK (LEN(isbn) = 17 AND (isbn LIKE '978-\%' OR isbn LIKE '979-\%'))} & Валидация отраслевого стандарта: контроль соответствия книжного кода международному стандарту ISBN-13. \\
+        \hline
+        6 & \texttt{UQ\_Customers\_\allowbreak Email} & \code{dbo.Customers}, email & \code{UNIQUE (email)} & Ссылочная и логическая однозначность: исключение дублирования корпоративных почтовых ящиков у разных заказчиков. \\
+        \hline
+    \end{tabularx}
+    \caption{Реализованные ограничения целостности, полноты и валидации данных}
+    \label{tab:constraints_test_results}
+\end{table}
 
-\section{Настройка сбора журналов безопасности и мониторинг подключений}
+\section{Создание и тестирование триггеров безопасности данных}
 
-\begin{enumerate}
-    \item В параметрах безопасности сервера установлен режим \textit{Both failed and successful logins} (рисунок~\ref{fig:login_auditing}), обеспечивающий запись всех попыток аутентификации в журнал сервера.
-    \item Создан и активирован серверный аудит, направляющий бинарные журналы событий безопасности \code{.sqlaudit} в директорию \code{C:\\pub\_db\_work\\} (рисунок~\ref{fig:audit_check}).
-    \item Создана серверная спецификация аудита, отслеживающая группы событий \code{FAILED\_LOGIN\_GROUP} и \code{SUCCESSFUL\_LOGIN\_GROUP}.
-    \item Создана спецификация аудита на уровне БД \code{pub\_house\_db}, регистрирующая изменения схемы, прав доступа и обращения пользователей к защищаемым таблицам.
-    \item Реализован SQL-запрос к динамическим административным представлениям \code{sys.dm\_exec\_sessions} и \code{sys.dm\_exec\_connections} (рисунок~\ref{fig:connection_monitoring}), позволяющий в реальном времени выводить список всех активных сессий, логин, сетевой адрес, клиентское приложение, время входа и статус сессии (рисунок~\ref{fig:connections_check}). Параллельно проведена визуальная инспекция пула подключений через графический инструмент Activity Monitor в SSMS (рисунок~\ref{fig:activity_monitor}).
-\end{enumerate}
+Во второй части скрипта \code{3\_constraints\_and\_triggers\_setup.sql} созданы две специальные таблицы аудита и два DML-триггера:
 
-Листинг команд представлен на рисунке~\ref{fig:security_audit_setup}.
+Триггер регистрации изменений в таблице «Сотрудники»:
+\begin{itemize}
+    \item Создана специальная таблица \code{dbo.Employees\_Audit\_History}, содержащая поля для хранения полной копии прежней записи сотрудника с префиксом \code{old\_}, а также штампа времени \code{change\_date} и имени пользователя \code{changed\_by\_user}.
+    \item Триггер \code{trg\_Employees\_LogChanges} настроен на событие \code{AFTER UPDATE} таблицы \code{dbo.Employees}.
+    При любом изменении строки он извлекает ее предыдущее состояние из системной псевдотаблицы \code{deleted} и сохраняет в \code{dbo.Employees\_Audit\_History} вместе с результатом функции \code{USER\_NAME()}.
+\end{itemize}
 
-\section{Детектирование подозрительных событий и имитация атак}
+Триггер защиты от удаления автора с действующим контрактом:
+\begin{itemize}
+    \item Создана специальная таблица \code{dbo.Author\_Delete\_Attempts\_Log}, фиксирующая идентификатор и ФИО удаляемого автора, количество связанных с его книгами контрактов, точное время инцидента, логин пользователя и вердикт подсистемы безопасности.
+    \item Триггер \code{trg\_Authors\_PreventDeleteWithContract} реализован как замещающий триггер \code{INSTEAD OF DELETE} на таблице \code{dbo.Authors}.
+    При перехвате команды \code{DELETE} он проверяет наличие связей удаляемого автора из таблицы \code{deleted} через цепочку отношений \code{dbo.BookAuthors} $\to$ \code{dbo.Books} $\to$ \code{dbo.Contracts}.
+    \item Если за книгами автора числится хотя бы один контракт, триггер блокирует физическое удаление строки, записывает данные о нарушителе и времени попытки в таблицу \code{dbo.Author\_Delete\_Attempts\_Log} и генерирует ошибку безопасности \code{RAISERROR} с уровнем серьезности \code{16}.
+    Благодаря отказу от использования \code{ROLLBACK TRANSACTION} внутри \code{INSTEAD OF DELETE}, запись об инциденте безопасности гарантированно сохраняется в базе данных.
+\end{itemize}
 
-Выполнена серия последовательных подключений с неверным паролем для одного из пользователей БД, имитируя брутфорс-атаку.
-Каждая неудачная попытка сопровождалась отказом входа с ошибкой (рисунок~\ref{fig:failed_logins_imitation})
-
-С помощью табличной функции \code{sys.fn\_get\_audit\_file} выполнена выгрузка детального журнала аудита (рисунок~\ref{fig:verifying_audit_logs}), где зафиксированы все события по их типам, коды действий, имена субъектов, текст перехваченных T-SQL инструкций и время.
-
-Выполнен аналитический запрос детектирования аномалий (рисунок~\ref{fig:detection_analysis}), агрегирующий несанкционированные обращения и многократные ошибки аутентификации по конкретным учетным записям, что позволило однозначно выявить логин нарушителя и период атаки.
+Тестирование ограничений и триггеров от имени разных учетных записей:
+\begin{itemize}
+    \item Проверено срабатывание ограничений \code{CK\_Employees\_Phone\_Format} и \code{CK\_Books\_ISBN13\_Format} при попытке записи некорректного телефона и ISBN\@.
+    \item Выполнена серия модификаций таблицы \code{dbo.Employees} поочередно от имени трех учетных записей: \code{user\_hr}, \code{user\_manager} и администратора.
+    Все три старые версии записей автоматически зафиксировались в таблице \code{dbo.Employees\_Audit\_History}.
+    \item Выполнены три попытки удаления авторов, имеющих контракты на книги, от имени пользователей \code{user\_editor}, \code{user\_manager} и \code{user\_hr}.
+    Все попытки были пресечены триггером и запротоколированы в таблице \code{dbo.Author\_Delete\_Attempts\_Log}, при этом все 5 записей в таблице \code{dbo.Authors} остались в полной сохранности.
+\end{itemize}

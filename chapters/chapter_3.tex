@@ -1,51 +1,5 @@
 \newpage
 \chapter{Описание результатов}
 
-\begin{table}[H]
-    \small
-    \renewcommand{\arraystretch}{1.3}
-    \centering
-    \begin{tabularx}{\textwidth}{|X|X|X|X|}
-        \hline
-        Таблица БД & Столбцы & Категория и уровень конфиденциальности & Критичные операции \\ \hline
-        \code{dbo.Employees} & \code{employee\_id}, \code{first\_name}, \code{last\_name}, \code{patronymic}, \code{position\_id} & Внутренние данные компании & \code{INSERT}, \code{DELETE}, \code{UPDATE} --- несанкционированное изменение штата \\ \hline
-        \code{dbo.Employees} & \code{email}, \code{phone}, \code{hire\_date} & Персональные данные сотрудников & \code{UPDATE}, \code{DELETE} --- подмена контактов и рабочего стажа \\ \hline
-        \code{dbo.Customers} & \code{customer\_id}, \code{customer\_name}, \code{email} & Идентификация контрагентов & \code{UPDATE}, \code{DELETE} --- нарушение целостности договоров и заказов \\ \hline
-        \code{dbo.Customers} & \code{phone}, \code{address} & Персональные данные контрагентов & \code{UPDATE}, \code{SELECT} --- утечка клиентской базы и адресов поставок \\
-        \hline
-    \end{tabularx}
-    \caption{Классификация данных в базе данных издательства по категориям и уровням конфиденциальности}
-    \label{tab:data_classification}
-\end{table}
 
-\begin{table}[H]
-    \small
-    \renewcommand{\arraystretch}{1.3}
-    \centering
-    \begin{tabularx}{\textwidth}{|X|X|X|X|X|X|X|}
-        \hline
-        Пользователь & Роль в компании & \code{SELECT} & \code{INSERT} & \code{UPDATE} & \code{DELETE} & Обоснование \\ \hline
-        \code{user\_hr} & Специалист отдела кадров & GRANT & GRANT & GRANT & GRANT & Полное управление кадровым составом \\ \hline
-        \code{user\_manager} & Менеджер & GRANT & DENY & GRANT & DENY & Просмотр штата и актуализация контактов \\ \hline
-        \code{user\_editor} & Редактор & GRANT & DENY & DENY & DENY & Только чтение справочника коллег для формирования редакторских групп \\
-        \hline
-    \end{tabularx}
-    \caption{Матрица прав доступа на уровне столбцов таблицы \code{dbo.Employees}}
-    \label{tab:access_matrix_employees}
-\end{table}
 
-\begin{table}[H]
-    \small
-    \renewcommand{\arraystretch}{1.3}
-    \centering
-    \begin{tabularx}{\textwidth}{|X|X|X|X|X|}
-        \hline
-        Пользователь & \code{GRANT SELECT} & \code{DENY SELECT} & \code{GRANT UPDATE} & \\ \hline
-        \code{user\_hr} & \code{customer\_id}, \code{customer\_name} & \code{phone}, \code{email}, \code{address} & \code{DENY UPDATE} &  Чтение любых контактов клиентов, любая модификация \\ \hline
-        \code{user\_manager} & Все столбцы & Нет & \code{phone}, \code{email}, \code{address} & \code{UPDATE} \code{(customer\_id, customer\_name)}, \code{DELETE} \\ \hline
-        \code{user\_editor} & \code{customer\_id}, \code{customer\_name}, \code{email} & \code{phone}, \code{address} & \code{DENY UPDATE} & Чтение телефонов/адресов, любая модификация \\
-        \hline
-    \end{tabularx}
-    \caption{Матрица прав доступа на уровне столбцов таблицы \code{dbo.Customers}}
-    \label{tab:access_matrix_customers}
-\end{table}
