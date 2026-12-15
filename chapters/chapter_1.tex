@@ -32,8 +32,8 @@
 \endfoot
 
 Win10 &
-Файловая система NTFS / интерфейс Advanced Security Settings (п. 3.1.1) &
-Создать каталог \texttt{C:\textbackslash{}\allowbreak Workspace} и текстовый файл \texttt{file.txt}. Проверить исходные эффективные права пользователя \texttt{User1} на вкладке Effective Access. Отключить наследование списков контроля доступа (Disable inheritance -- Remove all inherited permissions from this object). Последовательно настроить комбинации разрешений (Allow) и запретов (Deny) права чтения (Read) на уровне каталога и файла для пользователя \texttt{User1} и группы \texttt{Users}. &
+Файловая система NTFS / интерфейс Advanced Security Settings &
+Создать каталог \texttt{C:\textbackslash{}\allowbreak Workspace} и текстовый файл \texttt{file.txt}. Проверить исходные эффективные права пользователя \texttt{User1} на вкладке Effective Access. Отключить наследование списков контроля доступа. Последовательно настроить комбинации Allow, Deny, Read на уровне каталога и файла для пользователя \texttt{User1} и группы \texttt{Users}. &
 Объекты:\par
 \texttt{C:\textbackslash{}\allowbreak Workspace}\par
 \texttt{C:\textbackslash{}\allowbreak Workspace\textbackslash{}\allowbreak file.txt}\par
@@ -41,12 +41,11 @@ Win10 &
 Субъекты доступа:\par
 Пользователь: \texttt{User1}\par
 Группа: \texttt{Users}\par
-Проверяемое право: \texttt{Read} \\
 \hline
 
 Win10 &
-ACL файла \texttt{file.txt}, консоль \texttt{cmd.exe}, редактор \texttt{notepad.exe}, утилита \texttt{procmon.exe} (п. 3.1.2) &
-Назначить пользователю \texttt{User1} полный доступ (Full control) к файлу \texttt{file.txt}. Запустить \texttt{cmd.exe} от имени \texttt{User1}, выполнить \texttt{pause >> file.txt}. Повторно запустить \texttt{pause >> file.txt} и до нажатия клавиши заблокировать доступ \texttt{User1} к файлу \texttt{file.txt}, после чего нажать клавишу. Повторить эксперимент с открытым файлом в \texttt{notepad.exe}. Настроить фильтры в \texttt{C:\textbackslash{}\allowbreak Utils\textbackslash{}\allowbreak sysinternals\textbackslash{}\allowbreak procmon.exe} для анализа обращений к \texttt{file.txt}. &
+ACL файла \texttt{file.txt}, консоль \texttt{cmd.exe}, редактор \texttt{notepad.exe}, утилита \texttt{procmon.exe} &
+Назначить пользователю \texttt{User1} полный доступ к файлу \texttt{file.txt}. Запустить \texttt{cmd.exe} от имени \texttt{User1}, выполнить \texttt{pause >> file.txt}. Повторно запустить \texttt{pause >> file.txt} и до нажатия клавиши заблокировать доступ \texttt{User1} к файлу \texttt{file.txt}, после чего нажать клавишу. Повторить эксперимент с открытым файлом в \texttt{notepad.exe}. Настроить фильтры в \texttt{C:\textbackslash{}\allowbreak Utils\textbackslash{}\allowbreak sysinternals\textbackslash{}\allowbreak procmon.exe} для анализа обращений к \texttt{file.txt}. &
 Команды в сеансе \texttt{User1}:\par
 \texttt{echo pwned! > file.txt}\par
 \texttt{pause >> file.txt}\par
@@ -59,15 +58,15 @@ ACL файла \texttt{file.txt}, консоль \texttt{cmd.exe}, редакт�
 \hline
 
 Win10 &
-Дополнительные параметры безопасности (Advanced Permissions) файла \texttt{file.txt} (п. 3.1.3) &
-В окне Permission Entry для \texttt{file.txt} перейти к Show advanced permissions и оставить пользователю \texttt{User1} только одно разрешение \texttt{List folder / read data} (сняв все остальные флаги, включая \texttt{Read attributes}). Проанализировать запрашиваемую маску доступа в \texttt{procmon.exe} при попытке чтения файла. &
+Дополнительные параметры безопасности файла \texttt{file.txt} &
+В окне Permission Entry для \texttt{file.txt} перейти к Show advanced permissions и оставить пользователю \texttt{User1} только одно разрешение \texttt{List folder / read data}, сняв все остальные флаги, включая \texttt{Read attributes}. Проанализировать запрашиваемую маску доступа в \texttt{procmon.exe} при попытке чтения файла. &
 Субъект: \texttt{User1}\par
 Тип: \texttt{Allow}\par
 Разрешение: только \texttt{List folder / read data} \\
 \hline
 
 Win10 &
-Оснастка Computer Management -- Local Users and Groups (\texttt{lusrmgr.msc}) (п. 3.2.1) &
+Оснастка Computer Management -- Local Users and Groups &
 Создать трех локальных пользователей с отключенной опцией смены пароля при следующем входе в систему. Создать три локальные группы и распределить пользователей по соответствующим группам. &
 Пароль учетных записей: \texttt{P@ssw0rd}\par
 \vspace{3pt}
@@ -78,7 +77,7 @@ Win10 &
 \hline
 
 Win10 &
-Списки контроля доступа (ACL) каталогов \texttt{Workspace}, \texttt{Temp}, \texttt{Lib}, \texttt{Projects} (п. 3.2.2) &
+ACL каталогов \texttt{Workspace}, \texttt{Temp}, \texttt{Lib}, \texttt{Projects} &
 Создать в \texttt{C:\textbackslash{}\allowbreak Workspace} подкаталоги \texttt{Temp}, \texttt{Lib}, \texttt{Projects}. Отключить наследование и настроить правила доступа в соответствии с заданной политикой безопасности для групп \texttt{Full-time employee}, \texttt{Temporary contract}, \texttt{Trainees}, \texttt{Users}, \texttt{CREATOR OWNER} и запретом доступа для администратора. &
 Настроенные записи ACL:\par
 1. \texttt{C:\textbackslash{}\allowbreak Workspace}:\par
@@ -98,7 +97,7 @@ Win10 &
 \hline
 
 Win10 &
-Системный реестр Windows (\texttt{regedit.exe}) (п. 3.3.1) &
+\texttt{regedit.exe} &
 Открыть редактор реестра, перейти в раздел политик системы, присвоить параметру \texttt{EnableLUA} значение \texttt{0} для отключения UAC и перезагрузить виртуальную машину. &
 Путь в реестре:\par
 \texttt{HKEY\_LOCAL\_MACHINE\textbackslash{}\allowbreak SOFTWARE\textbackslash{}\allowbreak Microsoft\textbackslash{}\allowbreak Windows\textbackslash{}\allowbreak CurrentVersion\textbackslash{}\allowbreak Policies\textbackslash{}\allowbreak System}\par
@@ -106,8 +105,8 @@ Win10 &
 \hline
 
 Win10 &
-Локальная политика безопасности (\texttt{secpol.msc}) и свойства \texttt{C:\textbackslash{}\allowbreak Workspace} (п. 3.3.2) &
-В оснастке Local Security Policy перейти в Local Policies -- User Rights Assignment и добавить пользователя \texttt{User1} в политику \texttt{Take ownership of files or other objects}. Обновить политику и перезайти в сеанс \texttt{User1}. От имени \texttt{User1} сменить владельца \texttt{C:\textbackslash{}\allowbreak Workspace} на \texttt{User1} и восстановить полный доступ (Full control). &
+\texttt{secpol.msc} и свойства \texttt{C:\textbackslash{}\allowbreak Workspace} &
+В оснастке Local Security Policy перейти в Local Policies -- User Rights Assignment и добавить пользователя \texttt{User1} в политику \texttt{Take ownership of files or other objects}. Обновить политику и перезайти в сеанс \texttt{User1}. От имени \texttt{User1} сменить владельца \texttt{C:\textbackslash{}\allowbreak Workspace} на \texttt{User1} и восстановить полный доступ. &
 Команды:\par
 \texttt{gpupdate /force}\par
 \texttt{whoami /all}\par
@@ -118,8 +117,8 @@ Win10 &
 \hline
 
 Win10 &
-Каталог \texttt{C:\textbackslash{}\allowbreak MIC} и утилита \texttt{chml.exe} (п. 3.4) &
-Создать каталог \texttt{C:\textbackslash{}\allowbreak MIC}, скопировать в него \texttt{chml.exe}, \texttt{cmd.exe} (под именем \texttt{cmd-low.exe}) и \texttt{hostname.exe} (под именем \texttt{hostname-med.exe}), создать файл \texttt{secret.txt}. Назначить \texttt{cmd-low.exe} низкий уровень целостности (\texttt{low}). Активировать политику запрета чтения вверх (\texttt{-nr}) для \texttt{secret.txt} и запрета запуска вверх (\texttt{-nx}) для \texttt{hostname-med.exe}. &
+Каталог \texttt{C:\textbackslash{}\allowbreak MIC} и утилита \texttt{chml.exe} &
+Создать каталог \texttt{C:\textbackslash{}\allowbreak MIC}, скопировать в него \texttt{chml.exe}, \texttt{cmd.exe} под именем \texttt{cmd-low.exe} и \texttt{hostname.exe} под именем \texttt{hostname-med.exe}, создать файл \texttt{secret.txt}. Назначить \texttt{cmd-low.exe} низкий уровень целостности. Активировать политику запрета чтения вверх (флаг \texttt{-nr}) для \texttt{secret.txt} и запрета запуска вверх (флаг \texttt{-nx}) для \texttt{hostname-med.exe}. &
 Команды:\par
 \texttt{mkdir C:\textbackslash{}\allowbreak MIC}\par
 \texttt{copy C:\textbackslash{}\allowbreak Utils\textbackslash{}\allowbreak MIC\textbackslash{}\allowbreak chml.exe C:\textbackslash{}\allowbreak MIC\textbackslash{}}\par
@@ -158,7 +157,7 @@ Win10 &
 \hline
 
 2. Отключить наследование на \texttt{C:\textbackslash{}Workspace} с удалением унаследованных ACE и проверить приоритет применения разрешающих и запрещающих правил для \texttt{User1} и группы \texttt{Users}. &
-При отсутствии разрешающих ACE или наличии запрещающих правил (Deny) эффективные права \texttt{User1} отсутствуют. Явные правила на файле приоритетнее унаследованных от каталога, а Deny приоритетнее Allow на одном уровне. \\
+При отсутствии разрешающих ACE или наличии запрещающих, эффективные права \texttt{User1} отсутствуют. Явные правила на файле приоритетнее унаследованных от каталога, а Deny приоритетнее Allow на одном уровне. \\
 \hline
 
 3. Запустить \texttt{pause >> file.txt} от имени \texttt{User1}, заблокировать доступ к \texttt{file.txt} до нажатия клавиши, затем нажать клавишу и попробовать запустить команду повторно. &
@@ -166,7 +165,7 @@ Win10 &
 \hline
 
 4. Открыть \texttt{file.txt} в \texttt{notepad.exe} от имени \texttt{User1}, заблокировать доступ к файлу, внести изменения и попытаться сохранить файл. Проверить обращения в \texttt{procmon.exe}. &
-Блокнот не может перезаписать открытый файл (открывается диалог Save As), а при новом открытии файла выводится ошибка отказа в доступе (\texttt{ACCESS DENIED} на операции \texttt{CreateFile}). \\
+Блокнот не может перезаписать открытый файл, открывается диалог Save As, а при новом открытии файла выводится ошибка отказа в доступе: \texttt{ACCESS DENIED} на операции \texttt{CreateFile}. \\
 \hline
 
 5. Назначить \texttt{User1} для \texttt{file.txt} только право \texttt{List folder / read data}, попытаться прочитать файл и проверить запрашиваемые права в \texttt{procmon.exe}. &
@@ -177,32 +176,32 @@ Win10 &
 Учетные записи пользователей и групп присутствуют в системе, пользователи распределены по группам согласно заданию. \\
 \hline
 
-7. Проверить настроенные списки контроля доступа (ACL) и эффективные права для каталогов \texttt{C:\textbackslash{}Workspace}, \texttt{Temp}, \texttt{Projects}, \texttt{Lib}. &
+7. Проверить настроенные списки контроля доступа и эффективные права для каталогов \texttt{C:\textbackslash{}Workspace}, \texttt{Temp}, \texttt{Projects}, \texttt{Lib}. &
 Правила доступа полностью соответствуют заданной политике безопасности для всех групп пользователей и запрещают доступ администратору. \\
 \hline
 
-8. После установки \texttt{EnableLUA = 0} и перезагрузки проверить состояние UAC в панели управления (Security and Maintenance). &
-Состояние User Account Control отображается как \texttt{Off} (отключен). \\
+8. После установки \texttt{EnableLUA = 0} и перезагрузки проверить состояние UAC в панели управления. &
+User Account Control отключен. \\
 \hline
 
 9. От имени \texttt{User1} проверить наличие привилегии \texttt{SeTakeOwnershipPrivilege} командой \texttt{whoami /all}, сменить владельца \texttt{C:\textbackslash{}Workspace} на \texttt{User1} и восстановить полный доступ. &
-В выводе \texttt{whoami /all} присутствует \texttt{SeTakeOwnershipPrivilege}. Владелец каталога успешно изменен на \texttt{User1}, полный доступ (Full control) восстановлен. \\
+В выводе \texttt{whoami /all} присутствует \texttt{SeTakeOwnershipPrivilege}. Владелец каталога успешно изменен на \texttt{User1}, полный доступ восстановлен. \\
 \hline
 
 10. Сравнить вывод \texttt{whoami /all} в обычной консоли и в \texttt{cmd-low.exe}. &
 В \texttt{cmd-low.exe} процесс имеет метку \texttt{Low Mandatory Level} (\texttt{S-1-16-4096}), а в консоли администратора -- \texttt{High Mandatory Level} (\texttt{S-1-16-12288}). \\
 \hline
 
-11. В \texttt{cmd-low.exe} попытаться записать текст в \texttt{secret.txt}, а также прочитать его до и после активации флага \texttt{-nr} (\texttt{No read up}). &
-Запись из \texttt{cmd-low.exe} блокируется сразу (\texttt{Access is denied}). Чтение \texttt{type secret.txt} до установки \texttt{-nr} выполняется успешно, а после установки \texttt{-nr} завершается ошибкой \texttt{Access is denied}. \\
+11. В \texttt{cmd-low.exe} попытаться записать текст в \texttt{secret.txt}, а также прочитать его до и после активации флага \texttt{-nr}. &
+Запись из \texttt{cmd-low.exe} блокируется сразу \texttt{Access is denied}. Чтение \texttt{type secret.txt} до установки \texttt{-nr} выполняется успешно, а после установки \texttt{-nr} завершается ошибкой той же ошибкой \texttt{Access is denied}. \\
 \hline
 
-12. В \texttt{cmd-low.exe} запустить \texttt{hostname-med.exe} до и после активации флага \texttt{-nx} (\texttt{No execute up}). &
-До установки флага \texttt{-nx} утилита успешно выводит имя узла (\texttt{DESKTOP-ARUTQV7}), после установки \texttt{-nx} запуск блокируется (\texttt{Access is denied}). \\
+12. В \texttt{cmd-low.exe} запустить \texttt{hostname-med.exe} до и после активации флага \texttt{-nx}. &
+До установки флага \texttt{-nx} утилита успешно выводит имя узла (\texttt{DESKTOP-ARUTQV7}), после установки \texttt{-nx} запуск блокируется с ошибкой \texttt{Access is denied}. \\
 \hline
 
 13. Из \texttt{cmd-low.exe} запустить \texttt{notepad.exe}, открыть системный файл \texttt{hosts}, внести изменения и попытаться сохранить его. &
-Приложению Блокнот не удается перезаписать файл \texttt{hosts} (появляется окно Save As) из-за срабатывания политики MIC \texttt{No-Write-Up}. \\
+Блокноту не удается перезаписать файл \texttt{hosts}, потому что появляется окно Save As из-за срабатывания политики MIC \texttt{No-Write-Up}. \\
 \hline
 \end{tabularx}
 \endgroup
@@ -231,77 +230,77 @@ Win10 &
 \endfoot
 
 1. Проверка исходных эффективных прав \texttt{User1} на каталог \texttt{C:\textbackslash{}Workspace} до отключения наследования &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img1.png}\vspace{4pt} \\
 \hline
 
 2. Проверка эффективных прав \texttt{User1} на каталог \texttt{C:\textbackslash{}Workspace} после удаления унаследованных разрешений и назначения запретов &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img2.png}\vspace{4pt} \\
 \hline
 
 3. Проверка момента контроля ACL при выполнении команды \texttt{pause >> file.txt} до и после блокировки доступа &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img3.png}\vspace{4pt} \\
 \hline
 
 4. Попытка сохранения уже открытого файла \texttt{file.txt} в \texttt{notepad.exe} после блокировки доступа \texttt{User1} &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img4.png}\vspace{4pt} \\
 \hline
 
 5. Отказ в открытии \texttt{file.txt} в \texttt{notepad.exe} и фиксация событий \texttt{CreateFile} (\texttt{ACCESS DENIED}) в \texttt{procmon.exe} &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img5.png}\vspace{4pt} \\
 \hline
 
 6. Попытка чтения \texttt{file.txt} при наличии только права \texttt{List folder / read data} и анализ маски доступа в \texttt{procmon.exe} &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img6.png}\vspace{4pt} \\
 \hline
 
 7. Проверка созданных пользователей \texttt{IvanovI}, \texttt{PetrovP}, \texttt{SidorovS} и групп в Computer Management &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.28\textheight]{img7.png}\vspace{4pt} \\
 \hline
 
 8. Проверка настроенных списков контроля доступа (ACL) для каталогов \texttt{C:\textbackslash{}Workspace}, \texttt{Temp}, \texttt{Projects}, \texttt{Lib} &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.42\textheight]{img8.png}\vspace{4pt} \\
 \hline
 
 9. Проверка состояния User Account Control (\texttt{Off}) после изменения параметра реестра \texttt{EnableLUA = 0} &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img9.png}\vspace{4pt} \\
 \hline
 
 10. Проверка назначения привилегии \texttt{SeTakeOwnershipPrivilege} пользователю \texttt{User1} (\texttt{whoami /all}) &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img10.png}\vspace{4pt} \\
 \hline
 
 11. Смена владельца каталога \texttt{C:\textbackslash{}Workspace} на \texttt{User1} и проверка восстановленного полного доступа &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img11.png}\vspace{4pt} \\
 \hline
 
 12. Сравнение уровня целостности в маркере безопасности обычного сеанса \texttt{cmd.exe} и \texttt{cmd-low.exe} &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img12.png}\vspace{4pt} \\
 \hline
 
 13. Проверка записи и чтения файла \texttt{secret.txt} из \texttt{cmd-low.exe} до и после активации политики \texttt{No read up} (\texttt{-nr}) &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img13.png}\vspace{4pt} \\
 \hline
 
 14. Проверка запуска \texttt{hostname-med.exe} из \texttt{cmd-low.exe} до и после активации политики \texttt{No execute up} (\texttt{-nx}) &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img14.png}\vspace{4pt} \\
 \hline
 
 15. Попытка сохранения системного файла \texttt{hosts} в \texttt{notepad.exe}, запущенном из сеанса \texttt{cmd-low.exe} &
-Успешно &
+Совпал с ожидаемым &
 \topimg[0.36\textheight]{img15.png}\vspace{4pt} \\
 \hline
 \end{tabularx}
@@ -309,14 +308,14 @@ Win10 &
 
 \section{Ответы на контрольные вопросы и аналитические задания}
 
-\subsection{Членство в группе и порядок применения ACL (п. 3.1.1)}
+\subsection{Членство в группе и порядок применения ACL}
 
 Вопрос: Членство в какой группе пользователя \texttt{User1} дало ему право создания файлов и каталогов внутри каталога \texttt{C:\textbackslash{}Workspace}?\par
 \vspace{4pt}
-Ответ: Право создания файлов и подкаталогов внутри \texttt{C:\textbackslash{}Workspace} пользователю \texttt{User1} дало членство во встроенной группе \texttt{Authenticated Users} (Аутентифицированные пользователи). В унаследованном от корневого каталога \texttt{C:\textbackslash{}} списке контроля доступа группе \texttt{Users} предоставлены только права на чтение и выполнение (\texttt{Read \& execute}), тогда как группе \texttt{Authenticated Users} назначено право изменения (\texttt{Modify}), включающее разрешения \texttt{Create files / write data} и \texttt{Create folders / append data}. Поскольку \texttt{User1} прошел аутентификацию, SID группы \texttt{Authenticated Users} автоматически включен в его маркер безопасности.\par
+Ответ: Право создания файлов и подкаталогов внутри \texttt{C:\textbackslash{}Workspace} пользователю \texttt{User1} дало членство во встроенной группе \texttt{Authenticated Users}. В унаследованном от корневого каталога \texttt{C:\textbackslash{}} списке контроля доступа группе \texttt{Users} предоставлены только права на чтение и выполнение, тогда как группе \texttt{Authenticated Users} назначено право изменения --- \texttt{Modify}, включающее разрешения \texttt{Create files / write data} и \texttt{Create folders / append data}. Поскольку \texttt{User1} прошел аутентификацию, SID группы \texttt{Authenticated Users} автоматически включен в его маркер безопасности.\par
 \vspace{6pt}
 
-Результаты проверки приоритета применения ACL (право чтения для \texttt{User1} и группы \texttt{Users}):\par
+Результаты проверки приоритета применения ACL. Право чтения для \texttt{User1} и группы \texttt{Users}:\par
 \vspace{4pt}
 
 \noindent
@@ -329,42 +328,42 @@ Win10 &
 \hline
 Каталог: Пользователь & Каталог: Группа & Файл: Пользователь & Файл: Группа & Результат \\
 \hline
-Deny & Deny & Deny & Allow & Deny (доступ запрещен) \\
+Deny & Deny & Deny & Allow & Deny \\
 \hline
-Deny & Deny & Allow & Deny & Deny (доступ запрещен) \\
+Deny & Deny & Allow & Deny & Deny \\
 \hline
-Deny & Deny & Allow & Allow & Allow (доступ к файлу по полному пути разрешен; обзор самого каталога запрещен) \\
+Deny & Deny & Allow & Allow & Allow (обзор самого каталога запрещен) \\
 \hline
-Deny & Allow & Deny & Deny & Deny (доступ запрещен) \\
+Deny & Allow & Deny & Deny & Deny \\
 \hline
-Deny & Allow & Deny & Allow & Deny (доступ запрещен) \\
+Deny & Allow & Deny & Allow & Deny \\
 \hline
-Deny & Allow & Allow & Deny & Deny (доступ запрещен) \\
+Deny & Allow & Allow & Deny & Deny \\
 \hline
-Allow & Allow & Deny & Deny & Deny (доступ к файлу запрещен; обзор каталога разрешен) \\
+Allow & Allow & Deny & Deny & Deny (обзор каталога разрешен) \\
 \hline
 \end{tabularx}
 \vspace{6pt}
 
 Правила применения ACL в ОС Windows:\par
-1. Явно назначенные объекту записи контроля доступа (Explicit ACE) имеют более высокий приоритет и обрабатываются раньше записей, унаследованных от родительского каталога (Inherited ACE).\par
-2. На одном уровне иерархии (среди явных или среди унаследованных прав) запрещающие записи (Deny ACE) всегда проверяются раньше разрешающих записей (Allow ACE).\par
-3. SID пользователя и SID групп, в которые он входит, в маркере доступа равнозначны: если на одном уровне для пользователя задано разрешение (Allow), а для его группы задан запрет (Deny), применяется запрет.\par
+1. Явно назначенные объекту записи контроля доступа имеют более высокий приоритет и обрабатываются раньше записей, унаследованных от родительского каталога.\par
+2. На одном уровне иерархии запрещающие записи всегда проверяются раньше разрешающих записей.\par
+3. SID пользователя и SID групп, в которые он входит, в маркере доступа равнозначны: если на одном уровне для пользователя задано разрешение, а для его группы задан запрет, применяется запрет.\par
 4. Если ни одна запись ACL не подошла или список пуст, доступ запрещается по умолчанию.
 
-\subsection{Момент проверки ACL для cmd.exe и notepad.exe (п. 3.1.2)}
+\subsection{Момент проверки ACL для cmd.exe и notepad.exe}
 
 Вопрос: Почему в случае с редактором \texttt{notepad.exe} не удается изменить уже открытый файл, к которому заблокирован доступ после его открытия, тогда как команда \texttt{pause >> file.txt} успешно завершает запись?\par
 \vspace{4pt}
 Ответ: В ОС Windows проверка прав доступа по спискам ACL производится только в момент создания дескриптора объекта (при вызове функции \texttt{CreateFile}).\par
-При запуске команды \texttt{pause >> file.txt} интерпретатор \texttt{cmd.exe} вызывает \texttt{CreateFile} с запросом права дозаписи (\texttt{FILE\_APPEND\_DATA}) сразу в момент старта команды (до нажатия клавиши). Поскольку в этот момент доступ был разрешен, процесс получает открытый дескриптор файла. Последующее изменение ACL не отзывает уже выданный дескриптор, и после нажатия клавиши запись (\texttt{WriteFile}) выполняется по существующему дескриптору без повторной проверки ACL.\par
-Редактор \texttt{notepad.exe} при открытии файла вызывает \texttt{CreateFile} только с правом чтения (\texttt{Generic Read}), считывает содержимое файла в оперативную память (\texttt{ReadFile}) и сразу закрывает дескриптор (\texttt{CloseFile}). Во время редактирования текста файл не удерживается открытым. При попытке сохранения \texttt{notepad.exe} заново вызывает \texttt{CreateFile} с запросом прав на запись (\texttt{Generic Read/Write}). Так как к этому моменту доступ для \texttt{User1} в ACL уже заблокирован, повторный вызов \texttt{CreateFile} проходит проверку безопасности и завершается отказом (\texttt{ACCESS DENIED}).
+При запуске команды \texttt{pause >> file.txt} интерпретатор \texttt{cmd.exe} вызывает \texttt{CreateFile} с запросом права дозаписи (\texttt{FILE\_APPEND\_DATA}) сразу в момент старта команды. Поскольку в этот момент доступ был разрешен, процесс получает открытый дескриптор файла. Последующее изменение ACL не отзывает уже выданный дескриптор, и после нажатия клавиши запись (\texttt{WriteFile}) выполняется по существующему дескриптору без повторной проверки ACL.\par
+Редактор \texttt{notepad.exe} при открытии файла вызывает \texttt{CreateFile} только с правом чтения (\texttt{Generic Read}), считывает содержимое файла в оперативную память (\texttt{ReadFile}) и сразу закрывает дескриптор (\texttt{CloseFile}). Во время редактирования текста файл не удерживается открытым. При попытке сохранения \texttt{notepad.exe} заново вызывает \texttt{CreateFile} с запросом прав на запись (\texttt{Generic Read/Write}). Так как к этому моменту доступ для \texttt{User1} в ACL уже заблокирован, повторный вызов \texttt{CreateFile} проходит проверку безопасности и завершается отказом с ошибкой \texttt{ACCESS DENIED}.
 
-\subsection{Соответствие маски доступа и операций над объектами (п. 3.1.3)}
+\subsection{Соответствие маски доступа и операций над объектами}
 
 Вопрос: Какой реально доступ запрашивается при открытии файла на чтение по данным утилиты \texttt{procmon}?\par
 \vspace{4pt}
-Ответ: По данным \texttt{Process Monitor} при открытии файла на чтение (командой \texttt{type file.txt} или в \texttt{notepad.exe}) в операции \texttt{CreateFile} запрашивается маска доступа \texttt{Generic Read}, которая включает права \texttt{Read Data / List Directory}, \texttt{Read Attributes}, \texttt{Read Extended Attributes} и \texttt{Read Control}. Поскольку пользователю было оставлено только элементарное право \texttt{List folder / read data}, а право чтения атрибутов (\texttt{Read attributes}) отсутствовало, вызов \texttt{CreateFile} завершается ошибкой \texttt{ACCESS DENIED}.\par
+Ответ: По данным \texttt{Process Monitor} при открытии файла на чтение командой \texttt{type file.txt} или в \texttt{notepad.exe} в операции \texttt{CreateFile} запрашивается маска доступа \texttt{Generic Read}, которая включает права \texttt{Read Data / List Directory}, \texttt{Read Attributes}, \texttt{Read Extended Attributes} и \texttt{Read Control}. Поскольку пользователю было оставлено только элементарное право \texttt{List folder / read data}, а право чтения атрибутов отсутствовало, вызов \texttt{CreateFile} завершается ошибкой \texttt{ACCESS DENIED}.\par
 \vspace{6pt}
 
 Минимально необходимые наборы прав для выполнения операций над файлами:\par
@@ -382,36 +381,36 @@ Allow & Allow & Deny & Deny & Deny (доступ к файлу запрещен;
 \hline
 Запуск исполняемого файла &
 \texttt{Traverse folder / execute file}, \texttt{Read attributes}, \texttt{List folder / read data} &
-Не требуются при запуске по полному пути (при наличии привилегии \texttt{Bypass traverse checking}); через Проводник -- \texttt{List folder / read data}, \texttt{Read attributes} \\
+Не требуются при запуске по полному пути, при наличии привилегии \texttt{Bypass traverse checking}, через Проводник -- \texttt{List folder / read data}, \texttt{Read attributes} \\
 \hline
 Чтение данных из файла &
 \texttt{List folder / read data}, \texttt{Read attributes} &
-Не требуются при обращении по полному пути (с привилегией \texttt{Bypass traverse checking}); через Проводник -- \texttt{List folder / read data}, \texttt{Read attributes} \\
+Не требуются при обращении по полному пути с привилегией \texttt{Bypass traverse checking}, через Проводник -- \texttt{List folder / read data}, \texttt{Read attributes} \\
 \hline
 Запись данных в файл &
-Для перезаписи: \texttt{Create files / write data}, \texttt{Read attributes} (при увеличении размера -- \texttt{Create folders / append data}); для дозаписи в конец -- \texttt{Create folders / append data} &
+Для перезаписи: \texttt{Create files / write data}, \texttt{Read attributes}, для дозаписи в конец -- \texttt{Create folders / append data} &
 Не требуются при обращении к существующему файлу по полному пути \\
 \hline
 Удаление файла &
-\texttt{Delete}, \texttt{Read attributes} (либо не требуются на файле при наличии \texttt{Delete subfolders and files} на каталоге) &
-Не требуются при наличии \texttt{Delete} на файле (либо \texttt{Delete subfolders and files} на каталоге); через Проводник также \texttt{List folder / read data} \\
+\texttt{Delete}, \texttt{Read attributes}, либо не требуются на файле при наличии \texttt{Delete subfolders and files} на каталоге &
+Не требуются при наличии \texttt{Delete} на файле либо \texttt{Delete subfolders and files} на каталоге, через Проводник также \texttt{List folder / read data} \\
 \hline
 Переименование файла &
 \texttt{Delete}, \texttt{Read attributes} &
-\texttt{Create files / write data} (а через Проводник также \texttt{List folder / read data}) \\
+\texttt{Create files / write data}, через Проводник также \texttt{List folder / read data} \\
 \hline
 \end{tabularx}
 
-\subsection{Работа с Mandatory Integrity Control (п. 3.4)}
+\subsection{Работа с Mandatory Integrity Control}
 
-1. Отличия в маркере безопасности обычного сеанса \texttt{cmd.exe} и \texttt{cmd-low.exe} (п. 3.4, шаг 3):\par
-В выводе команды \texttt{whoami /all} отличается метка обязательного уровня целостности (\texttt{Mandatory Label}): у процесса \texttt{cmd-low.exe} установлена метка низкого уровня целостности \texttt{Mandatory Label\textbackslash{}Low Mandatory Level} (SID \texttt{S-1-16-4096}), тогда как у обычного сеанса командного интерпретатора администратора при отключенном UAC установлена метка \texttt{Mandatory Label\textbackslash{}High Mandatory Level} (SID \texttt{S-1-16-12288}, а для стандартного пользователя -- \texttt{Medium Mandatory Level}, SID \texttt{S-1-16-8192}).\par
+1. Отличия в маркере безопасности обычного сеанса \texttt{cmd.exe} и \texttt{cmd-low.exe}:\par
+В выводе команды \texttt{whoami /all} отличается метка \texttt{Mandatory Label}: у процесса \texttt{cmd-low.exe} установлена метка низкого уровня целостности \texttt{Mandatory Label\textbackslash{}Low Mandatory Level}, в то время как у обычного сеанса администратора при отключенном UAC установлена метка \texttt{Mandatory Label\textbackslash{}High Mandatory Level}, а для стандартного пользователя -- \texttt{Medium Mandatory Level}.\par
 \vspace{6pt}
 
-2. Причина отказа при сохранении файла \texttt{hosts} в приложении \texttt{notepad.exe}, запущенном из \texttt{cmd-low.exe} (п. 3.4, шаг 11):\par
-Приложению Блокнот не удалось сохранить измененный файл \texttt{\%WINDIR\%\textbackslash{}System32\textbackslash{}drivers\textbackslash{}etc\textbackslash{}hosts} из-за срабатывания механизма принудительного контроля целостности Mandatory Integrity Control (MIC).\par
-Параметры, влияющие на решение об отказе в доступе:\par
--- Уровень целостности процесса-субъекта (\texttt{notepad.exe}): так как Блокнот был запущен как дочерний процесс из консоли \texttt{cmd-low.exe}, он унаследовал маркер безопасности родительского процесса с уровнем целостности \texttt{Low} (\texttt{S-1-16-4096}).\par
--- Уровень целостности файла-объекта (\texttt{hosts}): системный файл \texttt{hosts} имеет уровень целостности \texttt{Medium} (\texttt{S-1-16-8192}).\par
--- Активная политика целостности объекта: для всех объектов файловой системы в ОС Windows по умолчанию активирована политика \texttt{No-Write-Up} (запрет записи вверх), а политика \texttt{No-Read-Up} (запрет чтения вверх) по умолчанию отключена.\par
-Поскольку проверка MIC выполняется ядром ОС до проверки списков DACL, открытие файла \texttt{hosts} на чтение проходит успешно, однако при попытке сохранения файла запрашивается право записи (\texttt{Generic Write}), и так как уровень целостности процесса (\texttt{Low}) ниже уровня целостности файла (\texttt{Medium}), политика \texttt{No-Write-Up} блокирует модификацию файла и возвращает ошибку \texttt{Access Denied} (вследствие чего Блокнот предлагает сохранить файл как копию через диалог Save As).
+2. Причина отказа при сохранении файла \texttt{hosts} в приложении \texttt{notepad.exe}, запущенном из \texttt{cmd-low.exe}:\par
+Приложению Блокнот не удалось сохранить измененный файл \texttt{\%WINDIR\%\textbackslash{}System32\textbackslash{}drivers\textbackslash{}etc\textbackslash{}hosts} из-за срабатывания механизма принудительного контроля целостности Mandatory Integrity Control.\par
+Есть параметры, влияющие на отказ в доступе:\par
+-- Уровень целостности процесса \texttt{notepad.exe}: так как Блокнот был запущен как дочерний процесс из консоли \texttt{cmd-low.exe}, он унаследовал маркер безопасности родительского процесса с уровнем целостности \texttt{Low}.\par
+-- Уровень целостности файла \texttt{hosts}: системный файл \texttt{hosts} имеет уровень целостности \texttt{Medium}.\par
+-- Для всех объектов файловой системы в ОС Windows по умолчанию активирована политика \texttt{No-Write-Up}, а политика \texttt{No-Read-Up} по умолчанию отключена.\par
+Поскольку проверка MIC выполняется ядром ОС до проверки списков DACL, открытие файла \texttt{hosts} на чтение проходит успешно, однако при попытке сохранения файла запрашивается право записи \texttt{Generic Write}, и так как уровень целостности процесса ниже уровня целостности файла, политика \texttt{No-Write-Up} блокирует модификацию файла и возвращает ошибку \texttt{Access Denied}, поэтому блокнот предлагат сохранить копию через Save Ask.
