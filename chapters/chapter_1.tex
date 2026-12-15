@@ -40,15 +40,15 @@ Win10 &
 \vspace{3pt}
 Субъекты доступа:\par
 Пользователь: \texttt{User1}\par
-Группа: \texttt{Users}\par
+Группа: \texttt{Users}\\
 \hline
 
 Win10 &
 ACL файла \texttt{file.txt}, консоль \texttt{cmd.exe}, редактор \texttt{notepad.exe}, утилита \texttt{procmon.exe} &
-Назначить пользователю \texttt{User1} полный доступ к файлу \texttt{file.txt}. Запустить \texttt{cmd.exe} от имени \texttt{User1}, выполнить \texttt{pause >> file.txt}. Повторно запустить \texttt{pause >> file.txt} и до нажатия клавиши заблокировать доступ \texttt{User1} к файлу \texttt{file.txt}, после чего нажать клавишу. Повторить эксперимент с открытым файлом в \texttt{notepad.exe}. Настроить фильтры в \texttt{C:\textbackslash{}\allowbreak Utils\textbackslash{}\allowbreak sysinternals\textbackslash{}\allowbreak procmon.exe} для анализа обращений к \texttt{file.txt}. &
+Назначить пользователю \texttt{User1} полный доступ к файлу \texttt{file.txt}. Запустить \texttt{cmd.exe} от имени \texttt{User1}, выполнить \texttt{pause >{}> file.txt}. Повторно запустить \texttt{pause >{}> file.txt} и до нажатия клавиши заблокировать доступ \texttt{User1} к файлу \texttt{file.txt}, после чего нажать клавишу. Повторить эксперимент с открытым файлом в \texttt{notepad.exe}. Настроить фильтры в \texttt{C:\textbackslash{}\allowbreak Utils\textbackslash{}\allowbreak sysinternals\textbackslash{}\allowbreak procmon.exe} для анализа обращений к \texttt{file.txt}. &
 Команды в сеансе \texttt{User1}:\par
 \texttt{echo pwned! > file.txt}\par
-\texttt{pause >> file.txt}\par
+\texttt{pause >{}> file.txt}\par
 \texttt{type file.txt}\par
 \texttt{notepad.exe file.txt}\par
 \vspace{3pt}
@@ -160,7 +160,7 @@ Win10 &
 При отсутствии разрешающих ACE или наличии запрещающих, эффективные права \texttt{User1} отсутствуют. Явные правила на файле приоритетнее унаследованных от каталога, а Deny приоритетнее Allow на одном уровне. \\
 \hline
 
-3. Запустить \texttt{pause >> file.txt} от имени \texttt{User1}, заблокировать доступ к \texttt{file.txt} до нажатия клавиши, затем нажать клавишу и попробовать запустить команду повторно. &
+3. Запустить \texttt{pause >{}> file.txt} от имени \texttt{User1}, заблокировать доступ к \texttt{file.txt} до нажатия клавиши, затем нажать клавишу и попробовать запустить команду повторно. &
 Вторая строка успешно записывается в \texttt{file.txt} по уже открытому дескриптору, а при третьем запуске команды выводится ошибка \texttt{Access is denied}. \\
 \hline
 
@@ -193,7 +193,7 @@ User Account Control отключен. \\
 \hline
 
 11. В \texttt{cmd-low.exe} попытаться записать текст в \texttt{secret.txt}, а также прочитать его до и после активации флага \texttt{-nr}. &
-Запись из \texttt{cmd-low.exe} блокируется сразу \texttt{Access is denied}. Чтение \texttt{type secret.txt} до установки \texttt{-nr} выполняется успешно, а после установки \texttt{-nr} завершается ошибкой той же ошибкой \texttt{Access is denied}. \\
+Запись из \texttt{cmd-low.exe} блокируется сразу \texttt{Access is denied}. Чтение \texttt{type secret.txt} до установки \texttt{-nr} выполняется успешно, а после установки \texttt{-nr} завершается той же ошибкой \texttt{Access is denied}. \\
 \hline
 
 12. В \texttt{cmd-low.exe} запустить \texttt{hostname-med.exe} до и после активации флага \texttt{-nx}. &
@@ -239,7 +239,7 @@ User Account Control отключен. \\
 \topimg[0.36\textheight]{img2.png}\vspace{4pt} \\
 \hline
 
-3. Проверка момента контроля ACL при выполнении команды \texttt{pause >> file.txt} до и после блокировки доступа &
+3. Проверка момента контроля ACL при выполнении команды \texttt{pause >{}> file.txt} до и после блокировки доступа &
 Совпал с ожидаемым &
 \topimg[0.36\textheight]{img3.png}\vspace{4pt} \\
 \hline
@@ -353,10 +353,10 @@ Allow & Allow & Deny & Deny & Deny (обзор каталога разрешен
 
 \subsection{Момент проверки ACL для cmd.exe и notepad.exe}
 
-Вопрос: Почему в случае с редактором \texttt{notepad.exe} не удается изменить уже открытый файл, к которому заблокирован доступ после его открытия, тогда как команда \texttt{pause >> file.txt} успешно завершает запись?\par
+Вопрос: Почему в случае с редактором \texttt{notepad.exe} не удается изменить уже открытый файл, к которому заблокирован доступ после его открытия, тогда как команда \texttt{pause >{}> file.txt} успешно завершает запись?\par
 \vspace{4pt}
 Ответ: В ОС Windows проверка прав доступа по спискам ACL производится только в момент создания дескриптора объекта (при вызове функции \texttt{CreateFile}).\par
-При запуске команды \texttt{pause >> file.txt} интерпретатор \texttt{cmd.exe} вызывает \texttt{CreateFile} с запросом права дозаписи (\texttt{FILE\_APPEND\_DATA}) сразу в момент старта команды. Поскольку в этот момент доступ был разрешен, процесс получает открытый дескриптор файла. Последующее изменение ACL не отзывает уже выданный дескриптор, и после нажатия клавиши запись (\texttt{WriteFile}) выполняется по существующему дескриптору без повторной проверки ACL.\par
+При запуске команды \texttt{pause >{}> file.txt} интерпретатор \texttt{cmd.exe} вызывает \texttt{CreateFile} с запросом права дозаписи (\texttt{FILE\_APPEND\_DATA}) сразу в момент старта команды. Поскольку в этот момент доступ был разрешен, процесс получает открытый дескриптор файла. Последующее изменение ACL не отзывает уже выданный дескриптор, и после нажатия клавиши запись (\texttt{WriteFile}) выполняется по существующему дескриптору без повторной проверки ACL.\par
 Редактор \texttt{notepad.exe} при открытии файла вызывает \texttt{CreateFile} только с правом чтения (\texttt{Generic Read}), считывает содержимое файла в оперативную память (\texttt{ReadFile}) и сразу закрывает дескриптор (\texttt{CloseFile}). Во время редактирования текста файл не удерживается открытым. При попытке сохранения \texttt{notepad.exe} заново вызывает \texttt{CreateFile} с запросом прав на запись (\texttt{Generic Read/Write}). Так как к этому моменту доступ для \texttt{User1} в ACL уже заблокирован, повторный вызов \texttt{CreateFile} проходит проверку безопасности и завершается отказом с ошибкой \texttt{ACCESS DENIED}.
 
 \subsection{Соответствие маски доступа и операций над объектами}
@@ -413,4 +413,4 @@ Allow & Allow & Deny & Deny & Deny (обзор каталога разрешен
 -- Уровень целостности процесса \texttt{notepad.exe}: так как Блокнот был запущен как дочерний процесс из консоли \texttt{cmd-low.exe}, он унаследовал маркер безопасности родительского процесса с уровнем целостности \texttt{Low}.\par
 -- Уровень целостности файла \texttt{hosts}: системный файл \texttt{hosts} имеет уровень целостности \texttt{Medium}.\par
 -- Для всех объектов файловой системы в ОС Windows по умолчанию активирована политика \texttt{No-Write-Up}, а политика \texttt{No-Read-Up} по умолчанию отключена.\par
-Поскольку проверка MIC выполняется ядром ОС до проверки списков DACL, открытие файла \texttt{hosts} на чтение проходит успешно, однако при попытке сохранения файла запрашивается право записи \texttt{Generic Write}, и так как уровень целостности процесса ниже уровня целостности файла, политика \texttt{No-Write-Up} блокирует модификацию файла и возвращает ошибку \texttt{Access Denied}, поэтому блокнот предлагат сохранить копию через Save Ask.
+Поскольку проверка MIC выполняется ядром ОС до проверки списков DACL, открытие файла \texttt{hosts} на чтение проходит успешно, однако при попытке сохранения файла запрашивается право записи \texttt{Generic Write}, и так как уровень целостности процесса ниже уровня целостности файла, политика \texttt{No-Write-Up} блокирует модификацию файла и возвращает ошибку \texttt{Access Denied}, поэтому блокнот предлагат сохранить копию через Save As.
