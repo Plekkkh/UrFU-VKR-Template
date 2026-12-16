@@ -13,129 +13,69 @@
 
 \setcounter{figure}{0}
 \renewcommand{\thefigure}{А.\arabic{figure}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{А.\arabic{table}}
 
-\begin{figure}[H]
-    \centering
-    \rotatebox{90}{%
-        \resizebox{0.85\textheight}{!}{%
-            \begin{tikzpicture}[
-                font=\sffamily\footnotesize,
-                node distance=0.75cm and 1.2cm,
-                box/.style={
-                    draw=black!75, rounded corners=3pt, fill=white,
-                    minimum width=4.5cm, minimum height=1.1cm,
-                    align=center, inner sep=5pt, thick
-                },
-                ephemeral/.style={
-                    draw=blue!65!black, dashed, rounded corners=3pt, fill=blue!4,
-                    minimum width=4.4cm, minimum height=0.95cm,
-                    align=center, inner sep=4pt, thick
-                },
-                zone/.style={
-                    draw=black!50, dashed, rounded corners=6pt, inner sep=12pt, thick
-                },
-                arrow/.style={-{Stealth[length=2.5mm]}, thick, draw=black!80},
-                manual/.style={-{Stealth[length=2.5mm]}, thick, dashed, draw=purple!80!black},
-                bidir/.style={{Stealth[length=2.5mm]}-{Stealth[length=2.5mm]}, thick, draw=black!80}
-            ]
+Сводная ведомость оценки выполнения 25 процессов ГОСТ~Р~56939-2024 приведена в таблице~\ref{tab:app_a1}.
+Расшифровка числовых значений: 1.0 -- реализовано, 0.5 -- частично реализовано, 0.0 -- не реализовано.
+ {\footnotesize
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{|L{3.0cm}|C{0.95cm}|L{6.35cm}|C{1.45cm}|C{1.80cm}|C{1.45cm}|}
+ \caption{Результаты оценки выполнения процессов ГОСТ~Р~56939-2024}
+ \label{tab:app_a1} \\
+ \hline
+ Направление & Пункт & Наименование процесса ГОСТ~Р~56939-2024 & AS-IS & Первоочер.\ & TO-BE \\ \hline
+ \endfirsthead
 
-% --- ЗОНА 1: Облачный контур GitLab SaaS ---
-                \node[box, fill=orange!8] (code_repo) {
-                    \textbf{Репозиторий кода ПО}\\
-                    \texttt{security-pipeline-lab}\\
-                    (защищенная ветка \texttt{main})
-                };
+ \multicolumn{6}{l}{\normalsize Продолжение таблицы~\thetable} \\[2pt]
+ \hline
+ Направление & Пункт & Наименование процесса ГОСТ~Р~56939-2024 & AS-IS & Первоочер.\ & TO-BE \\ \hline
+ \endhead
 
-                \node[box, fill=orange!8, below=0.6cm of code_repo] (ci_repo) {
-                    \textbf{Приватный репозиторий CI}\\
-                    Изолированный \texttt{.gitlab-ci.yml}\\
-                    (стадия \texttt{security-scan})
-                };
+ \hline
+ \endfoot
 
-                \node[box, fill=orange!15, below=0.6cm of ci_repo] (gitlab_ctrl) {
-                    \textbf{Оркестратор GitLab CI/CD}\\
-                    Правила \texttt{workflow: rules}\\
-                    (\texttt{main} и \texttt{schedule})
-                };
+ \endlastfoot
 
-                \node[box, fill=orange!8, below=0.6cm of gitlab_ctrl] (artifacts) {
-                    \textbf{Защищенные артефакты CI}\\
-                    Отчеты JSON / XML / HTML / TXT\\
-                    (\texttt{access: maintainer}, \texttt{1 week})
-                };
+ 1. Планирование и требования & 5.1 & Планирование процессов РБПО & 1.0 & 1.0 & 1.0 \\ \cline{2-6}
+ & 5.3 & Формирование и предъявление требований безопасности к ПО & 0.0 & 0.5 & 1.0 \\ \hline
 
-                \begin{scope}[on background layer]
-                    \node[zone, fill=orange!3, fit=(code_repo) (ci_repo) (gitlab_ctrl) (artifacts),
-                        label={[font=\sffamily\bfseries\small, align=center]above:Облачный контур GitLab SaaS (\texttt{gitlab.com})}] (cloud_zone) {};
-                \end{scope}
+ 2. Архитектура и угрозы & 5.6 & Разработка, уточнение и анализ архитектуры ПО & 0.0 & 0.0 & 0.5 \\ \cline{2-6}
+ & 5.7 & Моделирование угроз и разработка описания поверхности атаки & 0.5 & 0.5 & 1.0 \\ \hline
 
-% --- ЗОНА 2: Локальный контур Организации ---
-                \node[box, fill=green!10, right=4.5cm of gitlab_ctrl] (runner) {
-                    \textbf{Локальный GitLab Runner}\\
-                    \texttt{Protected}, \texttt{Docker executor}, \texttt{concurrent=3}\\
-                    (\texttt{/var/run/docker.sock} изолирован)
-                };
+ 3. Код, ревью и SAST & 5.8 & Формирование и поддержание правил кодирования & 0.5 & 0.5 & 1.0 \\ \cline{2-6}
+ & 5.9 & Экспертиза исходного кода (Code Review) & 1.0 & 1.0 & 1.0 \\ \cline{2-6}
+ & 5.10 & Статический анализ исходного кода (SAST) & 0.5 & 1.0 & 1.0 \\ \hline
 
-                \node[ephemeral, above=1.25cm of runner] (jobs_static) {
-                    \textbf{Одноразовые контейнеры SAST / SCA}\\
-                    \texttt{sast-semgrep} (\texttt{1.185.0})\\
-                    \texttt{sca-trivy} (\texttt{0.76.2})
-                };
+ 4. DAST, SCA, цепочки поставок & 5.11 & Динамический анализ кода программы (DAST, фаззинг) & 1.0 & 1.0 & 1.0 \\ \cline{2-6}
+ & 5.16 & Использование инструментов композиционного анализа (SCA) & 0.5 & 1.0 & 1.0 \\ \cline{2-6}
+ & 5.17 & Проверка кода на внедрение ВПО через цепочки поставок & 1.0 & 1.0 & 1.0 \\ \cline{2-6}
+ & 5.18 & Функциональное тестирование (проверка функций ИБ) & 0.5 & 0.5 & 1.0 \\ \cline{2-6}
+ & 5.19 & Нефункциональное тестирование (нагрузочное и ИБ-тесты) & 0.0 & 0.0 & 0.5 \\ \hline
 
-                \node[ephemeral, below=0.6cm of runner] (jobs_dast) {
-                    \textbf{Одноразовые контейнеры DAST}\\
-                    \texttt{dast-zap-unauth}, \texttt{dast-zap-auth}\\
-                    (\texttt{zaproxy/zap-stable@sha256})
-                };
+ 5. Сборка, пентест, документация & 5.12 & Использование безопасной системы сборки ПО & 0.5 & 1.0 & 1.0 \\ \cline{2-6}
+ & 5.20 & Обеспечение безопасности при выпуске версии ПО (документация, приемочный пентест) & 0.0 & 0.5 & 1.0 \\ \cline{2-6}
+ & 5.21 & Безопасная поставка ПО пользователям & 0.0 & 0.0 & 1.0 \\ \hline
+\pagebreak
+ 6. Дефекты и реагирование & 5.5 & Управление недостатками и запросами на изменение ПО & 0.5 & 1.0 & 1.0 \\ \cline{2-6}
+ & 5.22 & Обеспечение поддержки ПО при эксплуатации пользователями & 0.5 & 0.5 & 1.0 \\ \cline{2-6}
+ & 5.23 & Реагирование на информацию об уязвимостях & 0.5 & 1.0 & 1.0 \\ \hline
 
-                \node[box, fill=gray!12, right=2.5cm of jobs_dast] (app_stand) {
-                    \textbf{Изолированный стенд ПО}\\
-                    «Easy!Appointments»\\
-                    (\texttt{http://172.17.0.1})
-                };
+ 7. Конфигурация и мониторинг & 5.4 & Управление конфигурацией ПО & 1.0 & 1.0 & 1.0 \\ \cline{2-6}
+ & 5.24 & Поиск уязвимостей в ПО при эксплуатации (мониторинг) & 0.0 & 0.5 & 1.0 \\ \cline{2-6}
+ & 5.25 & Вывод ПО из эксплуатации & 0.0 & 0.0 & 0.5 \\ \hline
 
-                \node[box, fill=purple!10, below=0.75cm of jobs_dast] (defectdojo) {
-                    \textbf{OWASP DefectDojo}\\
-                    Ручной импорт отчетов,\\
-                    дедупликация и триаж
-                };
+ 8. Среда, доступ, секреты & 5.13 & Обеспечение безопасности сборочной среды ПО & 0.5 & 1.0 & 1.0 \\ \cline{2-6}
+ & 5.14 & Управление доступом и контроль целостности кода & 1.0 & 1.0 & 1.0 \\ \cline{2-6}
+ & 5.15 & Обеспечение безопасности используемых секретов & 1.0 & 1.0 & 1.0 \\ \hline
 
-                \begin{scope}[on background layer]
-                    \node[zone, fill=green!3, fit=(runner) (jobs_static) (jobs_dast) (app_stand) (defectdojo),
-                        label={[font=\sffamily\bfseries\small, align=center]above:Локальный защищенный контур Организации}] (local_zone) {};
-                \end{scope}
+ 9. Обучение сотрудников & 5.2 & Обучение сотрудников & 0.0 & 0.5 & 1.0 \\ \hline
 
-% --- СВЯЗИ И ПОТОКИ ДАННЫХ ---
-                \draw[arrow] (code_repo) -- (ci_repo) node[midway, right, font=\scriptsize] {триггер \texttt{main}};
-                \draw[arrow] (ci_repo) -- (gitlab_ctrl) node[midway, right, font=\scriptsize] {внешний путь CI};
-
-% Связь Runner <-> GitLab SaaS
-                \draw[bidir, blue!70!black, very thick] (runner.west) -- (gitlab_ctrl.east)
-                node[midway, above, align=center, font=\scriptsize\bfseries] {HTTPS / TLS (порт 443)}
-                node[midway, below, align=center, font=\scriptsize] {очередь, код (\texttt{GIT\_DEPTH=1})};
-
-% Выгрузка артефактов в GitLab SaaS
-                \draw[arrow, blue!70!black] (runner.south west) -- (artifacts.east)
-                node[midway, above, sloped, font=\scriptsize] {выгрузка артефактов (TLS)};
-
-% Ручная передача артефактов специалистом ИБ в DefectDojo
-                \draw[manual] (artifacts.south) |- (defectdojo.west)
-                node[pos=0.72, above, font=\scriptsize\bfseries, text=purple!80!black] {ручная выгрузка и импорт}
-                node[pos=0.72, below, font=\scriptsize, text=purple!80!black] {(специалист ИБ / \texttt{Maintainer})};
-
-% Запуск контейнеров через Docker executor
-                \draw[arrow] (runner) -- (jobs_static) node[midway, right, font=\scriptsize] {\texttt{Docker API}};
-                \draw[arrow] (runner) -- (jobs_dast) node[midway, right, font=\scriptsize] {\texttt{Docker API}};
-
-% Тестирование стенда DAST
-                \draw[bidir, red!75!black] (jobs_dast) -- (app_stand)
-                node[midway, above, font=\scriptsize] {HTTP REST API}
-                node[midway, below, font=\scriptsize] {(\texttt{openapi.yml})};
-
-            \end{tikzpicture}%
-        }%
-    }
-    \caption{Схема архитектуры сборочно-проверочной среды ПО и потоков данных}
-    \label{fig:arch}
-\end{figure}
-
+ \multicolumn{3}{|r|}{\textbf{ИТОГО (баллы / процент соответствия):}} &
+ \textbf{\begin{tabular}[c]{@{}c@{}}12.0\\(48\%)\end{tabular}} &
+ \textbf{\begin{tabular}[c]{@{}c@{}}17.0\\(68\%)\end{tabular}} &
+ \textbf{\begin{tabular}[c]{@{}c@{}}23.5\\(94\%)\end{tabular}} \\ \hline
+\end{longtable}
+}

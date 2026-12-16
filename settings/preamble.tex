@@ -149,6 +149,10 @@
 
 % Настройка подписей к изображениям и таблицам
 \captionsetup{format=hang,labelsep=period}
+\captionsetup[table]{
+  justification=raggedright, % Выравнивание подписей таблиц по левому краю
+  singlelinecheck=false,      % Отключение проверки на однострочные подп
+}
 
 % Использование полужирного начертания для векторов
 \let\vec=\mathbf

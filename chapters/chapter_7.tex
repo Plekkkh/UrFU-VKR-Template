@@ -1,0 +1,228 @@
+\newpage
+\chapter{Рекомендации по повышению уровня зрелости и дорожная карта}
+
+Для повышения УЗ процессов РБПО Организации в целом и команде в отдельности предложено внедрить мероприятия, описанные в целевой модели TO-BE\@.
+
+Целевая модель TO-BE спроектирована на принципах проверяемости, выполнимости и встраивания в SSDLC.
+Мероприятия разделены на первоочередные (Q1--Q2 2027, рост соответствия с 48\% до 68\%) и перспективные (Q3--Q4 2027, с достижением целевого уровня 94\%, УЗ 3).
+
+\section{Первоочередные и перспективные мероприятия}
+
+Распределение ответственности в целевой модели зафиксировано в матрице RACI (таблица~\ref{tab:raci}), перечень мероприятий и артефактов --- в таблицах~\ref{tab:prio} и~\ref{tab:persp}, а система контролируемых показателей KPI --- в таблице~\ref{tab:kpi}.
+
+\begin{table}[H]
+    \centering
+    \caption{Матрица RACI для целевых процессов TO-BE}
+    \label{tab:raci}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{|L{5.8cm}|C{1.9cm}|C{1.9cm}|C{1.9cm}|Y|}
+        \hline
+        Целевой процесс TO-BE & Тимлид & DevOps & Разраб.\ & AppSec \\ \hline
+        Авто-импорт в DefectDojo API и Quality Gates в MR & I & R & I & A \\ \hline
+        Прохождение SAST/SCA в MR и исправление дефектов & A & C & R & C \\ \hline
+        Триаж уязвимостей, контроль SLA и исключений & C & I & C & A / R \\ \hline
+        Моделирование угроз, обучение и пентест ПО & C & C & C & A / R \\ \hline
+    \end{tabularx}
+    \par\vspace{2pt}\scriptsize{\textit{R -- исполнитель; A -- владелец результата; C -- привлекаемый эксперт; I -- информируемый.}}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Первоочередные мероприятия}
+    \label{tab:prio}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{|C{1.3cm}|L{3.5cm}|L{5.6cm}|Y|}
+        \hline
+        ГОСТ & Название мероприятия & Описание порядка & Артефакт реализации \\ \hline
+        п. 5.5, 5.23 & Утверждение SLA и политики исключений & Зафиксировать сроки устранения, для \textit{Risk Accepted} закрепить владельца, компенсирующие меры и пересмотр не реже 1 раза в квартал & Обновленное Руководство РБПО, реестр исключений в DefectDojo \\ \hline
+        п. 5.5, 5.16 & Авто-импорт в DefectDojo API и генерация SBOM & Добавить в CI шаг отправки отчетов и генерацию SBOM & Соответствующий этап пайплайна, артефакт SBOM \\ \hline
+        п. 5.10, 5.12 & Внедрение Quality Gates в MR и стадии \texttt{build.sh} & Настроить триггер пайплайна на \texttt{merge\_request\_event} с блокировкой при новых \texttt{Critical}, встроить сборку приложения в стадию CI & Обновленный \texttt{.gitlab-ci.yml}, логи блокировок MR \\ \hline
+        п. 5.13 & Выделенный сервер сборочной среды и аудит логов & Перенести \texttt{GitLab Runner} и \texttt{DefectDojo} с личного ПК на выделенный защищенный сервер, настроить сбор журналов аудита среды & Схема выделенного контура, конфигурация сбора логов \\ \hline
+        п. 5.2, 5.9 & Шаблон MR с чек-листом ИБ и база знаний & Добавить \texttt{.gitlab/merge\_request\_templates/}, создать внутреннюю базу знаний по ошибкам проекта и назначить \textit{Security Champion} & Шаблон MR, база знаний разборов уязвимостей, приказ о назначении Security Champion \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Перспективные мероприятия}
+    \label{tab:persp}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{|C{1.3cm}|L{3.5cm}|L{5.6cm}|Y|}
+        \hline
+        ГОСТ & Название мероприятия & Описание порядка & Артефакт реализации \\ \hline
+        п. 5.3, 5.6, 5.7 & Моделирование угроз и требования ИБ & Построить DFD-диаграмму РПО, провести анализ угроз и перевести результаты в требования безопасности & Документ «Модель угроз РПО», перечень требований ИБ \\ \hline
+        п. 5.8, 5.14 & Стандарт написания кода и подпись коммитов & Утвердить стандарт безопасного написания кода, внедрить pre-commit линтеры и включить подпись коммитов & Документ стандарта написания кода, включенный хук подписи коммитов \\ \hline
+        п. 5.11, 5.19 & Фаззинг API и предрелизный пентест & Внедрить инструментальный фаззинг API и провести комплексное тестирование на проникновение с проверкой бизнес-логики & Отчет о фаззинге, отчет о пентесте \\ \hline
+        п. 5.20, 5.24 & Эксплуатационная документация и SIEM & Разработать руководство по безопасной настройке и эксплуатации ПО, подключить алерты приложения и WAF к SIEM, провести контрольный аудит & Руководство по безопасной настройке и эксплуатации ПО, отчет контрольного аудита \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Система показателей эффективности целевой модели TO-BE}
+    \label{tab:kpi}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{|L{2.5cm}|L{6.2cm}|C{2.4cm}|Y|}
+        \hline
+        Категория & Показатель эффективности & Цель & Источник данных \\ \hline
+        Охват & Доля MR и релизов, прошедших автоматические проверки & 100\% & Журналы GitLab CI/CD \\ \hline
+        Контроль релизов & Доля релизов, выпущенных без блокирующих уязвимостей & 100\% & GitLab CI/CD, DefectDojo \\ \hline
+        SLA & Доля подтвержденных находок \texttt{Critical}/\texttt{High}, закрытых в рамках SLA & $\geqslant\,$95\% & Дашборд DefectDojo \\ \hline
+        Управление риском & Доля просроченных записей о принятии риска & 0\% & Risk Acceptance в DefectDojo \\ \hline
+        Компетенции & Доля разработчиков, прошедших обучение и тестирование по РБПО & $\geqslant\,$90\% & Ведомость обучения \\ \hline
+    \end{tabularx}
+\end{table}
+
+\section{Прогнозируемый уровень зрелости}
+
+На рисунке~\ref{fig:radar} показана динамика роста соответствия по 9 направлениям от текущего состояния AS-IS через первоочередные мероприятия к целевой модели TO-BE\@.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+        \begin{tikzpicture}
+            \def\R{3.6} % Увеличенный базовый радиус под полную ширину текста
+
+            % Девятиугольная сетка (25%, 50%, 75%, 100%)
+            \foreach \p in {25, 50, 75, 100} {
+                \draw[color=usscGray!30, thin]
+                (90:\p/100*\R) -- (50:\p/100*\R) -- (10:\p/100*\R) --
+                (-30:\p/100*\R) -- (-70:\p/100*\R) -- (-110:\p/100*\R) --
+                (-150:\p/100*\R) -- (-190:\p/100*\R) -- (-230:\p/100*\R) -- cycle;
+            }
+
+            % Оси от центра к вершинам
+            \foreach \ang in {90, 50, 10, -30, -70, -110, -150, -190, -230} {
+                \draw[color=usscGray!45, thin] (0,0) -- (\ang:\R);
+            }
+
+            % Контур 3: Перспективные мероприятия (TO-BE: 94%) — зеленый
+            \draw[color=usscGreen, line width=1.4pt, densely dashed, fill=usscGreen!10, fill opacity=0.30]
+            (90:1.00*\R) -- (50:0.75*\R) -- (10:1.00*\R) -- (-30:0.90*\R) -- (-70:1.00*\R)
+            -- (-110:1.00*\R) -- (-150:0.83*\R) -- (-190:1.00*\R) -- (-230:0.90*\R) -- cycle;
+
+            % Контур 2: Первоочередные мероприятия (68%) — оранжевый пунктир
+            \draw[color=usscOrange, line width=1.4pt, dashed, fill=usscOrange!12, fill opacity=0.35]
+            (90:0.75*\R) -- (50:0.25*\R) -- (10:0.83*\R) -- (-30:0.70*\R) -- (-70:0.50*\R)
+            -- (-110:0.83*\R) -- (-150:0.50*\R) -- (-190:1.00*\R) -- (-230:0.50*\R) -- cycle;
+
+            % Контур 1: 1-й аудит AS-IS (48%) — синяя сплошная линия
+            \draw[color=usscBlue, line width=1.6pt, fill=usscBlue!18, fill opacity=0.45]
+            (90:0.50*\R) -- (50:0.25*\R) -- (10:0.67*\R) -- (-30:0.60*\R) -- (-70:0.17*\R)
+            -- (-110:0.50*\R) -- (-150:0.33*\R) -- (-190:0.83*\R) -- (-230:0.00*\R) -- cycle;
+
+            % Маркеры вершин
+            \foreach \ang/\vA/\vB/\vC in {
+                90/0.50/0.75/1.00, 50/0.25/0.25/0.75, 10/0.67/0.83/1.00,
+                -30/0.60/0.70/0.90, -70/0.17/0.50/1.00, -110/0.50/0.83/1.00,
+                -150/0.33/0.50/0.83, -190/0.83/1.00/1.00, -230/0.00/0.50/0.90
+            }{
+                \fill[usscGreen] (\ang:\vC*\R) circle (1.5pt);
+                \fill[usscOrange] (\ang:\vB*\R) circle (1.5pt);
+                \fill[usscBlue] (\ang:\vA*\R) circle (1.6pt);
+            }
+
+            % Подписи шкалы процентов в свободном секторе (угол 67° — вдали от изломов линий)
+            \foreach \p in {25, 50, 75, 100} {
+                \node[font=\tiny, color=usscDark!75, fill=white, fill opacity=0.85, text opacity=1,
+                    inner sep=1pt, rounded corners=1pt] at (67:\p/100*\R*0.941) {\p\%};
+            }
+
+            % Подписи 9 направлений
+            \node[above, font=\scriptsize, color=usscDark] at (90:\R+0.20) {1. Планирование и требования};
+            \node[above right, font=\scriptsize, color=usscDark] at (50:\R+0.14) {2. Архитектура и угрозы};
+            \node[right, font=\scriptsize, color=usscDark] at (10:\R+0.18) {3. Код, ревью и SAST};
+            \node[below right, font=\scriptsize, color=usscDark] at (-30:\R+0.14) {4. DAST, SCA, цепочки};
+            \node[anchor=north west, font=\scriptsize, color=usscDark] at (-70:\R+0.16) {5. Сборка, пентест, документация};
+            \node[anchor=north east, font=\scriptsize, color=usscDark] at (-110:\R+0.16) {6. Дефекты и реагирование};
+            \node[below left, font=\scriptsize, color=usscDark] at (-150:\R+0.14) {7. Конфигурация и мониторинг};
+            \node[left, font=\scriptsize, color=usscDark] at (-190:\R+0.18) {8. Среда, доступ, секреты};
+            \node[above left, font=\scriptsize, color=usscDark] at (-230:\R+0.14) {9. Обучение сотрудников};
+
+            % Широкая симметричная легенда по всей ширине рисунка
+            \begin{scope}[shift={(0, -4.75)}]
+                \draw[color=usscBlue, line width=1.6pt] (-6.8, 0) -- (-6.0, 0);
+                \fill[usscBlue] (-6.4, 0) circle (1.6pt);
+                \node[anchor=west, font=\scriptsize, color=usscDark] at (-5.85, 0) {1-й аудит AS-IS (48\%)};
+
+                \draw[color=usscOrange, line width=1.4pt, dashed] (-1.7, 0) -- (-0.9, 0);
+                \fill[usscOrange] (-1.3, 0) circle (1.5pt);
+                \node[anchor=west, font=\scriptsize, color=usscDark] at (-0.75, 0) {Первоочередные (68\%)};
+
+                \draw[color=usscGreen, line width=1.4pt, densely dashed] (3.1, 0) -- (3.9, 0);
+                \fill[usscGreen] (3.5, 0) circle (1.5pt);
+                \node[anchor=west, font=\scriptsize, color=usscDark] at (4.05, 0) {Перспективные TO-BE (94\%)};
+            \end{scope}
+        \end{tikzpicture}%
+    }
+    \caption{Прогнозируемый уровень зрелости команды ООО~«АппСекта»}
+    \label{fig:radar}
+\end{figure}
+
+\section{Дорожная карта развития процессов РБПО}
+
+Последовательность внедрения мероприятий с учетом логических зависимостей представлена на рисунке~\ref{fig:roadmap_gantt}.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+        \begin{tikzpicture}
+            % Параметры сетки: 9 строк по 0.84 см = 7.56 см + шапка 0.64 см (верх 8.20)
+            % Колонки: № (0..0.75), Мероприятие (0.75..9.10), Q1..Q4 (по 1.925 см -> до 16.80)
+
+            % Шапка таблицы
+            \fill[usscGray!22] (0, 7.56) rectangle (16.8, 8.20);
+            \node[font=\bfseries\scriptsize, color=usscDark] at (0.375, 7.88) {№};
+            \node[font=\bfseries\scriptsize, anchor=west, color=usscDark] at (0.90, 7.88) {Мероприятие (ответственные)};
+            \node[font=\bfseries\scriptsize, color=usscDark] at (10.06, 7.88) {Q1-2027};
+            \node[font=\bfseries\scriptsize, color=usscDark] at (11.99, 7.88) {Q2-2027};
+            \node[font=\bfseries\scriptsize, color=usscDark] at (13.91, 7.88) {Q3-2027};
+            \node[font=\bfseries\scriptsize, color=usscDark] at (15.84, 7.88) {Q4-2027};
+
+            % Зебра для четных строк
+            \foreach \i in {2, 4, 6, 8} {
+                \pgfmathsetmacro{\y}{7.56 - \i * 0.84}
+                \fill[usscGray!7] (0, \y) rectangle (16.8, \y+0.84);
+            }
+
+            % Вертикальные разделители колонок и кварталов
+            \foreach \x in {0.75, 9.10, 11.025, 12.95, 14.875} {
+                \draw[color=usscGray!35, thin] (\x, 0) -- (\x, 8.20);
+            }
+
+            % Строки дорожной карты (text width=7.95cm жестко держит текст внутри колонки до x=8.85)
+            \foreach \i/\title/\sx/\ex/\bcol in {
+                1/{Утверждение SLA и политики исключений в Руководстве РБПО (AppSec)}/9.22/10.48/usscOrange,
+                2/{Авто-импорт отчетов в DefectDojo API и генерация SBOM (DevOps, AppSec)}/9.48/10.92/usscOrange,
+                3/{Шаблон MR с чек-листом ИБ, база знаний и Security Champion (Тимлид, AppSec)}/9.98/10.95/usscOrange,
+                4/{Выделенный сервер сборочной среды и аудит логов (DevOps)}/11.15/12.68/usscOrange,
+                5/{Внедрение Quality Gates в MR и интеграция стадии build.sh (DevOps, AppSec)}/11.55/12.85/usscOrange,
+                6/{Моделирование угроз (DFD) и формирование требований ИБ (AppSec, Тимлид)}/13.07/14.60/usscGreen,
+                7/{Стандарт написания кода, pre-commit и подпись коммитов (AppSec, \mbox{Разработчик)}}/13.60/15.30/usscGreen,
+                8/{Инструментальный фаззинг API и предрелизный пентест (AppSec)}/14.45/16.02/usscGreen,
+                9/{Эксплуатационная документация, подключение к SIEM и аудит (AppSec, DevOps)}/15.40/16.68/usscGreen%
+            }{
+                \pgfmathsetmacro{\y}{7.56 - \i * 0.84}
+                \draw[color=usscGray!25, thin] (0, \y) -- (16.8, \y);
+                \node[font=\scriptsize, color=usscDark] at (0.375, \y+0.42) {\i};
+                \node[font=\fontsize{7}{8.2}\selectfont, anchor=west, align=left, text width=7.95cm, color=usscDark] at (0.90, \y+0.42) {\title};
+                % Стрелка Ганта (по центру строки \y+0.42)
+                \fill[\bcol, rounded corners=0.8pt]
+                (\sx, \y+0.21) -- (\ex-0.18, \y+0.21) -- (\ex, \y+0.42) -- (\ex-0.18, \y+0.63) -- (\sx, \y+0.63) -- cycle;
+            }
+
+            % Линия под шапкой и внешняя рамка
+            \draw[color=usscGray!50, thin] (0, 7.56) -- (16.8, 7.56);
+            \draw[color=usscGray!55, line width=0.6pt] (0, 0) rectangle (16.8, 8.20);
+
+            % Мини-легенда этапов под таблицей
+            \fill[usscOrange, rounded corners=0.8pt] (3.8, -0.52) rectangle (4.25, -0.30);
+            \node[font=\scriptsize, anchor=west, color=usscDark] at (4.35, -0.41) {Первоочередные мероприятия (Q1--Q2)};
+
+            \fill[usscGreen, rounded corners=0.8pt] (9.6, -0.52) rectangle (10.05, -0.30);
+            \node[font=\scriptsize, anchor=west, color=usscDark] at (10.15, -0.41) {Перспективные мероприятия (Q3--Q4)};
+        \end{tikzpicture}%
+    }
+    \caption{Дорожная карта развития РБПО ООО~«АппСекта» на 2027~год}
+    \label{fig:roadmap_gantt}
+\end{figure}
