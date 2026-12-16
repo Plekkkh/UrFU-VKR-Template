@@ -1,6 +1,7 @@
 \newpage
 
 % chktex-file 18
+% chktex-file 33
 
 \section{Описание выполненных настроек}
 
@@ -8,10 +9,10 @@
 \footnotesize
 \renewcommand{\arraystretch}{1.25}
 \begin{tabularx}{\textwidth}{|
-    >{\hsize=0.55\hsize\raggedright\arraybackslash}X|
-    >{\hsize=0.75\hsize\raggedright\arraybackslash}X|
-    >{\hsize=1.25\hsize\raggedright\arraybackslash}X|
-    >{\hsize=1.45\hsize\raggedright\arraybackslash}X|}
+        >{\hsize=0.55\hsize\raggedright\arraybackslash}X|
+        >{\hsize=0.75\hsize\raggedright\arraybackslash}X|
+        >{\hsize=1.25\hsize\raggedright\arraybackslash}X|
+        >{\hsize=1.45\hsize\raggedright\arraybackslash}X|}
 \hline
 Наименование виртуальной машины &
 Где выполняется настройка &
@@ -31,105 +32,63 @@
 \hline
 \endfoot
 
-Win10 &
-Файловая система NTFS / интерфейс Advanced Security Settings &
-Создать каталог \texttt{C:\textbackslash{}\allowbreak Workspace} и текстовый файл \texttt{file.txt}. Проверить исходные эффективные права пользователя \texttt{User1} на вкладке Effective Access. Отключить наследование списков контроля доступа. Последовательно настроить комбинации Allow, Deny, Read на уровне каталога и файла для пользователя \texttt{User1} и группы \texttt{Users}. &
-Объекты:\par
-\texttt{C:\textbackslash{}\allowbreak Workspace}\par
-\texttt{C:\textbackslash{}\allowbreak Workspace\textbackslash{}\allowbreak file.txt}\par
-\vspace{3pt}
-Субъекты доступа:\par
-Пользователь: \texttt{User1}\par
-Группа: \texttt{Users}\\
-\hline
-
-Win10 &
-ACL файла \texttt{file.txt}, консоль \texttt{cmd.exe}, редактор \texttt{notepad.exe}, утилита \texttt{procmon.exe} &
-Назначить пользователю \texttt{User1} полный доступ к файлу \texttt{file.txt}. Запустить \texttt{cmd.exe} от имени \texttt{User1}, выполнить \texttt{pause >{}> file.txt}. Повторно запустить \texttt{pause >{}> file.txt} и до нажатия клавиши заблокировать доступ \texttt{User1} к файлу \texttt{file.txt}, после чего нажать клавишу. Повторить эксперимент с открытым файлом в \texttt{notepad.exe}. Настроить фильтры в \texttt{C:\textbackslash{}\allowbreak Utils\textbackslash{}\allowbreak sysinternals\textbackslash{}\allowbreak procmon.exe} для анализа обращений к \texttt{file.txt}. &
-Команды в сеансе \texttt{User1}:\par
-\texttt{echo pwned! > file.txt}\par
-\texttt{pause >{}> file.txt}\par
-\texttt{type file.txt}\par
-\texttt{notepad.exe file.txt}\par
-\vspace{3pt}
-Фильтры Process Monitor:\par
-\texttt{Path contains file.txt then Include}\par
-\texttt{Operation is QueryDirectory then Exclude} \\
-\hline
-
-Win10 &
-Дополнительные параметры безопасности файла \texttt{file.txt} &
-В окне Permission Entry для \texttt{file.txt} перейти к Show advanced permissions и оставить пользователю \texttt{User1} только одно разрешение \texttt{List folder / read data}, сняв все остальные флаги, включая \texttt{Read attributes}. Проанализировать запрашиваемую маску доступа в \texttt{procmon.exe} при попытке чтения файла. &
-Субъект: \texttt{User1}\par
-Тип: \texttt{Allow}\par
-Разрешение: только \texttt{List folder / read data} \\
-\hline
-
-Win10 &
-Оснастка Computer Management -- Local Users and Groups &
-Создать трех локальных пользователей с отключенной опцией смены пароля при следующем входе в систему. Создать три локальные группы и распределить пользователей по соответствующим группам. &
-Пароль учетных записей: \texttt{P@ssw0rd}\par
-\vspace{3pt}
-Пользователи и группы:\par
-\texttt{IvanovI} (Иван Иванов) -- \texttt{Full-time employee}\par
-\texttt{PetrovP} (Петр Петров) -- \texttt{Temporary contract}\par
-\texttt{SidorovS} (Сидоров Степан) -- \texttt{Trainees} \\
-\hline
-
-Win10 &
-ACL каталогов \texttt{Workspace}, \texttt{Temp}, \texttt{Lib}, \texttt{Projects} &
-Создать в \texttt{C:\textbackslash{}\allowbreak Workspace} подкаталоги \texttt{Temp}, \texttt{Lib}, \texttt{Projects}. Отключить наследование и настроить правила доступа в соответствии с заданной политикой безопасности для групп \texttt{Full-time employee}, \texttt{Temporary contract}, \texttt{Trainees}, \texttt{Users}, \texttt{CREATOR OWNER} и запретом доступа для администратора. &
-Настроенные записи ACL:\par
-1. \texttt{C:\textbackslash{}\allowbreak Workspace}:\par
--- Deny \texttt{Administrator}: Full control (This folder, subfolders and files);\par
--- Allow \texttt{Users}: Read \& execute (This folder only).\par
-2. \texttt{C:\textbackslash{}\allowbreak Workspace\textbackslash{}\allowbreak Temp}:\par
--- Deny \texttt{Administrator}: Full control;\par
--- Allow \texttt{Full-time employee}, \texttt{Temporary contract}: Special -- Create folders / Read \& execute (This folder only);\par
--- Allow \texttt{CREATOR OWNER}: Full control (Subfolders and files only).\par
-3. \texttt{C:\textbackslash{}\allowbreak Workspace\textbackslash{}\allowbreak Projects}:\par
--- Deny \texttt{Administrator}: Full control;\par
--- Allow \texttt{Full-time employee}: Special -- Create folders / Read \& execute (This folder only) и Read, write \& execute без смены ACL (Subfolders and files only);\par
--- Allow \texttt{Temporary contract}: Read \& execute (This folder, subfolders and files).\par
-4. \texttt{C:\textbackslash{}\allowbreak Workspace\textbackslash{}\allowbreak Lib}:\par
--- Deny \texttt{Administrator}: Full control;\par
--- Allow \texttt{Users}: Read \& execute (This folder, subfolders and files). \\
-\hline
-
-Win10 &
-\texttt{regedit.exe} &
-Открыть редактор реестра, перейти в раздел политик системы, присвоить параметру \texttt{EnableLUA} значение \texttt{0} для отключения UAC и перезагрузить виртуальную машину. &
-Путь в реестре:\par
-\texttt{HKEY\_LOCAL\_MACHINE\textbackslash{}\allowbreak SOFTWARE\textbackslash{}\allowbreak Microsoft\textbackslash{}\allowbreak Windows\textbackslash{}\allowbreak CurrentVersion\textbackslash{}\allowbreak Policies\textbackslash{}\allowbreak System}\par
-Параметр: \texttt{EnableLUA = 0} \\
-\hline
-
-Win10 &
-\texttt{secpol.msc} и свойства \texttt{C:\textbackslash{}\allowbreak Workspace} &
-В оснастке Local Security Policy перейти в Local Policies -- User Rights Assignment и добавить пользователя \texttt{User1} в политику \texttt{Take ownership of files or other objects}. Обновить политику и перезайти в сеанс \texttt{User1}. От имени \texttt{User1} сменить владельца \texttt{C:\textbackslash{}\allowbreak Workspace} на \texttt{User1} и восстановить полный доступ. &
+ubuntu\-AppSec\-Task (Ubuntu Linux) &
+Виртуальное окружение Python (\texttt{/home/ubuntu/\allowbreak venv}) &
+Создать виртуальное окружение с флагом \texttt{-{}-copies}, чтобы вместо символической ссылки была создана отдельная копия интерпретатора \texttt{python3}. Активировать окружение и установить зависимости веб-сервера из \texttt{requirements.txt}. &
 Команды:\par
-\texttt{gpupdate /force}\par
-\texttt{whoami /all}\par
-\vspace{3pt}
-Привилегия:\par
-\texttt{SeTakeOwnership\allowbreak Privilege}\par
-Новый владелец \texttt{C:\textbackslash{}\allowbreak Workspace}: \texttt{User1} \\
+\texttt{python3.9 -m venv -{}-copies venv}\par
+\texttt{source venv/bin/activate}\par
+\texttt{pip install -r web\_server\_for\_OWASP/\allowbreak requirements.txt} \\
 \hline
 
-Win10 &
-Каталог \texttt{C:\textbackslash{}\allowbreak MIC} и утилита \texttt{chml.exe} &
-Создать каталог \texttt{C:\textbackslash{}\allowbreak MIC}, скопировать в него \texttt{chml.exe}, \texttt{cmd.exe} под именем \texttt{cmd-low.exe} и \texttt{hostname.exe} под именем \texttt{hostname-med.exe}, создать файл \texttt{secret.txt}. Назначить \texttt{cmd-low.exe} низкий уровень целостности. Активировать политику запрета чтения вверх (флаг \texttt{-nr}) для \texttt{secret.txt} и запрета запуска вверх (флаг \texttt{-nx}) для \texttt{hostname-med.exe}. &
+ubuntu\-AppSec\-Task (Ubuntu Linux) &
+Терминал linux: \texttt{useradd}, \texttt{chown} &
+Перейти в каталог веб-сервера \texttt{web\_server\_for\_OWASP}. Создать системную учетную запись \texttt{flask-run} без инициализации домашнего каталога и с запретом интерактивного входа. Передать права владения каталогом веб-сервера пользователю и группе \texttt{flask-run}. &
 Команды:\par
-\texttt{mkdir C:\textbackslash{}\allowbreak MIC}\par
-\texttt{copy C:\textbackslash{}\allowbreak Utils\textbackslash{}\allowbreak MIC\textbackslash{}\allowbreak chml.exe C:\textbackslash{}\allowbreak MIC\textbackslash{}}\par
-\texttt{copy \%WINDIR\%\textbackslash{}\allowbreak System32\textbackslash{}\allowbreak cmd.exe C:\textbackslash{}\allowbreak MIC\textbackslash{}\allowbreak cmd-low.exe}\par
-\texttt{copy \%WINDIR\%\textbackslash{}\allowbreak System32\textbackslash{}\allowbreak hostname.exe C:\textbackslash{}\allowbreak MIC\textbackslash{}\allowbreak hostname-med.exe}\par
-\texttt{chml cmd-low.exe -i:l}\par
-\texttt{chml secret.txt -i:m -nw -nr}\par
-\texttt{chml hostname-med.exe -i:m -nw -nx} \\
+\texttt{cd web\_server\_for\_OWASP/}\par
+\texttt{sudo useradd -d `pwd` -M -r -s /usr/sbin/nologin flask-run}\par
+\texttt{cd \textasciitilde{}}\par
+\texttt{sudo chown -R flask-run:flask-run web\_server\_for\_OWASP/} \\
+\hline
+
+ubuntu\-AppSec\-Task (Ubuntu Linux) &
+Скрипты управления сервисом \texttt{/home/ubuntu/\allowbreak start.sh} и \texttt{stop.sh} &
+Создать скрипты запуска и останова веб-сервера в режиме демона от имени учетной записи \texttt{flask-run} с помощью утилиты \texttt{start-stop-daemon} и выдачей PID-файла \texttt{/tmp/flask-run.pid}. Выдать скриптам права на исполнение. &
+Скрипт \texttt{start.sh}:\par
+\texttt{\#!/bin/bash}\par
+\texttt{source /home/ubuntu/\allowbreak venv/bin/activate}\par
+\texttt{SCRIPT\_PATH="/home/ubuntu/\allowbreak web\_server\_for\_OWASP"}\par
+\texttt{start-stop-daemon -S -b -{}-make-pidfile -u flask-run -{}-pidfile /tmp/flask-run.pid -d \$SCRIPT\_PATH -a `which python3` -c flask-run:flask-run -{}- \$SCRIPT\_PATH/app.py 5555}\par
+\vspace{3pt}
+Скрипт \texttt{stop.sh}:\par
+\texttt{\#!/bin/bash}\par
+\texttt{start-stop-daemon -K -{}-pidfile /tmp/flask-run.pid} \\
+\hline
+
+ubuntu\-AppSec\-Task (Ubuntu Linux) &
+Система принудительного контроля доступа AppArmor &
+Установить пакет \texttt{apparmor-utils}. Запустить интерактивное формирование профиля \texttt{aa-genprof} для интерпретатора \texttt{venv/bin/python3}. Во второй консоли запустить веб-сервер, выполнить все легитимные запросы и остановить сервер. Просканировать журнал событий в \texttt{aa-genprof}, разрешить необходимые пути и системные абстракции, сохранить профиль. &
+Команды:\par
+\texttt{sudo apt-get install apparmor-utils}\par
+\texttt{sudo aa-genprof /home/ubuntu/\allowbreak venv/bin/python3}\par
+\vspace{3pt}
+Созданный файл профиля:\par
+\texttt{/etc/apparmor.d/\allowbreak home.ubuntu.venv.bin.python3} \\
+\hline
+
+ubuntu\-AppSec\-Task (Ubuntu Linux) &
+Утилиты \texttt{aa-complain}, \texttt{aa-logprof}, \texttt{aa-enforce} &
+Перевести профиль в режим \texttt{complain}, проверить легитимные и запрещенные действия, затем проанализировать журнал через \texttt{aa-logprof}: подтвердить нужные права и отклонить чтение посторонних файлов. После отладки перевести профиль в режим \texttt{enforce} и запустить сервер. &
+Команды:\par
+\texttt{sudo aa-complain /home/ubuntu/\allowbreak venv/bin/python3}\par
+\texttt{sudo aa-logprof}\par
+\texttt{sudo systemctl restart apparmor}\par
+\texttt{sudo aa-enforce /home/ubuntu/\allowbreak venv/bin/python3}\par
+\texttt{sudo \textasciitilde{}/start.sh} \\
 \hline
 \end{tabularx}
 \endgroup
+
 
 \section{Описание проверок}
 
@@ -137,8 +96,8 @@ Win10 &
 \footnotesize
 \renewcommand{\arraystretch}{1.25}
 \begin{tabularx}{\textwidth}{|
-    >{\hsize=1.15\hsize\raggedright\arraybackslash}X|
-    >{\hsize=0.85\hsize\raggedright\arraybackslash}X|}
+        >{\hsize=1.15\hsize\raggedright\arraybackslash}X|
+        >{\hsize=0.85\hsize\raggedright\arraybackslash}X|}
 \hline
 Описание проверки & Ожидаемый результат \\
 \hline
@@ -152,56 +111,40 @@ Win10 &
 \hline
 \endfoot
 
-1. Проверить исходные эффективные права доступа пользователя \texttt{User1} к каталогу \texttt{C:\textbackslash{}Workspace} до отключения наследования. &
-У пользователя \texttt{User1} присутствуют права на чтение, создание файлов и подкаталогов, унаследованные от корневого каталога \texttt{C:\textbackslash{}} через группу \texttt{Authenticated Users}. \\
+1. Создать виртуальное окружение с копированием интерпретатора (флаг \texttt{-{}-copies}) и установить пакеты из \texttt{requirements.txt}. &
+Виртуальное окружение успешно создано, все зависимости (Flask, Werkzeug, scikit-learn, numpy и др.) установлены без ошибок. \\
 \hline
 
-2. Отключить наследование на \texttt{C:\textbackslash{}Workspace} с удалением унаследованных ACE и проверить приоритет применения разрешающих и запрещающих правил для \texttt{User1} и группы \texttt{Users}. &
-При отсутствии разрешающих ACE или наличии запрещающих, эффективные права \texttt{User1} отсутствуют. Явные правила на файле приоритетнее унаследованных от каталога, а Deny приоритетнее Allow на одном уровне. \\
+2. Запустить веб-сервер от имени пользователя \texttt{ubuntu} и через уязвимый эндпоинт \texttt{/command} скопировать \texttt{/etc/shadow} в \texttt{./shadow.bak} с последующим чтением файла. &
+Команда создания копии возвращает \texttt{"result": 0}, а чтение \texttt{shadow.bak} возвращает содержимое файла \texttt{/etc/shadow} с хэшами паролей. \\
 \hline
 
-3. Запустить \texttt{pause >{}> file.txt} от имени \texttt{User1}, заблокировать доступ к \texttt{file.txt} до нажатия клавиши, затем нажать клавишу и попробовать запустить команду повторно. &
-Вторая строка успешно записывается в \texttt{file.txt} по уже открытому дескриптору, а при третьем запуске команды выводится ошибка \texttt{Access is denied}. \\
+3. Проверить невозможность обычного переключения на учетную запись \texttt{flask-run} и возможность входа с явным указанием оболочки. &
+Команда \texttt{sudo su flask-run} завершается сообщением \texttt{This account is currently not available}. Вход с явным \texttt{-s /bin/bash} успешен. \\
 \hline
 
-4. Открыть \texttt{file.txt} в \texttt{notepad.exe} от имени \texttt{User1}, заблокировать доступ к файлу, внести изменения и попытаться сохранить файл. Проверить обращения в \texttt{procmon.exe}. &
-Блокнот не может перезаписать открытый файл, открывается диалог Save As, а при новом открытии файла выводится ошибка отказа в доступе: \texttt{ACCESS DENIED} на операции \texttt{CreateFile}. \\
+4. Запустить веб-сервер от имени \texttt{flask-run} и повторить попытку копирования и чтения \texttt{/etc/shadow} через \texttt{/command}. &
+Команда \texttt{sudo cat /etc/shadow} завершается с ненулевым кодом возврата, а содержимое \texttt{shadow.bak} пусто. \\
 \hline
 
-5. Назначить \texttt{User1} для \texttt{file.txt} только право \texttt{List folder / read data}, попытаться прочитать файл и проверить запрашиваемые права в \texttt{procmon.exe}. &
-Чтение файла завершается ошибкой \texttt{Access is denied}. В \texttt{procmon.exe} операция \texttt{CreateFile} с запросом \texttt{Generic Read} получает статус \texttt{ACCESS DENIED} из-за отсутствия права \texttt{Read attributes}. \\
+5. До включения профиля AppArmor попытаться прочитать скрипты \texttt{/home/ubuntu/start.sh} и \texttt{/home/ubuntu/stop.sh} через эндпоинт \texttt{/command}. &
+Веб-сервер успешно читает и возвращает содержимое файлов \texttt{start.sh} и \texttt{stop.sh}. \\
 \hline
 
-6. Проверить наличие созданных пользователей (\texttt{IvanovI}, \texttt{PetrovP}, \texttt{SidorovS}) и групп (\texttt{Full-time employee}, \texttt{Temporary contract}, \texttt{Trainees}) в оснастке Computer Management. &
-Учетные записи пользователей и групп присутствуют в системе, пользователи распределены по группам согласно заданию. \\
+6. Проверить содержимое сформированного профиля AppArmor \texttt{/etc/apparmor.d/home.ubuntu.venv.bin.python3}. &
+Профиль содержит необходимые абстракции (\texttt{base}, \texttt{python}), сетевые разрешения, правила \texttt{deny} для системных и домашних каталогов, а также разрешенные пути виртуального окружения и приложения. \\
 \hline
 
-7. Проверить настроенные списки контроля доступа и эффективные права для каталогов \texttt{C:\textbackslash{}Workspace}, \texttt{Temp}, \texttt{Projects}, \texttt{Lib}. &
-Правила доступа полностью соответствуют заданной политике безопасности для всех групп пользователей и запрещают доступ администратору. \\
+7. Перевести профиль в режим \texttt{aa-enforce}, проверить статус через \texttt{aa-status} и запустить сервер через \texttt{sudo \textasciitilde{}/start.sh}. &
+Профиль \texttt{/home/ubuntu/venv/bin/python3} переведен в режим \texttt{enforce}, отображается в списке активных профилей \texttt{aa-status}, веб-сервер успешно запускается. \\
 \hline
 
-8. После установки \texttt{EnableLUA = 0} и перезагрузки проверить состояние UAC в панели управления. &
-User Account Control отключен. \\
+8. В режиме \texttt{enforce} выполнить легитимные запросы к веб-серверу, например, \texttt{/one/666} и \texttt{/predict/666}. &
+Легитимные функции веб-приложения работают штатно. \\
 \hline
 
-9. От имени \texttt{User1} проверить наличие привилегии \texttt{SeTakeOwnershipPrivilege} командой \texttt{whoami /all}, сменить владельца \texttt{C:\textbackslash{}Workspace} на \texttt{User1} и восстановить полный доступ. &
-В выводе \texttt{whoami /all} присутствует \texttt{SeTakeOwnershipPrivilege}. Владелец каталога успешно изменен на \texttt{User1}, полный доступ восстановлен. \\
-\hline
-
-10. Сравнить вывод \texttt{whoami /all} в обычной консоли и в \texttt{cmd-low.exe}. &
-В \texttt{cmd-low.exe} процесс имеет метку \texttt{Low Mandatory Level} (\texttt{S-1-16-4096}), а в консоли администратора -- \texttt{High Mandatory Level} (\texttt{S-1-16-12288}). \\
-\hline
-
-11. В \texttt{cmd-low.exe} попытаться записать текст в \texttt{secret.txt}, а также прочитать его до и после активации флага \texttt{-nr}. &
-Запись из \texttt{cmd-low.exe} блокируется сразу \texttt{Access is denied}. Чтение \texttt{type secret.txt} до установки \texttt{-nr} выполняется успешно, а после установки \texttt{-nr} завершается той же ошибкой \texttt{Access is denied}. \\
-\hline
-
-12. В \texttt{cmd-low.exe} запустить \texttt{hostname-med.exe} до и после активации флага \texttt{-nx}. &
-До установки флага \texttt{-nx} утилита успешно выводит имя узла (\texttt{DESKTOP-ARUTQV7}), после установки \texttt{-nx} запуск блокируется с ошибкой \texttt{Access is denied}. \\
-\hline
-
-13. Из \texttt{cmd-low.exe} запустить \texttt{notepad.exe}, открыть системный файл \texttt{hosts}, внести изменения и попытаться сохранить его. &
-Блокноту не удается перезаписать файл \texttt{hosts}, потому что появляется окно Save As из-за срабатывания политики MIC \texttt{No-Write-Up}. \\
+9. В режиме \texttt{enforce} повторно попытаться прочитать посторонний файл \texttt{/home/ubuntu/start.sh} через эндпоинт \texttt{/command}. &
+Доступ к файлу заблокирован механизмом AppArmor: сервер возвращает \texttt{HTTP 500 Internal Server Error} с исключением \texttt{PermissionError: [Errno 13] Permission denied: '/home/ubuntu/start.sh'}. \\
 \hline
 \end{tabularx}
 \endgroup
@@ -213,9 +156,9 @@ User Account Control отключен. \\
 \footnotesize
 \renewcommand{\arraystretch}{1.25}
 \begin{tabularx}{\textwidth}{|
-    >{\hsize=0.65\hsize\raggedright\arraybackslash}X|
-    >{\raggedright\arraybackslash}p{2.2cm}|
-    >{\hsize=1.35\hsize\raggedright\arraybackslash}X|}
+        >{\hsize=0.65\hsize\raggedright\arraybackslash}X|
+        >{\raggedright\arraybackslash}p{2.2cm}|
+        >{\hsize=1.35\hsize\raggedright\arraybackslash}X|}
 \hline
 Проверка & Результат & Свидетельство \\
 \hline
@@ -229,188 +172,49 @@ User Account Control отключен. \\
 \hline
 \endfoot
 
-1. Проверка исходных эффективных прав \texttt{User1} на каталог \texttt{C:\textbackslash{}Workspace} до отключения наследования &
+1. Создание виртуального окружения \texttt{venv} (флаг \texttt{-{}-copies}) и установка зависимостей \texttt{requirements.txt} &
 Совпал с ожидаемым &
-\topimg[0.36\textheight]{img1.png}\vspace{4pt} \\
+\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{1}\vspace{4pt} \\
 \hline
 
-2. Проверка эффективных прав \texttt{User1} на каталог \texttt{C:\textbackslash{}Workspace} после удаления унаследованных разрешений и назначения запретов &
+2. Демонстрация уязвимости от имени \texttt{ubuntu}: копирование и чтение \texttt{/etc/shadow} через \texttt{/command} &
 Совпал с ожидаемым &
-\topimg[0.36\textheight]{img2.png}\vspace{4pt} \\
+\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{2}\vspace{4pt} \\
 \hline
 
-3. Проверка момента контроля ACL при выполнении команды \texttt{pause >{}> file.txt} до и после блокировки доступа &
+3. Создание системной учетной записи \texttt{flask-run}, смена владельца и проверка ограничений входа &
 Совпал с ожидаемым &
-\topimg[0.36\textheight]{img3.png}\vspace{4pt} \\
+\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{3}\vspace{4pt} \\
 \hline
 
-4. Попытка сохранения уже открытого файла \texttt{file.txt} в \texttt{notepad.exe} после блокировки доступа \texttt{User1} &
+4. Попытка чтения \texttt{/etc/shadow} после запуска сервера от имени \texttt{flask-run} &
 Совпал с ожидаемым &
-\topimg[0.36\textheight]{img4.png}\vspace{4pt} \\
+\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{4}\vspace{4pt} \\
 \hline
 
-5. Отказ в открытии \texttt{file.txt} в \texttt{notepad.exe} и фиксация событий \texttt{CreateFile} (\texttt{ACCESS DENIED}) в \texttt{procmon.exe} &
+5. Чтение файлов \texttt{start.sh} и \texttt{stop.sh} через веб-сервер до включения профиля AppArmor &
 Совпал с ожидаемым &
-\topimg[0.36\textheight]{img5.png}\vspace{4pt} \\
+\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{5}\vspace{4pt} \\
 \hline
 
-6. Попытка чтения \texttt{file.txt} при наличии только права \texttt{List folder / read data} и анализ маски доступа в \texttt{procmon.exe} &
+6. Просмотр сформированного профиля AppArmor \texttt{/etc/apparmor.d/\allowbreak home.ubuntu.venv.\allowbreak bin.python3} &
 Совпал с ожидаемым &
-\topimg[0.36\textheight]{img6.png}\vspace{4pt} \\
+\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{6}\vspace{4pt} \\
 \hline
 
-7. Проверка созданных пользователей \texttt{IvanovI}, \texttt{PetrovP}, \texttt{SidorovS} и групп в Computer Management &
+7. Перевод профиля в режим \texttt{enforce}, проверка через \texttt{aa-status} и запуск сервера &
 Совпал с ожидаемым &
-\topimg[0.28\textheight]{img7.png}\vspace{4pt} \\
+\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{7}\vspace{4pt} \\
 \hline
 
-8. Проверка настроенных списков контроля доступа (ACL) для каталогов \texttt{C:\textbackslash{}Workspace}, \texttt{Temp}, \texttt{Projects}, \texttt{Lib} &
+8. Проверка легитимных функций веб-сервера в режиме \texttt{enforce} &
 Совпал с ожидаемым &
-\topimg[0.42\textheight]{img8.png}\vspace{4pt} \\
+\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{8}\vspace{4pt} \\
 \hline
 
-9. Проверка состояния User Account Control (\texttt{Off}) после изменения параметра реестра \texttt{EnableLUA = 0} &
+9. Попытка чтения \texttt{/home/ubuntu/start.sh} в режиме \texttt{enforce} &
 Совпал с ожидаемым &
-\topimg[0.36\textheight]{img9.png}\vspace{4pt} \\
-\hline
-
-10. Проверка назначения привилегии \texttt{SeTakeOwnershipPrivilege} пользователю \texttt{User1} (\texttt{whoami /all}) &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img10.png}\vspace{4pt} \\
-\hline
-
-11. Смена владельца каталога \texttt{C:\textbackslash{}Workspace} на \texttt{User1} и проверка восстановленного полного доступа &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img11.png}\vspace{4pt} \\
-\hline
-
-12. Сравнение уровня целостности в маркере безопасности обычного сеанса \texttt{cmd.exe} и \texttt{cmd-low.exe} &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img12.png}\vspace{4pt} \\
-\hline
-
-13. Проверка записи и чтения файла \texttt{secret.txt} из \texttt{cmd-low.exe} до и после активации политики \texttt{No read up} (\texttt{-nr}) &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img13.png}\vspace{4pt} \\
-\hline
-
-14. Проверка запуска \texttt{hostname-med.exe} из \texttt{cmd-low.exe} до и после активации политики \texttt{No execute up} (\texttt{-nx}) &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img14.png}\vspace{4pt} \\
-\hline
-
-15. Попытка сохранения системного файла \texttt{hosts} в \texttt{notepad.exe}, запущенном из сеанса \texttt{cmd-low.exe} &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img15.png}\vspace{4pt} \\
+\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{9}\vspace{4pt} \\
 \hline
 \end{tabularx}
 \endgroup
-
-\section{Ответы на контрольные вопросы и аналитические задания}
-
-\subsection{Членство в группе и порядок применения ACL}
-
-Вопрос: Членство в какой группе пользователя \texttt{User1} дало ему право создания файлов и каталогов внутри каталога \texttt{C:\textbackslash{}Workspace}?\par
-\vspace{4pt}
-Ответ: Право создания файлов и подкаталогов внутри \texttt{C:\textbackslash{}Workspace} пользователю \texttt{User1} дало членство во встроенной группе \texttt{Authenticated Users}. В унаследованном от корневого каталога \texttt{C:\textbackslash{}} списке контроля доступа группе \texttt{Users} предоставлены только права на чтение и выполнение, тогда как группе \texttt{Authenticated Users} назначено право изменения --- \texttt{Modify}, включающее разрешения \texttt{Create files / write data} и \texttt{Create folders / append data}. Поскольку \texttt{User1} прошел аутентификацию, SID группы \texttt{Authenticated Users} автоматически включен в его маркер безопасности.\par
-\vspace{6pt}
-
-Результаты проверки приоритета применения ACL. Право чтения для \texttt{User1} и группы \texttt{Users}:\par
-\vspace{4pt}
-
-\noindent
-\begin{tabularx}{\textwidth}{|
-    >{\hsize=0.90\hsize\raggedright\arraybackslash}X|
-    >{\hsize=0.90\hsize\raggedright\arraybackslash}X|
-    >{\hsize=0.90\hsize\raggedright\arraybackslash}X|
-    >{\hsize=0.90\hsize\raggedright\arraybackslash}X|
-    >{\hsize=1.40\hsize\raggedright\arraybackslash}X|}
-\hline
-Каталог: Пользователь & Каталог: Группа & Файл: Пользователь & Файл: Группа & Результат \\
-\hline
-Deny & Deny & Deny & Allow & Deny \\
-\hline
-Deny & Deny & Allow & Deny & Deny \\
-\hline
-Deny & Deny & Allow & Allow & Allow (обзор самого каталога запрещен) \\
-\hline
-Deny & Allow & Deny & Deny & Deny \\
-\hline
-Deny & Allow & Deny & Allow & Deny \\
-\hline
-Deny & Allow & Allow & Deny & Deny \\
-\hline
-Allow & Allow & Deny & Deny & Deny (обзор каталога разрешен) \\
-\hline
-\end{tabularx}
-\vspace{6pt}
-
-Правила применения ACL в ОС Windows:\par
-1. Явно назначенные объекту записи контроля доступа имеют более высокий приоритет и обрабатываются раньше записей, унаследованных от родительского каталога.\par
-2. На одном уровне иерархии запрещающие записи всегда проверяются раньше разрешающих записей.\par
-3. SID пользователя и SID групп, в которые он входит, в маркере доступа равнозначны: если на одном уровне для пользователя задано разрешение, а для его группы задан запрет, применяется запрет.\par
-4. Если ни одна запись ACL не подошла или список пуст, доступ запрещается по умолчанию.
-
-\subsection{Момент проверки ACL для cmd.exe и notepad.exe}
-
-Вопрос: Почему в случае с редактором \texttt{notepad.exe} не удается изменить уже открытый файл, к которому заблокирован доступ после его открытия, тогда как команда \texttt{pause >{}> file.txt} успешно завершает запись?\par
-\vspace{4pt}
-Ответ: В ОС Windows проверка прав доступа по спискам ACL производится только в момент создания дескриптора объекта (при вызове функции \texttt{CreateFile}).\par
-При запуске команды \texttt{pause >{}> file.txt} интерпретатор \texttt{cmd.exe} вызывает \texttt{CreateFile} с запросом права дозаписи (\texttt{FILE\_APPEND\_DATA}) сразу в момент старта команды. Поскольку в этот момент доступ был разрешен, процесс получает открытый дескриптор файла. Последующее изменение ACL не отзывает уже выданный дескриптор, и после нажатия клавиши запись (\texttt{WriteFile}) выполняется по существующему дескриптору без повторной проверки ACL.\par
-Редактор \texttt{notepad.exe} при открытии файла вызывает \texttt{CreateFile} только с правом чтения (\texttt{Generic Read}), считывает содержимое файла в оперативную память (\texttt{ReadFile}) и сразу закрывает дескриптор (\texttt{CloseFile}). Во время редактирования текста файл не удерживается открытым. При попытке сохранения \texttt{notepad.exe} заново вызывает \texttt{CreateFile} с запросом прав на запись (\texttt{Generic Read/Write}). Так как к этому моменту доступ для \texttt{User1} в ACL уже заблокирован, повторный вызов \texttt{CreateFile} проходит проверку безопасности и завершается отказом с ошибкой \texttt{ACCESS DENIED}.
-
-\subsection{Соответствие маски доступа и операций над объектами}
-
-Вопрос: Какой реально доступ запрашивается при открытии файла на чтение по данным утилиты \texttt{procmon}?\par
-\vspace{4pt}
-Ответ: По данным \texttt{Process Monitor} при открытии файла на чтение командой \texttt{type file.txt} или в \texttt{notepad.exe} в операции \texttt{CreateFile} запрашивается маска доступа \texttt{Generic Read}, которая включает права \texttt{Read Data / List Directory}, \texttt{Read Attributes}, \texttt{Read Extended Attributes} и \texttt{Read Control}. Поскольку пользователю было оставлено только элементарное право \texttt{List folder / read data}, а право чтения атрибутов отсутствовало, вызов \texttt{CreateFile} завершается ошибкой \texttt{ACCESS DENIED}.\par
-\vspace{6pt}
-
-Минимально необходимые наборы прав для выполнения операций над файлами:\par
-\vspace{4pt}
-
-\noindent
-\begin{tabularx}{\textwidth}{|
-    >{\hsize=0.80\hsize\raggedright\arraybackslash}X|
-    >{\hsize=1.10\hsize\raggedright\arraybackslash}X|
-    >{\hsize=1.10\hsize\raggedright\arraybackslash}X|}
-\hline
-Операция &
-Необходимые права на уровне файла &
-Необходимые права на уровне каталога \\
-\hline
-Запуск исполняемого файла &
-\texttt{Traverse folder / execute file}, \texttt{Read attributes}, \texttt{List folder / read data} &
-Не требуются при запуске по полному пути, при наличии привилегии \texttt{Bypass traverse checking}, через Проводник -- \texttt{List folder / read data}, \texttt{Read attributes} \\
-\hline
-Чтение данных из файла &
-\texttt{List folder / read data}, \texttt{Read attributes} &
-Не требуются при обращении по полному пути с привилегией \texttt{Bypass traverse checking}, через Проводник -- \texttt{List folder / read data}, \texttt{Read attributes} \\
-\hline
-Запись данных в файл &
-Для перезаписи: \texttt{Create files / write data}, \texttt{Read attributes}, для дозаписи в конец -- \texttt{Create folders / append data} &
-Не требуются при обращении к существующему файлу по полному пути \\
-\hline
-Удаление файла &
-\texttt{Delete}, \texttt{Read attributes}, либо не требуются на файле при наличии \texttt{Delete subfolders and files} на каталоге &
-Не требуются при наличии \texttt{Delete} на файле либо \texttt{Delete subfolders and files} на каталоге, через Проводник также \texttt{List folder / read data} \\
-\hline
-Переименование файла &
-\texttt{Delete}, \texttt{Read attributes} &
-\texttt{Create files / write data}, через Проводник также \texttt{List folder / read data} \\
-\hline
-\end{tabularx}
-
-\subsection{Работа с Mandatory Integrity Control}
-
-1. Отличия в маркере безопасности обычного сеанса \texttt{cmd.exe} и \texttt{cmd-low.exe}:\par
-В выводе команды \texttt{whoami /all} отличается метка \texttt{Mandatory Label}: у процесса \texttt{cmd-low.exe} установлена метка низкого уровня целостности \texttt{Mandatory Label\textbackslash{}Low Mandatory Level}, в то время как у обычного сеанса администратора при отключенном UAC установлена метка \texttt{Mandatory Label\textbackslash{}High Mandatory Level}, а для стандартного пользователя -- \texttt{Medium Mandatory Level}.\par
-\vspace{6pt}
-
-2. Причина отказа при сохранении файла \texttt{hosts} в приложении \texttt{notepad.exe}, запущенном из \texttt{cmd-low.exe}:\par
-Приложению Блокнот не удалось сохранить измененный файл \texttt{\%WINDIR\%\textbackslash{}System32\textbackslash{}drivers\textbackslash{}etc\textbackslash{}hosts} из-за срабатывания механизма принудительного контроля целостности Mandatory Integrity Control.\par
-Есть параметры, влияющие на отказ в доступе:\par
--- Уровень целостности процесса \texttt{notepad.exe}: так как Блокнот был запущен как дочерний процесс из консоли \texttt{cmd-low.exe}, он унаследовал маркер безопасности родительского процесса с уровнем целостности \texttt{Low}.\par
--- Уровень целостности файла \texttt{hosts}: системный файл \texttt{hosts} имеет уровень целостности \texttt{Medium}.\par
--- Для всех объектов файловой системы в ОС Windows по умолчанию активирована политика \texttt{No-Write-Up}, а политика \texttt{No-Read-Up} по умолчанию отключена.\par
-Поскольку проверка MIC выполняется ядром ОС до проверки списков DACL, открытие файла \texttt{hosts} на чтение проходит успешно, однако при попытке сохранения файла запрашивается право записи \texttt{Generic Write}, и так как уровень целостности процесса ниже уровня целостности файла, политика \texttt{No-Write-Up} блокирует модификацию файла и возвращает ошибку \texttt{Access Denied}, поэтому блокнот предлагает сохранить копию через Save As.
