@@ -209,102 +209,170 @@ User Account Control отключен. \\
 
 \section{Результат выполнения проверки}
 
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{|
-    >{\hsize=0.65\hsize\raggedright\arraybackslash}X|
-    >{\raggedright\arraybackslash}p{2.2cm}|
-    >{\hsize=1.35\hsize\raggedright\arraybackslash}X|}
-\hline
-Проверка & Результат & Свидетельство \\
-\hline
-\endfirsthead
+\subsection{Проверка исходных эффективных прав \texttt{User1} на каталог \texttt{C:\textbackslash{}Workspace} до отключения наследования}
 
-\hline
-Проверка & Результат & Свидетельство \\
-\hline
-\endhead
+Результат проверки: совпал с ожидаемым. У пользователя \texttt{User1} присутствуют права, унаследованные от корневого каталога через группу \texttt{Authenticated Users}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_1}.
 
-\hline
-\endfoot
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img1.png}
+\caption{Исходные эффективные права \texttt{User1} на каталог \texttt{C:\textbackslash{}Workspace}}
+\label{fig:lab2_1}
+\end{figure}
 
-1. Проверка исходных эффективных прав \texttt{User1} на каталог \texttt{C:\textbackslash{}Workspace} до отключения наследования &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img1.png}\vspace{4pt} \\
-\hline
+\subsection{Проверка эффективных прав \texttt{User1} на каталог \texttt{C:\textbackslash{}Workspace} после удаления унаследованных разрешений и назначения запретов}
 
-2. Проверка эффективных прав \texttt{User1} на каталог \texttt{C:\textbackslash{}Workspace} после удаления унаследованных разрешений и назначения запретов &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img2.png}\vspace{4pt} \\
-\hline
+Результат проверки: совпал с ожидаемым. Проверено применение явных и унаследованных правил Allow и Deny для \texttt{User1} и группы \texttt{Users}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_2}.
 
-3. Проверка момента контроля ACL при выполнении команды \texttt{pause >{}> file.txt} до и после блокировки доступа &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img3.png}\vspace{4pt} \\
-\hline
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img2.png}
+\caption{Эффективные права \texttt{User1} на \texttt{C:\textbackslash{}Workspace} после настройки ACL}
+\label{fig:lab2_2}
+\end{figure}
 
-4. Попытка сохранения уже открытого файла \texttt{file.txt} в \texttt{notepad.exe} после блокировки доступа \texttt{User1} &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img4.png}\vspace{4pt} \\
-\hline
+\subsection{Проверка момента контроля ACL при выполнении команды \texttt{pause >{}> file.txt} до и после блокировки доступа}
 
-5. Отказ в открытии \texttt{file.txt} в \texttt{notepad.exe} и фиксация событий \texttt{CreateFile} (\texttt{ACCESS DENIED}) в \texttt{procmon.exe} &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img5.png}\vspace{4pt} \\
-\hline
+Результат проверки: совпал с ожидаемым. Запись по уже открытому дескриптору завершилась успешно, а повторный запуск после блокировки доступа вернул отказ. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_3}.
 
-6. Попытка чтения \texttt{file.txt} при наличии только права \texttt{List folder / read data} и анализ маски доступа в \texttt{procmon.exe} &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img6.png}\vspace{4pt} \\
-\hline
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img3.png}
+\caption{Проверка момента контроля ACL при выполнении команды \texttt{pause >{}> file.txt}}
+\label{fig:lab2_3}
+\end{figure}
 
-7. Проверка созданных пользователей \texttt{IvanovI}, \texttt{PetrovP}, \texttt{SidorovS} и групп в Computer Management &
-Совпал с ожидаемым &
-\topimg[0.28\textheight]{img7.png}\vspace{4pt} \\
-\hline
+\subsection{Попытка сохранения уже открытого файла \texttt{file.txt} в \texttt{notepad.exe} после блокировки доступа \texttt{User1}}
 
-8. Проверка настроенных списков контроля доступа (ACL) для каталогов \texttt{C:\textbackslash{}Workspace}, \texttt{Temp}, \texttt{Projects}, \texttt{Lib} &
-Совпал с ожидаемым &
-\topimg[0.42\textheight]{img8.png}\vspace{4pt} \\
-\hline
+Результат проверки: совпал с ожидаемым. Блокнот не смог перезаписать файл и открыл диалог Save As. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_4}.
 
-9. Проверка состояния User Account Control (\texttt{Off}) после изменения параметра реестра \texttt{EnableLUA = 0} &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img9.png}\vspace{4pt} \\
-\hline
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img4.png}
+\caption{Отказ в сохранении файла \texttt{file.txt} в \texttt{notepad.exe} после блокировки доступа}
+\label{fig:lab2_4}
+\end{figure}
 
-10. Проверка назначения привилегии \texttt{SeTakeOwnershipPrivilege} пользователю \texttt{User1} (\texttt{whoami /all}) &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img10.png}\vspace{4pt} \\
-\hline
+\subsection{Отказ в открытии \texttt{file.txt} в \texttt{notepad.exe} и фиксация событий \texttt{CreateFile} (\texttt{ACCESS DENIED}) в \texttt{procmon.exe}}
 
-11. Смена владельца каталога \texttt{C:\textbackslash{}Workspace} на \texttt{User1} и проверка восстановленного полного доступа &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img11.png}\vspace{4pt} \\
-\hline
+Результат проверки: совпал с ожидаемым. При новом открытии файла возникает ошибка доступа, а в \texttt{procmon.exe} зафиксирован отказ на операции \texttt{CreateFile}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_5}.
 
-12. Сравнение уровня целостности в маркере безопасности обычного сеанса \texttt{cmd.exe} и \texttt{cmd-low.exe} &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img12.png}\vspace{4pt} \\
-\hline
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img5.png}
+\caption{Фиксация событий \texttt{CreateFile} (\texttt{ACCESS DENIED}) в \texttt{procmon.exe}}
+\label{fig:lab2_5}
+\end{figure}
 
-13. Проверка записи и чтения файла \texttt{secret.txt} из \texttt{cmd-low.exe} до и после активации политики \texttt{No read up} (\texttt{-nr}) &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img13.png}\vspace{4pt} \\
-\hline
+\subsection{Попытка чтения \texttt{file.txt} при наличии только права \texttt{List folder / read data} и анализ маски доступа в \texttt{procmon.exe}}
 
-14. Проверка запуска \texttt{hostname-med.exe} из \texttt{cmd-low.exe} до и после активации политики \texttt{No execute up} (\texttt{-nx}) &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img14.png}\vspace{4pt} \\
-\hline
+Результат проверки: совпал с ожидаемым. Чтение завершилось ошибкой \texttt{Access is denied}, так как запрос \texttt{Generic Read} требует также право \texttt{Read attributes}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_6}.
 
-15. Попытка сохранения системного файла \texttt{hosts} в \texttt{notepad.exe}, запущенном из сеанса \texttt{cmd-low.exe} &
-Совпал с ожидаемым &
-\topimg[0.36\textheight]{img15.png}\vspace{4pt} \\
-\hline
-\end{tabularx}
-\endgroup
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img6.png}
+\caption{Анализ запрашиваемой маски доступа \texttt{Generic Read} в \texttt{procmon.exe}}
+\label{fig:lab2_6}
+\end{figure}
+
+\subsection{Проверка созданных пользователей \texttt{IvanovI}, \texttt{PetrovP}, \texttt{SidorovS} и групп в Computer Management}
+
+Результат проверки: совпал с ожидаемым. Пользователи и группы созданы и распределены в соответствии с заданием. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_7}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img7.png}
+\caption{Пользователи и группы в оснастке Computer Management}
+\label{fig:lab2_7}
+\end{figure}
+
+\subsection{Проверка настроенных списков контроля доступа (ACL) для каталогов \texttt{C:\textbackslash{}Workspace}, \texttt{Temp}, \texttt{Projects}, \texttt{Lib}}
+
+Результат проверки: совпал с ожидаемым. Права доступа для всех групп пользователей и запрет доступа администратору соответствуют политике безопасности. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_8}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img8.png}
+\caption{Настроенные списки контроля доступа для каталогов \texttt{Workspace}, \texttt{Temp}, \texttt{Projects}, \texttt{Lib}}
+\label{fig:lab2_8}
+\end{figure}
+
+\subsection{Проверка состояния User Account Control (\texttt{Off}) после изменения параметра реестра \texttt{EnableLUA = 0}}
+
+Результат проверки: совпал с ожидаемым. После перезагрузки механизм User Account Control отключен. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_9}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img9.png}
+\caption{Состояние User Account Control после установки \texttt{EnableLUA = 0}}
+\label{fig:lab2_9}
+\end{figure}
+
+\subsection{Проверка назначения привилегии \texttt{SeTakeOwnershipPrivilege} пользователю \texttt{User1} (\texttt{whoami /all})}
+
+Результат проверки: совпал с ожидаемым. В маркере безопасности \texttt{User1} присутствует привилегия \texttt{SeTakeOwnershipPrivilege}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_10}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img10.png}
+\caption{Наличие привилегии \texttt{SeTakeOwnershipPrivilege} в выводе \texttt{whoami /all}}
+\label{fig:lab2_10}
+\end{figure}
+
+\subsection{Смена владельца каталога \texttt{C:\textbackslash{}Workspace} на \texttt{User1} и проверка восстановленного полного доступа}
+
+Результат проверки: совпал с ожидаемым. Владелец каталога изменен на \texttt{User1}, полный доступ к объекту восстановлен. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_11}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img11.png}
+\caption{Смена владельца \texttt{C:\textbackslash{}Workspace} на \texttt{User1} и восстановление полного доступа}
+\label{fig:lab2_11}
+\end{figure}
+
+\subsection{Сравнение уровня целостности в маркере безопасности обычного сеанса \texttt{cmd.exe} и \texttt{cmd-low.exe}}
+
+Результат проверки: совпал с ожидаемым. Процесс \texttt{cmd-low.exe} запущен с меткой \texttt{Low Mandatory Level}, тогда как обычная консоль администратора имеет \texttt{High Mandatory Level}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_12}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img12.png}
+\caption{Сравнение меток целостности в маркере безопасности \texttt{cmd.exe} и \texttt{cmd-low.exe}}
+\label{fig:lab2_12}
+\end{figure}
+
+\subsection{Проверка записи и чтения файла \texttt{secret.txt} из \texttt{cmd-low.exe} до и после активации политики \texttt{No read up} (\texttt{-nr})}
+
+Результат проверки: совпал с ожидаемым. Запись из \texttt{cmd-low.exe} блокируется сразу, а чтение файла блокируется после установки флага \texttt{-nr}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_13}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img13.png}
+\caption{Проверка политик \texttt{No-Write-Up} и \texttt{No-Read-Up} для файла \texttt{secret.txt}}
+\label{fig:lab2_13}
+\end{figure}
+
+\subsection{Проверка запуска \texttt{hostname-med.exe} из \texttt{cmd-low.exe} до и после активации политики \texttt{No execute up} (\texttt{-nx})}
+
+Результат проверки: совпал с ожидаемым. После установки флага \texttt{-nx} запуск исполняемого файла со средним уровнем целостности из низкопривилегированной консоли блокируется. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_14}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img14.png}
+\caption{Блокировка запуска \texttt{hostname-med.exe} при активной политике \texttt{No-Execute-Up}}
+\label{fig:lab2_14}
+\end{figure}
+
+\subsection{Попытка сохранения системного файла \texttt{hosts} в \texttt{notepad.exe}, запущенном из сеанса \texttt{cmd-low.exe}}
+
+Результат проверки: совпал с ожидаемым. Из-за срабатывания политики MIC \texttt{No-Write-Up} перезапись файла \texttt{hosts} заблокирована, редактор предлагает сохранить копию через Save As. Свидетельство выполнения представлено на рисунке~\ref{fig:lab2_15}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{img15.png}
+\caption{Блокировка сохранения файла \texttt{hosts} из процесса с уровнем целостности \texttt{Low}}
+\label{fig:lab2_15}
+\end{figure}
 
 \section{Ответы на контрольные вопросы и аналитические задания}
 
@@ -414,3 +482,7 @@ Allow & Allow & Deny & Deny & Deny (обзор каталога разрешен
 -- Уровень целостности файла \texttt{hosts}: системный файл \texttt{hosts} имеет уровень целостности \texttt{Medium}.\par
 -- Для всех объектов файловой системы в ОС Windows по умолчанию активирована политика \texttt{No-Write-Up}, а политика \texttt{No-Read-Up} по умолчанию отключена.\par
 Поскольку проверка MIC выполняется ядром ОС до проверки списков DACL, открытие файла \texttt{hosts} на чтение проходит успешно, однако при попытке сохранения файла запрашивается право записи \texttt{Generic Write}, и так как уровень целостности процесса ниже уровня целостности файла, политика \texttt{No-Write-Up} блокирует модификацию файла и возвращает ошибку \texttt{Access Denied}, поэтому блокнот предлагает сохранить копию через Save As.
+
+\section{Вывод}
+
+В ходе лабораторной работы исследованы механизмы дискреционного (DACL NTFS), привилегированного и мандатного (Mandatory Integrity Control) управления доступом в ОС Windows. Экспериментально подтверждены правила вычисления эффективных прав (приоритет явных ACE над унаследованными, приоритет \texttt{Deny} над \texttt{Allow} и равнозначность SID пользователя и групп в маркере доступа), а также момент проверки ACL при вызове \texttt{CreateFile}, объясняющий различие поведения \texttt{cmd.exe} и \texttt{notepad.exe}. С помощью \texttt{Process Monitor} определены реальные запрашиваемые маски доступа (\texttt{Generic Read} требует \texttt{Read attributes}), настроена ролевая матрица доступа для групп и продемонстрирована возможность восстановления доступа через смену владельца при наличии привилегии \texttt{SeTakeOwnershipPrivilege} (при отключенном UAC, \texttt{EnableLUA = 0}). На примере процесса \texttt{cmd-low.exe} и утилиты \texttt{chml.exe} подтверждена работа политик целостности \texttt{No-Write-Up}, \texttt{No-Read-Up} (\texttt{-nr}) и \texttt{No-Execute-Up} (\texttt{-nx}), выполняемых ядром ОС до проверки DACL.
