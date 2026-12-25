@@ -152,69 +152,105 @@ ubuntu\-AppSec\-Task (Ubuntu Linux) &
 
 \section{Результат выполнения проверки}
 
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{|
-        >{\hsize=0.65\hsize\raggedright\arraybackslash}X|
-        >{\raggedright\arraybackslash}p{2.2cm}|
-        >{\hsize=1.35\hsize\raggedright\arraybackslash}X|}
-\hline
-Проверка & Результат & Свидетельство \\
-\hline
-\endfirsthead
+\subsection{Создание виртуального окружения \texttt{venv} (флаг \texttt{-{}-copies}) и установка зависимостей \texttt{requirements.txt}}
 
-\hline
-Проверка & Результат & Свидетельство \\
-\hline
-\endhead
+Результат проверки: совпал с ожидаемым. Виртуальное окружение создано с отдельной копией интерпретатора \texttt{python3}, зависимости установлены. Свидетельство выполнения представлено на рисунке~\ref{fig:lab4_1}.
 
-\hline
-\endfoot
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{1}
+\caption{Создание виртуального окружения \texttt{venv} и установка зависимостей}
+\label{fig:lab4_1}
+\end{figure}
 
-1. Создание виртуального окружения \texttt{venv} (флаг \texttt{-{}-copies}) и установка зависимостей \texttt{requirements.txt} &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{1}\vspace{4pt} \\
-\hline
+\subsection{Демонстрация уязвимости от имени \texttt{ubuntu}: копирование и чтение \texttt{/etc/shadow} через \texttt{/command}}
 
-2. Демонстрация уязвимости от имени \texttt{ubuntu}: копирование и чтение \texttt{/etc/shadow} через \texttt{/command} &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{2}\vspace{4pt} \\
-\hline
+Результат проверки: совпал с ожидаемым. При запуске веб-сервера от имени пользователя \texttt{ubuntu} через уязвимый эндпоинт \texttt{/command} удалось прочитать системный файл \texttt{/etc/shadow}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab4_2}.
 
-3. Создание системной учетной записи \texttt{flask-run}, смена владельца и проверка ограничений входа &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{3}\vspace{4pt} \\
-\hline
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{2}
+\caption{Чтение \texttt{/etc/shadow} при запуске сервера от имени \texttt{ubuntu}}
+\label{fig:lab4_2}
+\end{figure}
 
-4. Попытка чтения \texttt{/etc/shadow} после запуска сервера от имени \texttt{flask-run} &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{4}\vspace{4pt} \\
-\hline
+\subsection{Создание системной учетной записи \texttt{flask-run}, смена владельца и проверка ограничений входа}
 
-5. Чтение файлов \texttt{start.sh} и \texttt{stop.sh} через веб-сервер до включения профиля AppArmor &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{5}\vspace{4pt} \\
-\hline
+Результат проверки: совпал с ожидаемым. Учетная запись \texttt{flask-run} создана с оболочкой \texttt{/usr/sbin/nologin}, права владения каталогом приложения переданы. Свидетельство выполнения представлено на рисунке~\ref{fig:lab4_3}.
 
-6. Просмотр сформированного профиля AppArmor \texttt{/etc/apparmor.d/\allowbreak home.ubuntu.venv.\allowbreak bin.python3} &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{6}\vspace{4pt} \\
-\hline
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{3}
+\caption{Создание системной учетной записи \texttt{flask-run} и смена владельца каталога}
+\label{fig:lab4_3}
+\end{figure}
 
-7. Перевод профиля в режим \texttt{enforce}, проверка через \texttt{aa-status} и запуск сервера &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{7}\vspace{4pt} \\
-\hline
+\subsection{Попытка чтения \texttt{/etc/shadow} после запуска сервера от имени \texttt{flask-run}}
 
-8. Проверка легитимных функций веб-сервера в режиме \texttt{enforce} &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{8}\vspace{4pt} \\
-\hline
+Результат проверки: совпал с ожидаемым. При запуске веб-сервера от непривилегированной учетной записи \texttt{flask-run} доступ к \texttt{/etc/shadow} заблокирован. Свидетельство выполнения представлено на рисунке~\ref{fig:lab4_4}.
 
-9. Попытка чтения \texttt{/home/ubuntu/start.sh} в режиме \texttt{enforce} &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio,valign=t]{9}\vspace{4pt} \\
-\hline
-\end{tabularx}
-\endgroup
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{4}
+\caption{Блокировка чтения \texttt{/etc/shadow} при работе сервера от имени \texttt{flask-run}}
+\label{fig:lab4_4}
+\end{figure}
+
+\subsection{Чтение файлов \texttt{start.sh} и \texttt{stop.sh} через веб-сервер до включения профиля AppArmor}
+
+Результат проверки: совпал с ожидаемым. До применения профиля AppArmor веб-сервер может читать сторонние файлы в каталоге \texttt{/home/ubuntu}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab4_5}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{5}
+\caption{Чтение файлов \texttt{start.sh} и \texttt{stop.sh} до включения профиля AppArmor}
+\label{fig:lab4_5}
+\end{figure}
+
+\subsection{Просмотр сформированного профиля AppArmor \texttt{/etc/apparmor.d/\allowbreak home.ubuntu.venv.\allowbreak bin.python3}}
+
+Результат проверки: совпал с ожидаемым. Профиль содержит необходимые абстракции, сетевые разрешения, правила \texttt{deny} для системных и домашних каталогов, а также разрешенные пути приложения. Свидетельство выполнения представлено на рисунке~\ref{fig:lab4_6}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{6}
+\caption{Содержимое сформированного профиля AppArmor для \texttt{python3}}
+\label{fig:lab4_6}
+\end{figure}
+
+\subsection{Перевод профиля в режим \texttt{enforce}, проверка через \texttt{aa-status} и запуск сервера}
+
+Результат проверки: совпал с ожидаемым. Профиль переведен в режим \texttt{enforce}, отображается в \texttt{aa-status}, сервер успешно запущен. Свидетельство выполнения представлено на рисунке~\ref{fig:lab4_7}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{7}
+\caption{Активный профиль AppArmor в режиме \texttt{enforce} и запуск веб-сервера}
+\label{fig:lab4_7}
+\end{figure}
+
+\subsection{Проверка легитимных функций веб-сервера в режиме \texttt{enforce}}
+
+Результат проверки: совпал с ожидаемым. Легитимные запросы \texttt{/one/666} и \texttt{/predict/666} отрабатывают штатно. Свидетельство выполнения представлено на рисунке~\ref{fig:lab4_8}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{8}
+\caption{Штатная работа легитимных эндпоинтов веб-сервера в режиме \texttt{enforce}}
+\label{fig:lab4_8}
+\end{figure}
+
+\subsection{Попытка чтения \texttt{/home/ubuntu/start.sh} в режиме \texttt{enforce}}
+
+Результат проверки: совпал с ожидаемым. Доступ к \texttt{/home/ubuntu/start.sh} заблокирован механизмом AppArmor, сервер возвращает ошибку \texttt{PermissionError: [Errno 13] Permission denied}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab4_9}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{9}
+\caption{Блокировка чтения \texttt{/home/ubuntu/start.sh} профилем AppArmor в режиме \texttt{enforce}}
+\label{fig:lab4_9}
+\end{figure}
+
+\section{Вывод}
+
+В ходе лабораторной работы выполнена изоляция уязвимого веб-приложения на базе Flask в ОС Ubuntu Linux с применением дискреционных и мандатных механизмов защиты. Выделение непривилегированной системной учетной записи \texttt{flask-run} без интерактивного входа и развертывание изолированного виртуального окружения \texttt{venv} с копией интерпретатора (\texttt{-{}-copies}) исключили возможность чтения системного файла \texttt{/etc/shadow}. Последующая настройка и активация профиля AppArmor \texttt{/etc/apparmor.d/home.ubuntu.venv.bin.python3} в режиме \texttt{enforce} ограничили доступ процесса исключительно необходимыми библиотеками и каталогом приложения: легитимные функции веб-сервера (\texttt{/one/666}, \texttt{/predict/666}) сохранили работоспособность, а несанкционированное чтение сторонних файлов (\texttt{start.sh}, \texttt{stop.sh}) через уязвимость в эндпоинте \texttt{/command} заблокировано ядром ОС с ошибкой \texttt{PermissionError: [Errno 13] Permission denied}.
