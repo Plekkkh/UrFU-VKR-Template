@@ -181,75 +181,126 @@ Preloader (эмуляция UEFI в QEMU) &
 
 \section{Результат выполнения проверки}
 
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{|
-    >{\hsize=0.65\hsize\raggedright\arraybackslash}X|
-    >{\raggedright\arraybackslash}p{2.2cm}|
-    >{\hsize=1.35\hsize\raggedright\arraybackslash}X|}
-\hline
-Проверка & Результат & Свидетельство \\
-\hline
-\endfirsthead
+\subsection{Запуск неподписанного \texttt{HelloWorld.efi} до активации Secure Boot}
 
-\hline
-Проверка & Результат & Свидетельство \\
-\hline
-\endhead
+Результат проверки: совпал с ожидаемым. Приложение успешно запустилось и вывело строку \texttt{UEFI Hello World!}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab1_1}.
 
-\hline
-\endfoot
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{1NoSecBoot.png}
+\caption{Запуск неподписанного приложения \texttt{HelloWorld.efi} до активации Secure Boot}
+\label{fig:lab1_1}
+\end{figure}
 
-1. Запуск неподписанного \texttt{HelloWorld.efi} до активации Secure Boot &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,valign=t]{1NoSecBoot.png} \\
-\hline
+\subsection{Проверка значения переменной \texttt{SetupMode} до установки PK}
 
-2. Проверка значения переменной \texttt{SetupMode} до установки PK &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,valign=t]{2SetupMode01.png} \\
-\hline
+Результат проверки: совпал с ожидаемым. Переменная \texttt{SetupMode} имеет значение \texttt{01}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab1_2}.
 
-3. Проверка \texttt{SetupMode} и попытка запуска неподписанного \texttt{HelloWorld.efi} после установки PK и KEK &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,valign=t]{3SetupMode00.png} \\
-\hline
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{2SetupMode01.png}
+\caption{Значение переменной \texttt{SetupMode} до установки ключа PK}
+\label{fig:lab1_2}
+\end{figure}
 
-4. Проверка цифровой подписи \texttt{HelloWorld.efi} в свойствах файла Windows &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,valign=t]{4HelloWorld_signed.png} \\
-\hline
+\subsection{Проверка \texttt{SetupMode} и попытка запуска неподписанного \texttt{HelloWorld.efi} после установки PK и KEK}
 
-5. Попытка запуска подписанного \texttt{HelloWorld.efi} при пустой переменной \texttt{db} &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,valign=t]{5SecBootSigned.png} \\
-\hline
+Результат проверки: совпал с ожидаемым. После установки PK и KEK переменная \texttt{SetupMode} приняла значение \texttt{00}, а запуск неподписанного приложения заблокирован с ошибкой \texttt{Security Violation}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab1_3}.
 
-6. Запуск подписанного \texttt{HelloWorld.efi} после добавления сертификата \texttt{TestKEK.cer} в DB Options &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio,valign=t]{6EnrollSignatureKEK.png}\par
-\vspace{4pt}
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{7EnrollSignatureKEK_HelloWorld.png} \\
-\hline
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{3SetupMode00.png}
+\caption{Значение \texttt{SetupMode} и блокировка запуска неподписанного \texttt{HelloWorld.efi}}
+\label{fig:lab1_3}
+\end{figure}
 
-7. Запуск подписанного \texttt{HelloWorld.efi} после добавления сигнатуры файла \texttt{HelloWorld.efi} в DB Options &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio,valign=t]{8EnrollSignatureHelloWorld.png}\par
-\vspace{4pt}
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{9EnrollSignatureHelloWorld_HelloWorld.png} \\
-\hline
+\subsection{Проверка цифровой подписи \texttt{HelloWorld.efi} в свойствах файла Windows}
 
-8. Попытка запуска модифицированного в HxD файла \texttt{HelloWorld.efi} при активном Secure Boot &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio,valign=t]{10HxDHelloWorld.png}\par
-\vspace{4pt}
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{11HxDHelloWorld-SecViolation.png} \\
-\hline
+Результат проверки: совпал с ожидаемым. В свойствах файла отображается цифровая подпись от имени \texttt{Test\_KEK} с алгоритмом хэширования \texttt{sha256}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab1_4}.
 
-9. Запуск модифицированного файла \texttt{HelloWorld.efi} после отключения Attempt Secure Boot &
-Совпал с ожидаемым &
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,valign=t]{12AttemptSecureBoot0.png} \\
-\hline
-\end{tabularx}
-\endgroup
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{4HelloWorld_signed.png}
+\caption{Цифровая подпись \texttt{Test\_KEK} в свойствах файла \texttt{HelloWorld.efi}}
+\label{fig:lab1_4}
+\end{figure}
+
+\subsection{Попытка запуска подписанного \texttt{HelloWorld.efi} при пустой переменной \texttt{db}}
+
+Результат проверки: совпал с ожидаемым. При пустой базе разрешенных сигнатур запуск заблокирован с ошибкой \texttt{Security Violation}. Свидетельство выполнения представлено на рисунке~\ref{fig:lab1_5}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{5SecBootSigned.png}
+\caption{Блокировка запуска подписанного \texttt{HelloWorld.efi} при пустой базе \texttt{db}}
+\label{fig:lab1_5}
+\end{figure}
+
+\subsection{Запуск подписанного \texttt{HelloWorld.efi} после добавления сертификата \texttt{TestKEK.cer} в DB Options}
+
+Результат проверки: совпал с ожидаемым. Приложение прошло проверку подписи и успешно выполнилось. Свидетельства выполнения представлены на рисунках~\ref{fig:lab1_6} и~\ref{fig:lab1_7}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.38\textheight,keepaspectratio]{6EnrollSignatureKEK.png}
+\caption{Добавление сертификата \texttt{TestKEK.cer} в DB Options}
+\label{fig:lab1_6}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.38\textheight,keepaspectratio]{7EnrollSignatureKEK_HelloWorld.png}
+\caption{Успешный запуск \texttt{HelloWorld.efi} при доверии сертификату \texttt{TestKEK.cer}}
+\label{fig:lab1_7}
+\end{figure}
+
+\subsection{Запуск подписанного \texttt{HelloWorld.efi} после добавления сигнатуры файла \texttt{HelloWorld.efi} в DB Options}
+
+Результат проверки: совпал с ожидаемым. Приложение прошло проверку сигнатуры в \texttt{db} и успешно выполнилось. Свидетельства выполнения представлены на рисунках~\ref{fig:lab1_8} и~\ref{fig:lab1_9}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.38\textheight,keepaspectratio]{8EnrollSignatureHelloWorld.png}
+\caption{Добавление сигнатуры файла \texttt{HelloWorld.efi} в DB Options}
+\label{fig:lab1_8}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.38\textheight,keepaspectratio]{9EnrollSignatureHelloWorld_HelloWorld.png}
+\caption{Успешный запуск \texttt{HelloWorld.efi} по сигнатуре исполняемого файла}
+\label{fig:lab1_9}
+\end{figure}
+
+\subsection{Попытка запуска модифицированного в HxD файла \texttt{HelloWorld.efi} при активном Secure Boot}
+
+Результат проверки: совпал с ожидаемым. После изменения строки в \texttt{HelloWorld.efi} цифровая подпись стала недействительной, и запуск заблокирован с ошибкой \texttt{Security Violation}. Свидетельства выполнения представлены на рисунках~\ref{fig:lab1_10} и~\ref{fig:lab1_11}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.38\textheight,keepaspectratio]{10HxDHelloWorld.png}
+\caption{Модификация строки приветствия в файле \texttt{HelloWorld.efi} в редакторе HxD}
+\label{fig:lab1_10}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.38\textheight,keepaspectratio]{11HxDHelloWorld-SecViolation.png}
+\caption{Блокировка запуска модифицированного файла \texttt{HelloWorld.efi} при активном Secure Boot}
+\label{fig:lab1_11}
+\end{figure}
+
+\subsection{Запуск модифицированного файла \texttt{HelloWorld.efi} после отключения Attempt Secure Boot}
+
+Результат проверки: совпал с ожидаемым. При отключенной проверке Secure Boot модифицированное приложение успешно запустилось и вывело измененную строку. Свидетельство выполнения представлено на рисунке~\ref{fig:lab1_12}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{12AttemptSecureBoot0.png}
+\caption{Запуск модифицированного \texttt{HelloWorld.efi} после отключения Attempt Secure Boot}
+\label{fig:lab1_12}
+\end{figure}
+
+\section{Вывод}
+
+В ходе лабораторной работы исследован механизм защиты предзагрузочной среды UEFI Secure Boot в эмуляторе QEMU с прошивкой OVMF. Сформирована иерархия ключей PK (\texttt{Test\_PK}) и KEK (\texttt{Test\_KEK}), после установки которых режим прошивки перешел из \texttt{SetupMode = 01} в \texttt{SetupMode = 00}, что заблокировало запуск неподписанного приложения \texttt{HelloWorld.efi} с ошибкой \texttt{Security Violation}. Подписание приложения сертификатом \texttt{Test\_KEK} и внесение в базу доверенных сигнатур \texttt{db} как сертификата \texttt{TestKEK.cer}, так и сигнатуры самого исполняемого файла позволило успешно запускать \texttt{HelloWorld.efi}. Нарушение целостности подписанного бинарного файла в HEX-редакторе HxD при активном Secure Boot вновь привело к блокировке запуска, тогда как отключение параметра Attempt Secure Boot сняло проверку подписи. Таким образом, механизм Secure Boot предотвращает выполнение несанкционированного и модифицированного кода на этапе предзагрузки ОС.
